@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import sys
 import json
 import time
 import logging
@@ -9,15 +10,20 @@ from flask import Flask, request, Response, send_file, jsonify
 import pyamf
 from pyamf import remoting
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False):
+    BASE_DIR = sys._MEIPASS
+    EXEC_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    EXEC_DIR = BASE_DIR
 
 ROOTS = [
     os.path.join(BASE_DIR, 'Spellbound'),
     os.path.join(BASE_DIR, 'sspp')
 ]
 
-SAVES_DIR = os.path.join(BASE_DIR, 'saves')
-LOG_DIR = os.path.join(BASE_DIR, 'markut-logs')
+SAVES_DIR = os.path.join(EXEC_DIR, 'saves')
+LOG_DIR = os.path.join(EXEC_DIR, 'markut-logs')
 
 os.makedirs(LOG_DIR, exist_ok=True)
 os.makedirs(SAVES_DIR, exist_ok=True)
