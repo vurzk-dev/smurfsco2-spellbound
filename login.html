@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Login - Smurfs & Co</title>
+</head>
+<body>
+    <h2>Ingresa tu usuario</h2>
+    <input type="text" id="user" placeholder="Escribe tu nombre de usuario aqui...">
+    <button onclick="login()">Entrar al Juego</button>
+    
+    <script>
+        function login() {
+            var u = document.getElementById('user').value.trim();
+            if (u.length < 2) { alert("Escribe un nombre válido"); return; }
+            
+            fetch('/api/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({user: u})
+            }).then(() => window.location.href = '/game?user=' + u);
+        }
+    </script>
+</body>
+</html>

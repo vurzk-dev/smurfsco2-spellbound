@@ -351,10 +351,6 @@ def l10n(path):
 def static_files(filename):
     return _serve_asset(filename)
 
-@app.route('/style.css')
-def style_css():
-    return send_file(os.path.join(BASE_DIR, 'style.css'), mimetype='text/css')
-
 @app.route('/crossdomain.xml')
 def crossdomain():
     return Response('<?xml version="1.0"?><!DOCTYPE cross-domain-policy SYSTEM "http://www.adobe.com/xml/dtds/cross-domain-policy.dtd"><cross-domain-policy><allow-access-from domain="*" to-ports="*"/></cross-domain-policy>', mimetype='text/x-cross-domain-policy')
