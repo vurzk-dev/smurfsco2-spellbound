@@ -1,0 +1,314 @@
+/* reset */
+* {
+	padding: 0;
+	margin: 0;
+}
+
+/* background */
+body {
+	font-family: Arial, sans-serif;
+	margin: 0 auto;
+	width: 761px;
+}
+
+header {
+	background: #97c75f url("images/header.png") no-repeat;
+	height: 225px;
+	position: relative;
+}
+
+footer {
+	background: #97c75f url("images/footer.png") no-repeat bottom;
+	height: 31px;
+}
+
+/* tabs */
+.tabs {
+	bottom: -5px;
+	left: 50px;
+	position: absolute;
+}
+
+.tabs li {
+	background: url("images/tab.png") no-repeat;
+	cursor: pointer;
+	display: inline-block;
+	margin: 0 12px 0 2px;
+}
+
+.tabs li > span {
+	background: url("images/tab.png") no-repeat top right;
+	color: #fff;
+	display: inline-block;
+	font-size: 15px;
+	font-weight: bold;
+	height: 33px;
+	line-height: 33px;
+	margin: 0 -8px 0 8px;
+	padding: 0 24px 0 16px;
+	text-shadow: 1px 1px #000;
+}
+
+.tabs li:hover {
+	background: url("images/tab_highlight.png") no-repeat;
+}
+
+.tabs li:hover > span {
+	background: url("images/tab_highlight.png") no-repeat top right;
+}
+
+.tabs li.selected {
+	background: url("images/tab_selected.png") no-repeat;
+}
+
+.tabs li.selected > span {
+	background: url("images/tab_selected.png") no-repeat top right;
+	color: #5f381f;
+	height: 37px;
+	margin: 0 -12px 0 12px;
+	padding: 0 32px 0 20px;
+	text-shadow: none;
+}
+
+/* panels */
+.content {
+	background-color: #97c75f;
+	padding: 0 42px 24px;
+}
+
+.content .header {
+	background: url("images/panel_header.png") no-repeat;
+	height: 14px;
+}
+
+.content .footer {
+	background: url("images/panel_footer.png") no-repeat;
+	height: 14px;
+}
+
+.panels {
+	background: url("images/panel_background.png");
+	padding: 0 40px 20px;
+}
+
+.panel {
+	display: none;
+}
+
+.panel.selected {
+	display: block;
+}
+
+/* search */
+.search {
+	margin-left: 70px;
+}
+
+.search > label {
+	background: url("images/search_head.png") no-repeat;
+	display: inline-block;
+	height: 34px;
+	width: 42px;
+}
+
+.search > input {
+	background: url("images/search_body.png");
+	border: none;
+	color: #5f381f;
+	font-family: Arial, sans-serif;
+	font-weight: bold;
+	height: 20px;
+	padding: 7px 0;
+	width: 200px;
+	vertical-align: top;
+}
+
+.search > input:focus {
+	outline: 0;
+	width: 360px;
+}
+
+.search > input + label {
+	background: url("images/search_foot.png") no-repeat;
+	width: 17px;
+}
+
+/* question */
+.panel > q {
+	background-color: #fff;
+	border: 2px solid #6a4a26;
+	border-radius: 7px;
+	color: #5f381f;
+	cursor: pointer;
+	display: block;
+	font-size: 15px;
+	font-weight: bold;
+	margin: 14px 70px;
+	padding: 12px 40px 12px 20px;
+	position: relative;
+	top: 0;
+	width: 460px;
+}
+
+.panel > q:hover {
+	background-color: #ffffb0;
+	border-color: #81341b;
+	padding: 11px 40px 13px 20px;
+}
+
+.panel > q:before {
+	background: url("images/question_angle.png") no-repeat;
+	content: '';
+	display: block;
+	height: 29px;
+	left: -11px;
+	position: absolute;
+	top: 6px;
+	width: 11px;
+}
+
+.panel > q:hover:before {
+	background: url("images/highlight_angle.png") no-repeat;
+}
+
+.panel > q:after {
+	background: url("images/answer_show.png") no-repeat 0 0;
+	bottom: 12px;
+	content: '';
+	display: block;
+	height: 21px;
+	position: absolute;
+	right: 12px;
+	width: 21px;
+}
+
+.panel > q.selected:after {
+	background: url("images/answer_hide.png") no-repeat;
+}
+
+.panel > q.excluded {
+	display: none;
+}
+
+.panel > q > hr {
+	background-position: left;
+	border: none;
+	display: block;
+	height: 55px;
+	left: -72px;
+	position: absolute;
+	top: -4px;
+	width: 55px;
+}
+
+/* answer */
+.panel > blockquote {
+	background-color: #e6fcff;
+	border: 2px solid #89765c;
+	border-radius: 7px;
+	color: #335e88;
+	display: none;
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 16px;
+	margin: 12px 0 0;
+	min-height: 40px;
+	padding: .5em 1.5em;
+	position: relative;
+	width: 485px;
+}
+
+.panel > blockquote:after {
+	background: url("images/answer_angle.png") no-repeat right 0;
+	content: '';
+	display: block;
+	height: 23px;
+	position: absolute;
+	right: -11px;
+	top: 10px;
+	width: 11px;
+}
+
+.panel > blockquote > hr {
+	background-position: right;
+	border: none;
+	display: block;
+	height: 55px;
+	position: absolute;
+	right: -72px;
+	top: -4px;
+	width: 55px;
+}
+
+.panel > q.selected + blockquote {
+	display: block;
+}
+
+/* content */
+.panel > blockquote a {
+	color: #06f;
+	font-style: normal;
+	text-decoration: none;
+}
+
+.panel > blockquote a:hover {
+	text-decoration: underline;
+}
+
+.panel > blockquote p {
+	margin: .7em 0;
+}
+
+.panel > blockquote ol, .panel > blockquote ul {
+	margin: .5em 1.5em;
+}
+
+.panel > blockquote img {
+	max-width: 460px;
+	vertical-align: bottom;
+}
+
+/* icons */
+.Brainy {
+	background: url("images/icons/Brainy.png") no-repeat;
+}
+
+.Clumsy {
+	background: url("images/icons/Clumsy.png") no-repeat;
+}
+
+.Farmer {
+	background: url("images/icons/Farmer.png") no-repeat;
+}
+
+.Grouchy {
+	background: url("images/icons/Grouchy.png") no-repeat;
+}
+
+.Handy {
+	background: url("images/icons/Handy.png") no-repeat;
+}
+
+.Jokey {
+	background: url("images/icons/Jokey.png") no-repeat;
+}
+
+.Miner {
+	background: url("images/icons/Miner.png") no-repeat;
+}
+
+.Papa {
+	background: url("images/icons/Papa.png") no-repeat;
+}
+
+.Smurfette {
+	background: url("images/icons/Smurfette.png") no-repeat;
+}
+
+.Vanity {
+	background: url("images/icons/Vanity.png") no-repeat;
+}
+
+.Wild {
+	background: url("images/icons/Wild.png") no-repeat;
+}
