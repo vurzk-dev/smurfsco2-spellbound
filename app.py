@@ -58,14 +58,57 @@ def _get_mime(filename):
     }
     return mimes.get(ext, 'application/octet-stream')
 
-def get_valid_empty_mo():
-    header = struct.pack('<IIIIIII', 0x950412de, 0, 1, 28, 32, 0, 0)
-    orig_table = struct.pack('<II', 0, 36)
-    trans_table = struct.pack('<II', 0, 36)
-    data = b'\x00'
-    return header + orig_table + trans_table + data
+def build_mo(translations):
+    keys = sorted(translations.keys())
+    offsets = []
+    ids = b''
+    strs = b''
+    for k in keys:
+        kb = k.encode('utf-8')
+        vb = translations[k].encode('utf-8')
+        offsets.append((len(ids), len(kb), len(strs), len(vb)))
+        ids += kb + b'\x00'
+        strs += vb + b'\x00'
+    keystart = 28
+    valuestart = keystart + len(keys) * 8
+    strstart = valuestart + len(keys) * 8
+    id_base = strstart
+    val_base = strstart + len(ids)
+    header = struct.pack('<IIIIIII', 0x950412de, 0, len(keys), keystart, valuestart, 0, 0)
+    k_table = b''.join(struct.pack('<II', kl, id_base + ko) for ko, kl, vo, vl in offsets)
+    v_table = b''.join(struct.pack('<II', vl, val_base + vo) for ko, kl, vo, vl in offsets)
+    return header + k_table + v_table + ids + strs
 
-VALID_MO = get_valid_empty_mo()
+VALID_MO = build_mo({
+    "UI_Button_Invite": "Invite",
+    "UI_Button_InviteOnly": "Invite",
+    "UI_Start_Select": "Choose your Smurf!",
+    "UI_Start_Smurf": "Smurf",
+    "UI_Start_Sassette": "Sassette",
+    "UI_Button_Use": "Use",
+    "UI_Button_Refill": "Refill",
+    "UI_Tooltip_Energy": "Energy",
+    "UI_Tooltip_MoreEnergy": "More Energy",
+    "UI_Tooltip_EXP": "Experience",
+    "UI_Tooltip_HP": "Health",
+    "UI_Tooltip_SocialLevel": "Social Level",
+    "UI_Tooltip_Member_Title": "Member",
+    "UI_Tooltip_Member_Description": "Village Member",
+    "UI_Tooltip_Tools": "Tools",
+    "UI_Tooltip_Cancel": "Cancel",
+    "UI_Tooltip_Build": "Build",
+    "UI_Tooltip_Collections": "Collections",
+    "UI_Tooltip_Stash": "Stash",
+    "Asset_Currency_blue_Title": "Blue",
+    "Asset_Currency_blue_Description": "Village Currency",
+    "Asset_Currency_red_Title": "Red",
+    "Asset_Currency_red_Description": "Rare Currency",
+    "Asset_Currency_credit_Title": "Credits",
+    "Asset_Currency_credit_Description": "Premium Currency",
+    "Asset_Currency_smurfiness_Title": "Smurfiness",
+    "Asset_Currency_smurfiness_Description": "Village Happiness",
+    "Asset_Currency_NeighborEnergy_Title": "Neighbor Energy",
+})
 
 def _serve_asset(filename):
     filename = filename.replace('http://127.0.0.1/', '')
@@ -214,9 +257,15 @@ def mk_game_profile(uid):
              settings={"_id": "settings", "musicVolume": 1.0, "soundVolume": 1.0})
 
 def mk_user_map(uid):
+    areas = {}
+    for ax in range(5):
+        for ay in range(5):
+            aid = f"area_{ax}_{ay}"
+            areas[aid] = T("Smurf.Vo.User.Tile.Area", _id=aid, x=ax, y=ay, isCursed=False, fogs={}, unlockLevel=1, level=1)
     return T("Smurf.Vo.User.Map",
              _id=str(uid) + "_map", metaId="default_map", protoId="default_proto", name="Map",
-             areas={"area_0": T("Smurf.Vo.User.Tile.Area", _id="area_0", metaId="area_default", x=0, y=0)},
+             areas=areas,
+             weather=T("Smurf.Vo.User.Weather", metaId="sunny", endDate=w3cdtf(time.time() + 86400)),
              decorations={},
              houses={},
              npcs={},
@@ -235,28 +284,36 @@ def mk_user_map(uid):
              camps={},
              dealers={},
              stalls={},
-             weather=None, engagedSupply=0, supplyLimit=100,
+             engagedSupply=0, supplyLimit=100,
              daytimeStartDate=w3cdtf())
 
 def mk_metadata():
     return T("Smurf.Vo.Meta.Util.Universe",
         config=T("Smurf.Vo.Meta.Config", _id="config",
                  dayDuration=14400, nightDuration=14400, transitionDuration=4,
-                 energyRechargeInterval=300, seasonId="default_season",
+                 energyRechargeInterval=300, seasonId="spring",
                  freeStallPromteTime=86400, supplyLimit=100),
         maps={
             "default_map": T("Smurf.Vo.Meta.Map",
-                             _id="default_map", name="Default Map", rows=30, cols=30, teleportX=15, teleportY=15,
-                             normalGridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="grid_normal", rows=1, cols=1, artClassName="Asset_Tile_Default"),
-                             cursedGridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="grid_cursed", rows=1, cols=1, artClassName="Asset_Tile_Default"))
+                             _id="default_map", name="Default Map", rows=50, cols=50, teleportX=600, teleportY=600,
+                             normalGridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="grid_normal", rows=10, cols=10, artClassName="Grassland"),
+                             cursedGridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="grid_cursed", rows=10, cols=10, artClassName="Cursed"))
         },
         areas={
             "area_default": T("Smurf.Vo.Meta.Tile.Area", _id="area_default", rows=30, cols=30)
         },
         artClass=T("Smurf.Vo.Meta.ArtClass", lookup={
-            "Asset_Tile_Default": "SandFloorTile_Package.swf",
+            "GroundAssets_1_Normal": "GroundAssets_Package.swf",
+            "GroundAssets_1_Cursed": "GroundAssets_Package.swf",
+            "Grassland": "Ground_Package.swf",
+            "Cursed": "Ground_Package.swf",
             "Asset_Currency_Blue": "Smurfette_Package3.swf",
-            "Avatar_Smurf_Original": "Smurfette_Package3.swf",
+            "Avatar_Smurf_Original": "Smurf_Original_Package3.swf",
+            "Avatar_Smurf_Original_Icon": "Avatar_Smurf_Default_Icon_Package.swf",
+            "Avatar_Sassette_Original": "Sassette_Original_Package3.swf",
+            "Avatar_Sassette_Original_Icon": "Avatar_Sassette_Default_Icon_Package.swf",
+            "Avatar_Hackus_Original": "Hackus_Original_Package.swf",
+            "Avatar_Vexy_Original": "Vexy_Original_Package.swf",
         }),
         soundClass=T("Smurf.Vo.Meta.SoundClass", lookup={}),
         currencies={
@@ -284,7 +341,22 @@ def mk_metadata():
         items={},
         buildings={},
         avatars={
-            "Avatar_Smurf_Original": T("Smurf.Vo.Meta.Avatar", _id="Avatar_Smurf_Original", type="Avatar", artClassName="Avatar_Smurf_Original", isPremium=False, unlocked=True)
+            "Avatar_Smurf_Original": T("Smurf.Vo.Meta.Avatar", _id="Avatar_Smurf_Original", type="Avatar",
+                                       icon="Avatar_Smurf_Original_Icon",
+                                       gridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="ge_smurf", rows=1, cols=1, artClassName="Avatar_Smurf_Original"),
+                                       isPremium=False, unlocked=True),
+            "Avatar_Sassette_Original": T("Smurf.Vo.Meta.Avatar", _id="Avatar_Sassette_Original", type="Avatar",
+                                          icon="Avatar_Sassette_Original_Icon",
+                                          gridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="ge_sassette", rows=1, cols=1, artClassName="Avatar_Sassette_Original"),
+                                          isPremium=False, unlocked=True),
+            "Avatar_Hackus_Original": T("Smurf.Vo.Meta.Avatar", _id="Avatar_Hackus_Original", type="Avatar",
+                                        icon="Avatar_Hackus_Original",
+                                        gridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="ge_hackus", rows=1, cols=1, artClassName="Avatar_Hackus_Original"),
+                                        isPremium=False, unlocked=True),
+            "Avatar_Vexy_Original": T("Smurf.Vo.Meta.Avatar", _id="Avatar_Vexy_Original", type="Avatar",
+                                      icon="Avatar_Vexy_Original",
+                                      gridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="ge_vexy", rows=1, cols=1, artClassName="Avatar_Vexy_Original"),
+                                      isPremium=False, unlocked=True),
         },
         decorations={},
         houses={},
@@ -300,9 +372,16 @@ def mk_metadata():
         shopKits={},
         events={},
         seasons={
-            "default_season": T("Smurf.Vo.Meta.Season", _id="default_season", weatherOdds={}, categories={})
+            "spring": T("Smurf.Vo.Meta.Season", _id="spring",
+                        weatherOdds={"sunny": T("Smurf.Vo.Meta.Util.Weather.Odds", _id="sunny", duration=3600, odds=100)},
+                        categories={})
         },
-        weathers={},
+        weathers={
+            "sunny": T("Smurf.Vo.Meta.Weather", _id="sunny", intensity=0, maximum=0,
+                       dayColorBias=T("Smurf.Vo.Meta.Util.Weather.ColorBias", _id="cb_day", red=1.0, green=1.0, blue=1.0),
+                       nightColorBias=T("Smurf.Vo.Meta.Util.Weather.ColorBias", _id="cb_night", red=0.7, green=0.7, blue=0.9),
+                       forces={}, startPoint="Top", soundFile="")
+        },
         debrises={},
         farmingWorkshops={},
         farmingRecipes={},
@@ -335,7 +414,11 @@ def mk_metadata():
         categories={},
         houseCollects={},
         wonders={},
-        npcs={}
+        npcs={},
+        dealers={
+            "dealer_1": T("Smurf.Vo.Meta.Tile.Dealer", _id="dealer_1",
+                          gridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="ge_dealer", rows=1, cols=1, artClassName="Avatar_Smurf_Original"))
+        }
     )
 
 def save_player(uid, data):
@@ -350,8 +433,22 @@ def load_player(uid):
             with open(path, encoding='utf-8') as f:
                 data = json.load(f)
             if data.get("profile", {}).get("_explicitType") == "Smurf.Vo.User.Profile":
+                changed = False
                 if "cookies" not in data:
                     data["cookies"] = 1
+                    changed = True
+                m = data.get("map")
+                if isinstance(m, dict):
+                    if not m.get("weather"):
+                        m["weather"] = T("Smurf.Vo.User.Weather", metaId="sunny", endDate=w3cdtf(time.time() + 86400))
+                        changed = True
+                    if len(m.get("areas", {})) < 25:
+                        m["areas"] = {
+                            f"area_{ax}_{ay}": T("Smurf.Vo.User.Tile.Area", _id=f"area_{ax}_{ay}", x=ax, y=ay, isCursed=False, fogs={}, unlockLevel=1, level=1)
+                            for ax in range(5) for ay in range(5)
+                        }
+                        changed = True
+                if changed:
                     save_player(uid, data)
                 return data
         except Exception:
@@ -376,6 +473,8 @@ def handle(service, method, uid, params):
     if service == "Smurf.Service.Game.Map":
         if method == "get": return load_player(uid)["map"]
         return True
+    if service == "Smurf.Service.Game.Dealer":
+        return T("Smurf.Vo.User.Tile.Dealer", _id="dealer_1", metaId="dealer_1", x=10, y=10)
     if service == "Smurf.Service.Game.League":
         if method in ("getLeaguesByScore", "getLeaguesByMember"): return {"list": [], "total": 0, "currentPage": 0}
         return True
@@ -438,7 +537,14 @@ def crossdomain():
 def root(): return send_file(os.path.join(BASE_DIR, 'login.html'))
 
 @app.route('/game')
-def game(): return send_file(os.path.join(BASE_DIR, 'index.html'))
+def game():
+    user = request.args.get('user', '').strip()
+    res = app.make_response(send_file(os.path.join(BASE_DIR, 'index.html')))
+    if user:
+        _CURRENT_USER['uid'] = user
+        load_player(user)
+        res.set_cookie('smurfs_user', user, samesite='Lax')
+    return res
 
 @app.after_request
 def add_cors_headers(res):
