@@ -14,29 +14,71 @@
     <div id="ruffle-container"></div>
     
     <script>
+        var _activeUser = new URLSearchParams(window.location.search).get('user') || 'guest';
+
         window.trackEvent = function(...args) { console.log("JS trackEvent:", args); };
+        window.trackLoading = function(...args) { console.log("JS trackLoading:", args); };
+        window.pushTracking = function(...args) { console.log("JS pushTracking:", args); };
+        window.flushTracking = function() {};
+        window.trackTutorial = function(...args) { console.log("JS trackTutorial:", args); };
+        window.tp_earn = function() {};
         window.log = function(...args) { console.log("JS log:", args); };
-        window.getUserId = function() { return new URLSearchParams(window.location.search).get('user') || 'guest'; };
+        window.getURL = function() { return window.location.protocol; };
+        window.getUserId = function() { return _activeUser; };
         window.isLoggedIn = function() { return true; };
         window.getConfig = function() { return "{}"; };
         window.showPayment = function() { console.log("JS showPayment blocked"); };
 
+        window.myApp = {
+            saveLog: function(msg) { console.warn("SWF Error Log:", msg); },
+            showPayment: function(key, extra) { console.log("myApp.showPayment:", key, extra); },
+            refresh: function() { window.location.reload(); },
+            paymentCountry: "US",
+            store: {
+                buy: function(type, pkgId, cb) { console.log("myApp.store.buy:", type, pkgId, cb); }
+            },
+            getVip: function() {
+                return {
+                    subscribe: function() {},
+                    modify: function() {},
+                    upgrade: function() {},
+                    cancel: function() {},
+                    reactive: function() {}
+                };
+            }
+        };
+
+        window.social = {
+            checkLike: function(id, cb) { console.log("social.checkLike:", id, cb); },
+            beforeUpload: function(cb) { console.log("social.beforeUpload:", cb); }
+        };
+
         window.RufflePlayer = window.RufflePlayer || {};
-        window.RufflePlayer.config = { "legacy": true };
+        window.RufflePlayer.config = {
+            "publicPath": undefined,
+            "polyfills": true,
+            "autoplay": "on",
+            "unmuteOverlay": "hidden",
+            "letterbox": "on",
+            "logLevel": "warn"
+        };
 
         window.addEventListener("load", () => {
-            var user = new URLSearchParams(window.location.search).get('user') || 'guest';
-            
-            var fvString = "baseUri=" + encodeURIComponent("http://127.0.0.1/") + 
-                           "&base=" + encodeURIComponent("http://127.0.0.1/") + 
-                           "&server=" + encodeURIComponent("http://127.0.0.1/") + 
-                           "&cdn=" + encodeURIComponent("http://127.0.0.1/assets/") + 
-                           "&static=" + encodeURIComponent("http://127.0.0.1/assets/") + 
-                           "&locale=en_US&lang=en_US&language=en_US&meta=v1" + 
-                           "&token=" + user + "&user=" + user + 
+            var user = _activeUser;
+            var origin = window.location.origin + "/";
+            var protoRelBase = "//" + window.location.host + "/";
+            var protoRelAssets = "//" + window.location.host + "/assets/";
+
+            var fvString = "baseUri=" + encodeURIComponent(protoRelBase) +
+                           "&base=" + encodeURIComponent(origin) +
+                           "&server=" + encodeURIComponent(origin) +
+                           "&cdn=" + encodeURIComponent(protoRelAssets) +
+                           "&static=" + encodeURIComponent(protoRelAssets) +
+                           "&locale=en_US&lang=en_US&language=en_US&meta=v1" +
+                           "&token=" + encodeURIComponent(user) + "&user=" + encodeURIComponent(user) +
                            "&isNewPlayer=0&currencyUsed=USD&loader=Smurfs2.swf&swf=Smurfs2.swf";
 
-            const swfUrl = "/assets/Smurfs2.swf?v=" + Date.now() + "&" + fvString;
+            const swfUrl = "/assets/Smurfs2.swf?v=" + Date.now();
 
             const ruffle = window.RufflePlayer.newest();
             const player = ruffle.createPlayer();
@@ -44,7 +86,7 @@
 
             player.load({
                 url: swfUrl,
-                base: "/",
+                base: origin,
                 allowScriptAccess: true,
                 allowNetworking: "all",
                 wmode: "direct",
@@ -53,7 +95,7 @@
                 quality: "high",
                 bgcolor: "#000000",
                 autoplay: "on",
-                flashvars: fvString,
+                parameters: fvString,
                 logLevel: "warn"
             });
         });

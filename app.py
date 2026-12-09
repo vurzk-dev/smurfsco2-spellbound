@@ -145,7 +145,7 @@ def _amf_class(fqcn):
         _AMF_CLASSES[fqcn] = cls
     return cls
 
-_amf_class("mx.collections.ArrayCollection")
+_amf_class("flex.messaging.io.ArrayCollection")
 
 def wrap_amf(obj):
     if isinstance(obj, dict):
@@ -171,122 +171,193 @@ def w3cdtf(ts=None):
 
 def mk_game_profile(uid):
     now = w3cdtf()
-    neighbors_list = [
-        T("com.ubisoft.smurf2.social.vo.NeighborVO", _id=str(uid), type="self", name=str(uid)),
-        T("com.ubisoft.smurf2.social.vo.NeighborVO", _id="papa", type="npc", name="Papa")
-    ]
-    dummy_avatar = T("com.ubisoft.smurf2.game.vo.character.UserAvatarVO", _id=str(uid), metaId="Avatar_Smurf_Original", type="Avatar", x=15, y=15)
-    
-    return T("com.ubisoft.smurf2.game.vo.GameProfileVO",
-             _id=str(uid), name=str(uid), level=1, socialLevel=1,
-             currencies=T("com.ubisoft.smurf2.game.vo.CurrenciesVO", 
+    neighbors_map = {
+        str(uid): T("Smurf.Vo.User.Neighbor", _id=str(uid), type="self", name=str(uid), level=1),
+        "papa": T("Smurf.Vo.User.Neighbor", _id="papa", type="npc", name="Papa", level=1),
+    }
+    return T("Smurf.Vo.User.Profile",
+             _id=str(uid), name=str(uid), level=1, socialLevel=1, cookies=1,
+             currencies=T("Smurf.Vo.User.Currencies",
                            _id="currencies", blue=5000, red=50, smurfiness=100, energy=50, xp=0, socialXp=0,
                            wood=500, stone=500, maxEnergy=50, energyTimer=0),
-             ubiCredit=50, avatar=dummy_avatar,
+             ubiCredit=50, avatar=None,
              currentMapId=str(uid) + "_map", currentLeagueMapId="",
              currentLeagueId="", currentLeague=None, departureLeagueDate="", currentTutorialId="",
              serverDate=now, lastRechargeDate=now, nextEnergyCountdown=300,
              mistiming=0, zoomRate=1.0, isPlayingSound=True, isDisplayNews=False,
-             avatarClothes=T("mx.collections.ArrayCollection", source=[]),
-             treasureMaps=T("mx.collections.ArrayCollection", source=[]),
-             neighbors=T("mx.collections.ArrayCollection", source=neighbors_list),
-             neighborActions=T("mx.collections.ArrayCollection", source=[]),
-             counter=T("com.ubisoft.smurf2.game.vo.UserCounterVO", lastLotteryId=0, totalPlayTime=0),
-             saleMasks=T("mx.collections.ArrayCollection", source=[]), 
-             stash=T("mx.collections.ArrayCollection", source=[]), 
-             unlock=T("mx.collections.ArrayCollection", source=[]), 
-             scrap=T("com.ubisoft.smurf2.game.vo.ScrapVO", _id="scrap", messageCount=0),
+             avatarClothes={},
+             treasureMaps={},
+             neighbors=neighbors_map,
+             neighborActions={},
+             counter=T("Smurf.Vo.User.Counter",
+                       lastLotteryId=0, totalPlayTime=0,
+                       boughtProducts={}, premiumIncreases={}, plotUnlockTimes={},
+                       potions={}, dailyNeighborGifts={}, crafts={}, craftLevel={},
+                       finishedQuests={}, startedQuests={}, dailyGifts={}, hiringRequest={},
+                       dailyReplayedAction=0, dailySocialXpGained=0,
+                       leagueInviteRequest={}, finishedEvents={}, startedEvents={}),
+             saleMasks={},
+             stash={},
+             unlock={},
+             scrap=T("Smurf.Vo.User.Scrap", _id="scrap", messageCount=0),
              vipLevel=0, vipEndDate=None, vipAutoRenew=False, vipRenewFailed=False,
              isVipDailyBonusAvailable=False, isVipSpecialGoodsAvailable=False, vipSpecialGoodsId=None,
              lastDealDate=None, lastFreeStallPromoteDate=None, lastPromoDate=None, lastCustomOfferDate=None,
-             customOfferId=None, 
-             collections=T("mx.collections.ArrayCollection", source=[]),
-             collectables=T("mx.collections.ArrayCollection", source=[]),
-             collectionProgress=0, 
-             badges=T("mx.collections.ArrayCollection", source=[]),
-             shards=T("mx.collections.ArrayCollection", source=[]),
-             isPapaUnlocked=False, 
-             invitedFriends=T("mx.collections.ArrayCollection", source=[]),
-             settings=T("com.ubisoft.smurf2.game.vo.SettingsVO", _id="settings", musicVolume=1.0, soundVolume=1.0))
+             customOfferId=None,
+             collections={},
+             collectables={},
+             collectionProgress=0,
+             badges={},
+             shards={},
+             isPapaUnlocked=False,
+             invitedFriends={},
+             settings={"_id": "settings", "musicVolume": 1.0, "soundVolume": 1.0})
 
 def mk_user_map(uid):
-    return T("com.ubisoft.smurf2.game.vo.UserMapVO",
+    return T("Smurf.Vo.User.Map",
              _id=str(uid) + "_map", metaId="default_map", protoId="default_proto", name="Map",
-             width=30, height=30,
-             areas=T("mx.collections.ArrayCollection", source=[]), 
-             decorations=T("mx.collections.ArrayCollection", source=[]), 
-             houses=T("mx.collections.ArrayCollection", source=[]), 
-             npcs=T("mx.collections.ArrayCollection", source=[]), 
-             neighborGifts=T("mx.collections.ArrayCollection", source=[]), 
-             debrises=T("mx.collections.ArrayCollection", source=[]), 
-             farmlands=T("mx.collections.ArrayCollection", source=[]), 
-             workshops=T("mx.collections.ArrayCollection", source=[]), 
-             grounds=T("mx.collections.ArrayCollection", source=[]), 
-             mines=T("mx.collections.ArrayCollection", source=[]), 
-             ponds=T("mx.collections.ArrayCollection", source=[]), 
-             barns=T("mx.collections.ArrayCollection", source=[]), 
-             pets=T("mx.collections.ArrayCollection", source=[]), 
-             monsters=T("mx.collections.ArrayCollection", source=[]), 
-             leagueBuildings=T("mx.collections.ArrayCollection", source=[]), 
-             wonders=T("mx.collections.ArrayCollection", source=[]), 
-             camps=T("mx.collections.ArrayCollection", source=[]), 
-             dealers=T("mx.collections.ArrayCollection", source=[]), 
-             stalls=T("mx.collections.ArrayCollection", source=[]), 
-             weather=None, engagedSupply=0, supplyLimit=100, 
-             daytimeStartDate=w3cdtf(), 
-             tiles=T("mx.collections.ArrayCollection", source=[]))
+             areas={"area_0": T("Smurf.Vo.User.Tile.Area", _id="area_0", metaId="area_default", x=0, y=0)},
+             decorations={},
+             houses={},
+             npcs={},
+             neighborGifts={},
+             debrises={},
+             farmlands={},
+             workshops={},
+             grounds={},
+             mines={},
+             ponds={},
+             barns={},
+             pets={},
+             monsters={},
+             leagueBuildings={},
+             wonders={},
+             camps={},
+             dealers={},
+             stalls={},
+             weather=None, engagedSupply=0, supplyLimit=100,
+             daytimeStartDate=w3cdtf())
 
 def mk_metadata():
-    return T("com.ubisoft.smurf2.game.vo.MetaDataVO",
-        config=T("com.ubisoft.smurf2.game.vo.ConfigVO", _id="config", 
-                 energyRechargeInterval=300, energyMax=50, blueRechargeInterval=60, redRechargeInterval=120,
-                 maxFriends=50, maxNeighbors=50, energyCostPerAction=1, maxLevel=100),
+    return T("Smurf.Vo.Meta.Util.Universe",
+        config=T("Smurf.Vo.Meta.Config", _id="config",
+                 dayDuration=14400, nightDuration=14400, transitionDuration=4,
+                 energyRechargeInterval=300, seasonId="default_season",
+                 freeStallPromteTime=86400, supplyLimit=100),
+        maps={
+            "default_map": T("Smurf.Vo.Meta.Map",
+                             _id="default_map", name="Default Map", rows=30, cols=30, teleportX=15, teleportY=15,
+                             normalGridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="grid_normal", rows=1, cols=1, artClassName="Asset_Tile_Default"),
+                             cursedGridEntity=T("Smurf.Vo.Meta.Util.GridEntity", _id="grid_cursed", rows=1, cols=1, artClassName="Asset_Tile_Default"))
+        },
+        areas={
+            "area_default": T("Smurf.Vo.Meta.Tile.Area", _id="area_default", rows=30, cols=30)
+        },
+        artClass=T("Smurf.Vo.Meta.ArtClass", lookup={
+            "Asset_Tile_Default": "SandFloorTile_Package.swf",
+            "Asset_Currency_Blue": "Smurfette_Package3.swf",
+            "Avatar_Smurf_Original": "Smurfette_Package3.swf",
+        }),
+        soundClass=T("Smurf.Vo.Meta.SoundClass", lookup={}),
         currencies={
-            "blue": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="blue", sortedArtClassNames=T("mx.collections.ArrayCollection", source=[T("com.ubisoft.smurf2.game.vo.ArtClassNameVO", value=1, key="Asset_Currency_Blue")])),
-            "red": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="red"),
-            "energy": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="energy"),
-            "wood": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="wood"),
-            "stone": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="stone"),
-            "smurfiness": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="smurfiness"),
-            "xp": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="xp"),
-            "socialXp": T("com.ubisoft.smurf2.game.vo.CurrencyVO", _id="socialXp")
+            "blue": T("Smurf.Vo.Meta.Currency", _id="blue", sortedArtClassNames=T("flex.messaging.io.ArrayCollection", source=[{"value": 1, "key": "Asset_Currency_Blue"}])),
+            "red": T("Smurf.Vo.Meta.Currency", _id="red"),
+            "energy": T("Smurf.Vo.Meta.Currency", _id="energy"),
+            "wood": T("Smurf.Vo.Meta.Currency", _id="wood"),
+            "stone": T("Smurf.Vo.Meta.Currency", _id="stone"),
+            "smurfiness": T("Smurf.Vo.Meta.Currency", _id="smurfiness"),
+            "xp": T("Smurf.Vo.Meta.Currency", _id="xp"),
+            "socialXp": T("Smurf.Vo.Meta.Currency", _id="socialXp")
         },
-        levelUps=T("mx.collections.ArrayCollection", source=[T("com.ubisoft.smurf2.game.vo.LevelUpVO", _id="1", xpLimit=100, reward=T("com.ubisoft.smurf2.game.vo.RewardVO", _id="r1", blue=100))]),
-        socialLevelUps=T("mx.collections.ArrayCollection", source=[T("com.ubisoft.smurf2.game.vo.SocialLevelUpVO", _id="1", xpLimit=100)]),
-        leagueLevelUps=T("mx.collections.ArrayCollection", source=[T("com.ubisoft.smurf2.game.vo.LeagueLevelUpVO", _id="1", xpLimit=100)]),
-        leagueHonorLevelUps=T("mx.collections.ArrayCollection", source=[T("com.ubisoft.smurf2.game.vo.LeagueHonorLevelUpVO", _id="1", honorLimit=100)]),
-        vips=T("mx.collections.ArrayCollection", source=[T("com.ubisoft.smurf2.game.vo.VipVO", _id="1", privileges=T("mx.collections.ArrayCollection", source=[]), currencies=T("mx.collections.ArrayCollection", source=[]))]),
+        levelUps={"1": T("Smurf.Vo.Meta.LevelUp", _id="1", xpLimit=100, reward={"_id": "r1", "blue": 100})},
+        socialLevelUps={"1": T("Smurf.Vo.Meta.SocialLevelUp", _id="1", xpLimit=100)},
+        leagueLevelUps={"1": T("Smurf.Vo.Meta.League.LevelUp", _id="1", xpLimit=100)},
+        leagueHonorLevelUps={"1": T("Smurf.Vo.Meta.League.HonorLevelUp", _id="1", honorLimit=100)},
+        vips={"1": T("Smurf.Vo.Meta.Vip", _id="1", privileges={}, currencies={})},
         resources={
-            "wood": T("com.ubisoft.smurf2.game.vo.ResourceVO", _id="wood", ubiCredit=1),
-            "stone": T("com.ubisoft.smurf2.game.vo.ResourceVO", _id="stone", ubiCredit=1)
+            "wood": T("Smurf.Vo.Meta.Resource", _id="wood", ubiCredit=1),
+            "stone": T("Smurf.Vo.Meta.Resource", _id="stone", ubiCredit=1)
         },
-        tutorials=T("mx.collections.ArrayCollection", source=[]),
-        badges=T("mx.collections.ArrayCollection", source=[]),
-        collections=T("mx.collections.ArrayCollection", source=[]),
-        items=T("mx.collections.ArrayCollection", source=[]),
-        buildings=T("mx.collections.ArrayCollection", source=[]),
-        avatars=T("mx.collections.ArrayCollection", source=[]),
-        decorations=T("mx.collections.ArrayCollection", source=[]),
-        houses=T("mx.collections.ArrayCollection", source=[]),
-        workshops=T("mx.collections.ArrayCollection", source=[]),
-        crops=T("mx.collections.ArrayCollection", source=[]),
-        quests=T("mx.collections.ArrayCollection", source=[]),
-        achievements=T("mx.collections.ArrayCollection", source=[]),
-        specialOffers=T("mx.collections.ArrayCollection", source=[]),
-        shop=T("com.ubisoft.smurf2.game.vo.ShopVO", _id="shop", items=T("mx.collections.ArrayCollection", source=[]), categories=T("mx.collections.ArrayCollection", source=[])),
-        stash=T("mx.collections.ArrayCollection", source=[]),
-        weather=T("mx.collections.ArrayCollection", source=[]),
-        leagues=T("mx.collections.ArrayCollection", source=[])
+        tutorials={},
+        badges={},
+        collections={},
+        items={},
+        buildings={},
+        avatars={
+            "Avatar_Smurf_Original": T("Smurf.Vo.Meta.Avatar", _id="Avatar_Smurf_Original", type="Avatar", artClassName="Avatar_Smurf_Original", isPremium=False, unlocked=True)
+        },
+        decorations={},
+        houses={},
+        workshops={},
+        crops={},
+        quests={},
+        questChains={},
+        shopGoods={},
+        specialGoods={},
+        featuredGoods={},
+        shopTabs={},
+        stashTabs={},
+        shopKits={},
+        events={},
+        seasons={
+            "default_season": T("Smurf.Vo.Meta.Season", _id="default_season", weatherOdds={}, categories={})
+        },
+        weathers={},
+        debrises={},
+        farmingWorkshops={},
+        farmingRecipes={},
+        craftingWorkshops={},
+        craftingRecipes={},
+        miningWorkshops={},
+        miningRecipes={},
+        fishingWorkshops={},
+        fishingRecipes={},
+        zones={},
+        camps={},
+        craftingRecipeLevels={},
+        farmingWorkshopLevels={},
+        speedUps={},
+        cropSpeedUps={},
+        gifts={},
+        news={},
+        grounds={},
+        wallPosts={},
+        products={},
+        barns={},
+        pets={},
+        monsters={},
+        neighborGifts={},
+        fakeNeighbors={},
+        packages={},
+        customOffers={},
+        neighborRewards={},
+        fogs={},
+        categories={},
+        houseCollects={},
+        wonders={},
+        npcs={}
     )
+
+def save_player(uid, data):
+    path = os.path.join(SAVES_DIR, f"{uid}.json")
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
 
 def load_player(uid):
     path = os.path.join(SAVES_DIR, f"{uid}.json")
     if os.path.exists(path):
         try:
-            with open(path) as f: return json.load(f)
-        except: pass
-    p = {"profile": mk_game_profile(uid), "map": mk_user_map(uid)}
-    with open(path, 'w') as f: json.dump(p, f)
+            with open(path, encoding='utf-8') as f:
+                data = json.load(f)
+            if data.get("profile", {}).get("_explicitType") == "Smurf.Vo.User.Profile":
+                if "cookies" not in data:
+                    data["cookies"] = 1
+                    save_player(uid, data)
+                return data
+        except Exception:
+            pass
+    p = {"cookies": 1, "profile": mk_game_profile(uid), "map": mk_user_map(uid)}
+    save_player(uid, p)
     return p
 
 def handle(service, method, uid, params):
@@ -297,8 +368,9 @@ def handle(service, method, uid, params):
         if method == "getMeta": return mk_metadata()
         if method == "chooseAvatar":
             p = load_player(uid)
-            av = T("com.ubisoft.smurf2.game.vo.character.UserAvatarVO", _id=str(uid), metaId=params[0] if params else "Avatar_Smurf_Original", type="Avatar", x=15, y=15)
+            av = T("Smurf.Vo.User.Avatar", _id=str(uid), metaId=params[0] if params else "Avatar_Smurf_Original", type="Avatar", x=15, y=15)
             p["profile"]["avatar"] = av
+            save_player(uid, p)
             return av
         return True
     if service == "Smurf.Service.Game.Map":
@@ -322,15 +394,16 @@ def gateway():
     except Exception as e:
         return Response(b'', status=400)
     
+    active_uid = request.cookies.get('smurfs_user') or _CURRENT_USER['uid']
     response = remoting.Envelope(amfVersion=pyamf.AMF3)
-    for msg in envelope:
+    for msg_name, msg in envelope:
         target = msg.target
         service, method = target.split('/', 1) if '/' in target else ('unknown', target)
         params = list(msg.body[1:]) if len(msg.body) > 1 else []
-        try: result = handle(service, method, _CURRENT_USER['uid'], params)
+        try: result = handle(service, method, active_uid, params)
         except Exception as e: 
             result = {"error": str(e)}
-        response[msg.name] = remoting.Response((wrap_amf(result),))
+        response[msg_name] = remoting.Response(wrap_amf(result))
     return Response(remoting.encode(response).getvalue(), mimetype='application/x-amf')
 
 @app.route('/common/getAmf.php')
@@ -367,11 +440,22 @@ def root(): return send_file(os.path.join(BASE_DIR, 'login.html'))
 @app.route('/game')
 def game(): return send_file(os.path.join(BASE_DIR, 'index.html'))
 
+@app.after_request
+def add_cors_headers(res):
+    res.headers.setdefault('Access-Control-Allow-Origin', '*')
+    res.headers.setdefault('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+    res.headers.setdefault('Access-Control-Allow-Headers', 'Content-Type')
+    return res
+
 @app.route('/api/login', methods=['POST'])
 def login():
-    user = request.json.get('user', 'guest')
+    data = request.get_json(silent=True) or {}
+    user = str(data.get('user', 'guest')).strip() or 'guest'
     _CURRENT_USER['uid'] = user
-    return jsonify({'ok': True})
+    load_player(user)
+    res = jsonify({'ok': True, 'user': user})
+    res.set_cookie('smurfs_user', user, samesite='Lax')
+    return res
 
 @app.route('/<path:filename>', methods=['GET', 'POST', 'OPTIONS'])
 def catchall(filename):
@@ -381,4 +465,6 @@ def catchall(filename):
     return _serve_asset(filename)
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=80, debug=False, threaded=True)
+    host = os.environ.get('HOST', '127.0.0.1')
+    port = int(os.environ.get('PORT', 80))
+    app.run(host=host, port=port, debug=False, threaded=True)

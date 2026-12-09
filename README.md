@@ -1,36 +1,102 @@
-# smurfsco2-spellbound
+# 🍄 Smurfs&Co 2: Spellbound — Reborn
+
 [![Descargas](https://img.shields.io/github/downloads/vurzk-dev/smurfsco2-spellbound/total?label=downloads%40all)](../../releases/latest)
 [![Discord](https://img.shields.io/discord/1544079267388723200?logo=discord&label=Discord&color=blue)](https://discord.gg/r2wSKChnkF)
+[![Licencia: GPL v3](https://img.shields.io/badge/GPL%20v3-blue)](http://www.gnu.org/licenses/gpl-3.0)
 
-# Nuestra Misión 🎯:
+## 🎯 Nuestra Misión
 
-**Smurfs&Co Reborn** nace con el objetivo de devolver a los fans el clásico **Smurfs&Co**. liderado por vurzk-dev (Markut) El proyecto busca preservar la experiencia original del juego Flash, manteniendo viva la esencia del juego y, al mismo tiempo, continuar su desarrollo mediante nuevas mejoras y contenido.
+**Smurfs&Co Reborn** nace con el objetivo de devolver a los fans el clásico **The Smurfs&Co 2: Spellbound**, liderado por **vurzk-dev (Markut)**. El proyecto busca preservar la experiencia original del juego Flash mediante un backend local en Python (Flask + AMF3) y la colección de assets preservados, permitiendo ejecutarlo tanto en navegadores antiguos con Flash como en navegadores modernos mediante **Ruffle**.
 
 ---
-# Instalación 💾:
 
-## Instalación sencilla:
-<!-- - Descarga un navegador compatible con Flash. 🔦 **Recomendado:** [FlashBrowser](https://github.com/radubirsan/FlashBrowser/releases/tag/v0.81) -->
-- Descarga un navegador compatible con Flash, como [FlashBrowser](https://github.com/radubirsan/FlashBrowser/releases/tag/v0.81)
-<!-- - Instala [Flash Player 32.0.0.371](https://archive.org/download/flashplayerarchive/pub/flashplayer/installers/archive/fp_32.0.0.371_archive.zip/32_0_r0_371%2Fflashplayer32_0r0_371_winpep.exe) y reinicia el navegador. Puedes encontrar alternativas [aquí](FLASH.md). -->
-- Descarga la última versión desde el apartado [Releases](https://github.com/vurzk-dev/smurfsco2-spellbound/releases)
-<!-- espacio en blanco -->
-<!-- - Descarga el archivo `.zip` desde el apartado Releases -->
-- Extrae el archivo `.zip` y colócalo en un lugar accesible
-<!-- Markut -->
-- Ejecuta el archivo ejecutable `Smurfs and Co.exe`
-<!-- espacio en blanco -->
-- Abre tu navegador compatible con Flash y ve a: `http://127.0.0.1:80`
-<!-- espacio en blanco -->
-- ¡Disfruta! ❤️
-<!-- espacio en blanco -->
-<!-- >[!NOTE]
-> ¿Tienes problemas con FlashBrowser o buscas otra opción? Puedes consultar [aquí](FLASH.md) para encontrar otras alternativas de navegadores compatibles con Flash. -->
-<!-- espacio en blanco -->
+## 📁 Estructura del Repositorio
+
+| Ruta | Descripción |
+| :--- | :--- |
+| `app.py` | Servidor local en Python (`Flask` + `Py3AMF`) que emula el gateway AMF3 (`/common/gateway.php`, `/common/getAmf.php`), localización (`/common/L10n/...`), persistencia en `saves/<usuario>.json` y entrega de assets. |
+| `login.html` | Pantalla de inicio de sesión local (`/`) para seleccionar o crear tu perfil. |
+| `index.html` | Contenedor del juego (`/game`) con integración de **Ruffle**, `flashvars` y callbacks de `ExternalInterface`. |
+| `Spellbound/` | Builds y assets principales del cliente (`main/45008/Smurfs2.swf`, librerías Flex `.swz`, `static/`, `_extra_`, `_fb_`). |
+| `sspp/` | Assets y recursos estáticos adicionales del cliente. |
+| `promotion/` | Páginas y recursos promocionales históricos (`sco`, `ccofb`, `ccotc`). |
+| `test/` | Scripts y archivos auxiliares de prueba heredados del frontend. |
+| `Spellbound_Static7_CDN_Production.txt` | Metadatos de referencia del CDN original. |
+
 ---
-## Licencia: [![GPL v3](https://img.shields.io/badge/GPL%20v3-blue)](http://www.gnu.org/licenses/gpl-3.0)
 
-```
+## ⚙️ Instalación y Ejecución del Servidor
+
+### Opción 1: Ejecutable (Windows — Releases)
+1. Descarga la última versión desde el apartado [Releases](https://github.com/vurzk-dev/smurfsco2-spellbound/releases).
+2. Extrae el archivo `.zip` en una carpeta accesible.
+3. Ejecuta `Smurfs and Co.exe`.
+
+### Opción 2: Desde el código fuente (Python 3.9+)
+1. Clona el repositorio y entra en la carpeta del proyecto:
+   ```bash
+   git clone https://github.com/vurzk-dev/smurfsco2-spellbound.git
+   cd smurfsco2-spellbound
+   ```
+2. Crea un entorno virtual con **Python 3.9** e instala las dependencias (`flask` y `Py3AMF`):
+   ```bash
+   python3.9 -m venv .venv
+   # En Linux/macOS:
+   source .venv/bin/activate
+   # En Windows (PowerShell):
+   # .venv\Scripts\Activate.ps1
+
+   pip install flask Py3AMF
+   ```
+3. Inicia el servidor:
+   - **En Windows (puerto 80 por defecto):**
+     ```bash
+     python app.py
+     ```
+   - **En Linux sin `sudo` (puerto configurable, p. ej. `8080`):**
+     ```bash
+     PORT=8080 python app.py
+     ```
+     *(Si deseas usar el puerto `80` en Linux, ejecuta `sudo .venv/bin/python app.py`).*
+
+---
+
+## 🌐 Cómo Jugar
+
+### 🧭 En Navegadores Modernos (Google Chrome, Edge, Firefox, Brave — con Ruffle)
+No necesitas instalar Adobe Flash Player. [index.html](index.html) carga automáticamente **Ruffle** (`@ruffle-rs/ruffle@nightly`) con los `flashvars` y puentes `ExternalInterface` configurados:
+
+1. Asegúrate de tener `app.py` corriendo.
+2. Abre tu navegador moderno (por ejemplo **Google Chrome**) y entra a:
+   - `http://127.0.0.1/` (si corre en puerto `80`)
+   - `http://127.0.0.1:8080/` (si corre con `PORT=8080`)
+3. Ingresa tu nombre de usuario en la pantalla de login y haz clic en **Entrar al Juego**.
+4. Si estás depurando, abre **DevTools (`F12`) → Console / Network** para revisar los logs de Ruffle y las peticiones AMF3.
+
+### 🔦 En Navegadores Antiguos o Flash Standalone (Adobe Flash Player)
+Para ejecutar el cliente con el motor original de Flash:
+
+1. Usa un navegador compatible con Flash como [FlashBrowser v0.81](https://github.com/radubirsan/FlashBrowser/releases/tag/v0.81), o un navegador clásico con el plugin **Flash Player 32** (disponible en Internet Archive).
+2. Con `app.py` ejecutándose, abre `http://127.0.0.1/` en FlashBrowser para pasar por el login y cargar el juego.
+3. *(Opcional para depuración)* Si usas **Flash Player Content Debugger** standalone:
+   ```bash
+   flashplayer_32_sa_debug.exe "http://127.0.0.1/assets/Smurfs2.swf"
+   ```
+
+---
+
+## 💾 Guardado de Partidas y Logs
+
+- Los perfiles de cada jugador se guardan automáticamente en `saves/<usuario>.json` (incluyendo `"cookies": 1`, perfil y mapa).
+- Los registros del servidor se almacenan en `markut-logs/logs.txt`.
+
+---
+
+## 📜 Licencia
+
+[![GPL v3](https://img.shields.io/badge/GPL%20v3-blue)](http://www.gnu.org/licenses/gpl-3.0)
+
+```text
 Smurfs&Co Reborn es un proyecto de preservación.
 Copyright (C) 2026 vurzk-dev
 See the GNU General Public License <https://www.gnu.org/licenses/>.
