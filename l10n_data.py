@@ -1,6 +1,9 @@
 """Complete localization catalog extracted from Smurfs2.swf WG._p keys."""
 
-L10N_STRINGS = {'Asset_Currency_': 'Asset Currency',
+L10N_STRINGS = {'': '',
+ '_Description': '',
+ '_Title': '',
+ 'Asset_Currency_': 'Asset Currency',
  'Asset_Currency_NeighborEnergy_Title': 'Neighbor Energy',
  'Asset_Currency_blue_Description': 'Village Currency',
  'Asset_Currency_blue_Title': 'Blueberries',

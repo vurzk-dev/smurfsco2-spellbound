@@ -4,6 +4,7 @@
 import json
 import logging
 import os
+import re
 import struct
 import sys
 
@@ -19,6 +20,7 @@ from game_data import (
     mk_game_profile,
     mk_metadata,
     mk_user_map,
+    w3cdtf,
 )
 
 if getattr(sys, 'frozen', False):
@@ -98,7 +100,11 @@ VALID_MO = build_mo(L10N_STRINGS)
 
 
 def _serve_asset(filename):
-    filename = filename.replace('http://127.0.0.1/', '').replace('https://127.0.0.1/', '')
+    raw_name = str(filename or '').strip().lstrip('/').replace('\\', '/')
+    if raw_name == 'null' or raw_name.endswith(('library/null', '/null')):
+        return Response(b'', status=204)
+
+    filename = raw_name.replace('http://127.0.0.1/', '').replace('https://127.0.0.1/', '')
     for token in ('null/', 'undefined/', 'NaN/', '/null', '/undefined', '/NaN'):
         filename = filename.replace(token, '')
     filename = filename.lstrip('/').replace('\\', '/').replace('//', '/')
@@ -154,6 +160,8 @@ def _serve_asset(filename):
         return Response('{}', mimetype='application/json')
     if filename.endswith('.mo'):
         return Response(VALID_MO, mimetype='application/octet-stream')
+    if filename == 'null' or filename.endswith(('library/null', '/null')):
+        return Response(b'', status=204)
 
     log.warning('404: %s', filename)
     return Response('', status=404)
@@ -194,62 +202,122 @@ def wrap_amf(obj):
     return obj
 
 
+def _sanitize_uid(uid):
+    """Restrict player IDs to safe filename characters."""
+    cleaned = re.sub(r'[^A-Za-z0-9_-]', '', str(uid or '').strip())
+    return cleaned or 'guest'
+
+
 def save_player(uid, data):
-    path = os.path.join(SAVES_DIR, f'{uid}.json')
+    safe_uid = _sanitize_uid(uid)
+    path = os.path.join(SAVES_DIR, f'{safe_uid}.json')
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
 def load_player(uid):
-    path = os.path.join(SAVES_DIR, f'{uid}.json')
+    safe_uid = _sanitize_uid(uid)
+    path = os.path.join(SAVES_DIR, f'{safe_uid}.json')
     if os.path.exists(path):
         try:
             with open(path, encoding='utf-8') as f:
                 data = json.load(f)
             if data.get('profile', {}).get('_explicitType') == 'Smurf.Vo.User.Profile':
                 if ensure_player_schema(data):
-                    save_player(uid, data)
+                    save_player(safe_uid, data)
                 return data
         except Exception:
             pass
     p = {
         'cookies': 1,
         'schemaVersion': MAP_SCHEMA_VERSION,
-        'profile': mk_game_profile(uid),
-        'map': mk_user_map(uid),
+        'profile': mk_game_profile(safe_uid),
+        'map': mk_user_map(safe_uid),
     }
-    save_player(uid, p)
+    save_player(safe_uid, p)
     return p
+
+
+def _find_map_entity(user_map, entity_id):
+    for bucket in ('houses', 'decorations', 'debrises', 'farmlands', 'workshops', 'mines', 'ponds'):
+        group = user_map.get(bucket)
+        if isinstance(group, dict) and entity_id in group:
+            return bucket, group
+    return None, None
 
 
 def handle(service, method, uid, params):
     """Dispatch an AMF3 service/method invocation for the active player."""
+    safe_uid = _sanitize_uid(uid)
     if service == 'Panda.Basis.Service':
-        return 'tok_' + str(uid) if method == 'refresh' else True
+        return 'tok_' + safe_uid if method == 'refresh' else True
     if service == 'Smurf.Service.Game.User':
         if method == 'get':
-            return load_player(uid)['profile']
+            return load_player(safe_uid)['profile']
         if method == 'getUpdate':
             return []
         if method == 'getMeta':
             return mk_metadata()
         if method == 'chooseAvatar':
-            p = load_player(uid)
+            p = load_player(safe_uid)
             av = T(
                 'Smurf.Vo.User.Avatar',
-                _id=str(uid),
+                _id=safe_uid,
                 metaId=params[0] if params else 'Avatar_Smurf_Original',
                 type='Avatar',
                 x=50,
                 y=50,
             )
             p['profile']['avatar'] = av
-            save_player(uid, p)
+            save_player(safe_uid, p)
             return av
         return True
     if service == 'Smurf.Service.Game.Map':
         if method == 'get':
-            return load_player(uid)['map']
+            return load_player(safe_uid)['map']
+        if method in ('unlockArea', 'uncurseArea', 'unlock') and params:
+            p = load_player(safe_uid)
+            area = p['map'].get('areas', {}).get(str(params[0]))
+            if isinstance(area, dict):
+                area['isCursed'] = False
+                save_player(safe_uid, p)
+            return True
+        return True
+    if service in ('Smurf.Service.Game.House', 'Smurf.Service.Game.Decoration'):
+        p = load_player(safe_uid)
+        m = p['map']
+        eid = str(params[0]) if params else ''
+        if method == 'buy' and len(params) >= 3:
+            bucket = 'houses' if service.endswith('House') else 'decorations'
+            vo_type = 'Smurf.Vo.User.Tile.House' if bucket == 'houses' else 'Smurf.Vo.User.Tile.Decoration'
+            item_type = 'House' if bucket == 'houses' else 'Decoration'
+            new_id = f'{item_type.lower()}_{len(m.get(bucket, {})) + 1}'
+            entry = T(vo_type, _id=new_id, metaId=eid, type=item_type, x=int(params[1]), y=int(params[2]))
+            if bucket == 'houses':
+                entry.update(level=1, buildStatus=3, lastCollectDate=w3cdtf())
+            m.setdefault(bucket, {})[new_id] = entry
+            save_player(safe_uid, p)
+            return entry
+        bucket, group = _find_map_entity(m, eid)
+        if group is not None:
+            if method == 'move' and len(params) >= 3:
+                group[eid]['x'] = int(params[1])
+                group[eid]['y'] = int(params[2])
+            elif method == 'rotate':
+                group[eid]['isFlipped'] = not bool(group[eid].get('isFlipped', False))
+            elif method in ('sell', 'stash'):
+                group.pop(eid, None)
+            elif method == 'collect' and bucket == 'houses':
+                group[eid]['lastCollectDate'] = w3cdtf()
+            elif method == 'upgrade' and bucket == 'houses':
+                group[eid]['level'] = int(group[eid].get('level', 1)) + 1
+            save_player(safe_uid, p)
+        return True
+    if service == 'Smurf.Service.Game.Debris':
+        if method == 'cut' and params:
+            p = load_player(safe_uid)
+            p['map'].get('debrises', {}).pop(str(params[0]), None)
+            save_player(safe_uid, p)
         return True
     if service == 'Smurf.Service.Game.Dealer':
         return T('Smurf.Vo.User.Tile.Dealer', _id='dealer_1', metaId='dealer_1', x=53, y=53)
@@ -341,9 +409,10 @@ def game():
     user = request.args.get('user', '').strip()
     res = app.make_response(send_file(os.path.join(BASE_DIR, 'index.html')))
     if user:
-        _CURRENT_USER['uid'] = user
-        load_player(user)
-        res.set_cookie('smurfs_user', user, samesite='Lax')
+        safe_user = _sanitize_uid(user)
+        _CURRENT_USER['uid'] = safe_user
+        load_player(safe_user)
+        res.set_cookie('smurfs_user', safe_user, samesite='Lax')
     return res
 
 
@@ -358,7 +427,7 @@ def add_cors_headers(res):
 @app.route('/api/login', methods=['POST'])
 def login():
     data = request.get_json(silent=True) or {}
-    user = str(data.get('user', 'guest')).strip() or 'guest'
+    user = _sanitize_uid(data.get('user', 'guest'))
     _CURRENT_USER['uid'] = user
     load_player(user)
     res = jsonify({'ok': True, 'user': user})

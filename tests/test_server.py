@@ -1,0 +1,77 @@
+"""Unit tests for the Smurf & Co: Spellbound local Flask/AMF3 server."""
+
+import os
+import shutil
+import struct
+import tempfile
+import unittest
+
+import pyamf
+from pyamf import remoting
+
+import app as srv
+import game_data
+
+
+class ServerTests(unittest.TestCase):
+    def setUp(self):
+        self._orig_saves = srv.SAVES_DIR
+        self.tmp_dir = tempfile.mkdtemp(prefix='smurfs_test_')
+        srv.SAVES_DIR = self.tmp_dir
+        self.client = srv.app.test_client()
+
+    def tearDown(self):
+        srv.SAVES_DIR = self._orig_saves
+        shutil.rmtree(self.tmp_dir, ignore_errors=True)
+
+    def test_sanitize_uid_blocks_path_traversal(self):
+        self.assertEqual(srv._sanitize_uid('../etc/passwd'), 'etcpasswd')
+        self.assertEqual(srv._sanitize_uid('///'), 'guest')
+        self.assertEqual(srv._sanitize_uid('player_01-ok'), 'player_01-ok')
+
+    def test_null_asset_and_favicon_return_204(self):
+        self.assertEqual(self.client.get('/assets//library/null').status_code, 204)
+        self.assertEqual(self.client.get('/assets/null').status_code, 204)
+        self.assertEqual(self.client.get('/favicon.ico').status_code, 204)
+
+    def test_l10n_mo_binary_header_and_keys(self):
+        res = self.client.get('/common/L10n/en_US/smurf.mo')
+        self.assertEqual(res.status_code, 200)
+        magic, rev, count = struct.unpack('<III', res.data[:12])
+        self.assertEqual(magic, 0x950412DE)
+        self.assertEqual(rev, 0)
+        self.assertGreaterEqual(count, 500)
+
+    def test_get_amf_meta_and_proto_map(self):
+        for url in ('/common/getAmf.php?type=Meta&v=v1', '/common/getAmf.php?type=Map&id=default_proto'):
+            res = self.client.get(url)
+            self.assertEqual(res.status_code, 200)
+            decoded = next(pyamf.decode(res.data, encoding=pyamf.AMF3))
+            self.assertIsInstance(decoded, dict)
+
+    def test_gateway_avatar_and_entity_persistence(self):
+        self.client.get('/game?user=unit_player')
+        env = remoting.Envelope(amfVersion=pyamf.AMF3)
+        env['/1'] = remoting.Request(target='Smurf.Service.Game.User/chooseAvatar', body=[1, 'Avatar_Sassette_Original'])
+        env['/2'] = remoting.Request(target='Smurf.Service.Game.Decoration/buy', body=[2, 'deco_oak', 51, 52])
+        res = self.client.post('/common/gateway.php', data=remoting.encode(env).getvalue(), content_type='application/x-amf')
+        self.assertEqual(res.status_code, 200)
+
+        saved = srv.load_player('unit_player')
+        self.assertEqual(saved['profile']['avatar']['metaId'], 'Avatar_Sassette_Original')
+        self.assertTrue(any(d['metaId'] == 'deco_oak' and d['x'] == 51 for d in saved['map']['decorations'].values()))
+
+    def test_schema_migration_backfills_old_save(self):
+        legacy = {
+            'profile': game_data.mk_game_profile('legacy'),
+            'map': {'areas': {'area_0': {}}, 'decorations': {}, 'houses': {}, 'debrises': {}, 'npcs': {}},
+        }
+        changed = game_data.ensure_player_schema(legacy)
+        self.assertTrue(changed)
+        self.assertEqual(legacy['schemaVersion'], game_data.MAP_SCHEMA_VERSION)
+        self.assertEqual(len(legacy['map']['areas']), 100)
+        self.assertTrue(legacy['map']['weather'])
+
+
+if __name__ == '__main__':
+    unittest.main()

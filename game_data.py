@@ -9,7 +9,7 @@ MAP_COLS = 100
 AREA_GRID_SIZE = 10
 TELEPORT_X = 1200
 TELEPORT_Y = 1200
-MAP_SCHEMA_VERSION = 4
+MAP_SCHEMA_VERSION = 5
 
 
 def T(fqcn, **fields):
@@ -59,8 +59,8 @@ def build_default_areas():
 def build_default_village_objects():
     """Build initial decorations, houses, debrises, and NPCs around tile (50, 50)."""
     decorations = {
-        "deco_tree_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_1", metaId="deco_dogwood", type="Decoration", x=42, y=44),
-        "deco_tree_2": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_2", metaId="deco_dogwood", type="Decoration", x=58, y=45),
+        "deco_tree_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_1", metaId="deco_dogwood", type="Decoration", x=39, y=43),
+        "deco_tree_2": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_2", metaId="deco_dogwood", type="Decoration", x=60, y=44),
         "deco_oak_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_oak_1", metaId="deco_oak", type="Decoration", x=41, y=52),
         "deco_pine_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_pine_1", metaId="deco_pine", type="Decoration", x=59, y=54),
         "deco_fl_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_fl_1", metaId="deco_blue_flowers", type="Decoration", x=48, y=51),
@@ -71,10 +71,11 @@ def build_default_village_objects():
         pid = f"deco_path_{idx}"
         decorations[pid] = T("Smurf.Vo.User.Tile.Decoration", _id=pid, metaId="deco_path", type="Decoration", x=px, y=py)
 
+    now = w3cdtf()
     houses = {
-        "house_1": T("Smurf.Vo.User.Tile.House", _id="house_1", metaId="house_brainy", type="House", x=45, y=45, level=1),
-        "house_2": T("Smurf.Vo.User.Tile.House", _id="house_2", metaId="house_farmer", type="House", x=55, y=46, level=1),
-        "house_3": T("Smurf.Vo.User.Tile.House", _id="house_3", metaId="house_clumsy", type="House", x=45, y=54, level=1),
+        "house_1": T("Smurf.Vo.User.Tile.House", _id="house_1", metaId="house_brainy", type="House", x=45, y=45, level=1, buildStatus=3, lastCollectDate=now),
+        "house_2": T("Smurf.Vo.User.Tile.House", _id="house_2", metaId="house_farmer", type="House", x=55, y=46, level=1, buildStatus=3, lastCollectDate=now),
+        "house_3": T("Smurf.Vo.User.Tile.House", _id="house_3", metaId="house_clumsy", type="House", x=45, y=54, level=1, buildStatus=3, lastCollectDate=now),
     }
 
     debrises = {
@@ -260,6 +261,20 @@ def _make_house_meta(hid, art_class, npc_id, rows=3, cols=3):
     )
 
 
+def _make_shop_good(gid, target_type, target_id, tab_id, blue_cost=50):
+    return T(
+        "Smurf.Vo.Meta.Item.ShopGoods",
+        _id=gid,
+        targetType=target_type,
+        targetId=target_id,
+        tabs={tab_id: tab_id},
+        cost={"blue": blue_cost},
+        unlockLevel=1,
+        isActive=True,
+        isDisplay=True,
+    )
+
+
 def mk_metadata():
     """Build Universe metadata containing maps, artClass mappings, avatars, and village entities."""
     return T(
@@ -412,7 +427,21 @@ def mk_metadata():
         monsters={},
         leagueBuildings={},
         leagueMapLevels={},
-        shopGoods={},
+        shopTabs={
+            "tab_deco": T("Smurf.Vo.Meta.Tab.Shop", _id="tab_deco", parentId="", isVisible=True, order=1),
+            "tab_house": T("Smurf.Vo.Meta.Tab.Shop", _id="tab_house", parentId="", isVisible=True, order=2),
+        },
+        shopGoods={
+            "sg_dogwood": _make_shop_good("sg_dogwood", "Decoration", "deco_dogwood", "tab_deco", 100),
+            "sg_oak": _make_shop_good("sg_oak", "Decoration", "deco_oak", "tab_deco", 50),
+            "sg_pine": _make_shop_good("sg_pine", "Decoration", "deco_pine", "tab_deco", 50),
+            "sg_blue_flowers": _make_shop_good("sg_blue_flowers", "Decoration", "deco_blue_flowers", "tab_deco", 30),
+            "sg_flower_bed": _make_shop_good("sg_flower_bed", "Decoration", "deco_flower_bed", "tab_deco", 40),
+            "sg_path": _make_shop_good("sg_path", "Decoration", "deco_path", "tab_deco", 10),
+            "sg_house_brainy": _make_shop_good("sg_house_brainy", "House", "house_brainy", "tab_house", 250),
+            "sg_house_farmer": _make_shop_good("sg_house_farmer", "House", "house_farmer", "tab_house", 250),
+            "sg_house_clumsy": _make_shop_good("sg_house_clumsy", "House", "house_clumsy", "tab_house", 250),
+        },
         shopKits={},
         events={},
         seasons={
