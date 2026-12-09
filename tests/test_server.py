@@ -72,6 +72,24 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(len(legacy['map']['areas']), 100)
         self.assertTrue(legacy['map']['weather'])
 
+    def test_fonts_swf_serves_patched_otto_metrics_in_memory(self):
+        import zlib
+        res = self.client.get('/assets/locale/en_US/css/fonts.swf')
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data[:3], b'CWS')
+        body = zlib.decompress(res.data[8:])
+        otf = body[body.find(b'OTTO'):]
+        num_tables = struct.unpack('>H', otf[4:6])[0]
+        for i in range(num_tables):
+            rec = 12 + i * 16
+            if otf[rec:rec + 4] == b'hhea':
+                toff = struct.unpack('>I', otf[rec + 8:rec + 12])[0]
+                asc, desc, gap = struct.unpack('>hhh', otf[toff + 4:toff + 10])
+                self.assertEqual((asc, desc, gap), (620, -180, 0))
+                break
+        else:
+            self.fail('hhea table not found in patched fonts.swf')
+
 
 if __name__ == '__main__':
     unittest.main()

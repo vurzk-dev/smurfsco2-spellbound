@@ -12,6 +12,7 @@ from flask import Flask, Response, jsonify, request, send_file
 import pyamf
 from pyamf import remoting
 
+from font_patch import load_patched_fonts_swf
 from game_data import (
     L10N_STRINGS,
     MAP_SCHEMA_VERSION,
@@ -147,6 +148,10 @@ def _serve_asset(filename):
 
     for ruta in path_mappings:
         if ruta and os.path.isfile(ruta):
+            if ruta.replace('\\', '/').endswith('css/fonts.swf'):
+                res = Response(load_patched_fonts_swf(ruta), mimetype=_get_mime(filename))
+                res.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+                return res
             res = send_file(ruta, mimetype=_get_mime(filename))
             if filename.endswith(('.swz', '.mp3', '.png', '.jpg', '.css', '.js')):
                 res.headers['Cache-Control'] = 'public, max-age=31536000'
