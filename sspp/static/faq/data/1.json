@@ -1,0 +1,239 @@
+{
+	"gameplay": {
+		"L10n": {
+			"en-us": "Gameplay"
+		},
+		"titles": {
+			"get_smurfiness": {
+				"icon": {
+					"q": "Handy",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "How do I get Smurfiness?"
+				}
+			},
+			"get_blue_favors": {
+				"icon": {
+					"q": "Handy",
+					"a": "Farmer"
+				},
+				"L10n": {
+					"en-us": "How do I get Blue Favors?"
+				}
+			},
+			"get_red_favors": {
+				"icon": {
+					"q": "Handy",
+					"a": "Grouchy"
+				},
+				"L10n": {
+					"en-us": "How do I get Red Favors?"
+				}
+			},
+			"spend_smurfiness": {
+				"icon": {
+					"q": "Smurfette",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "What do I do with Red Favors/Blue Favors/Smurfiness?"
+				}
+			},
+			"unlock_area": {
+				"icon": {
+					"q": "Handy",
+					"a": "Brainy"
+				},
+				"L10n": {
+					"en-us": "How do I get unlock a section of the Map?"
+				}
+			},
+			"unlock_smurfs": {
+				"icon": {
+					"q": "Smurfette",
+					"a": "Grouchy"
+				},
+				"L10n": {
+					"en-us": "How do I unlock Smurfs?"
+				}
+			},
+			"craft_items": {
+				"icon": {
+					"q": "Handy",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "How do I craft items?"
+				}
+			},
+			"build_house": {
+				"icon": {
+					"q": "Handy",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "How do I build a Smurf House?"
+				}
+			},
+			"decorate": {
+				"icon": {
+					"q": "Smurfette",
+					"a": "Vanity"
+				},
+				"L10n": {
+					"en-us": "How do I decorate?"
+				}
+			},
+			"tame_creatures": {
+				"icon": {
+					"q": "Wild",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "How do I tame creatures?"
+				}
+			},
+			"farm": {
+				"icon": {
+					"q": "Farmer",
+					"a": "Handy"
+				},
+				"L10n": {
+					"en-us": "How do I farm?"
+				}
+			},
+			"stash_sell_move": {
+				"icon": {
+					"q": "Smurfette",
+					"a": "Handy"
+				},
+				"L10n": {
+					"en-us": "How do I stash, sell, and move items?"
+				}
+			},
+			"control_interface": {
+				"icon": {
+					"q": "Vanity",
+					"a": "Handy"
+				},
+				"L10n": {
+					"en-us": "How do I control the interface?"
+				}
+			},
+			"use_potion": {
+				"icon": {
+					"q": "Brainy",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "How do I use a potion?"
+				}
+			},
+			"send_gifts": {
+				"icon": {
+					"q": "Smurfette",
+					"a": "Grouchy"
+				},
+				"L10n": {
+					"en-us": "How do I send gifts?"
+				}
+			},
+			"leave_a_gift_from_jokey": {
+				"icon": {
+					"q": "Smurfette",
+					"a": "Jokey"
+				},
+				"L10n": {
+					"en-us": "How do I leave a gift from Jokey?"
+				}
+			}
+		}
+	},
+	"league": {
+		"L10n": {
+			"en-us": "Forest Defense League"
+		},
+		"titles": {
+			"league": {
+				"icon": {
+					"q": "Clumsy",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "What is the Forest Defense League?"
+				}
+			},
+			"create_join_league": {
+				"icon": {
+					"q": "Smurfette",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "How do I join/create a league?"
+				}
+			},
+			"play_league": {
+				"icon": {
+					"q": "Handy",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "What can I do at the League?"
+				}
+			},
+			"lead_league": {
+				"icon": {
+					"q": "Brainy",
+					"a": "Papa"
+				},
+				"L10n": {
+					"en-us": "How do I lead a League?"
+				}
+			}
+		}
+	},
+	"problems": {
+		"L10n": {
+			"en-us": "Problems & Issues"
+		},
+		"titles": {
+			"credits_lost": {
+				"icon": {
+					"q": "Clumsy",
+					"a": "Handy"
+				},
+				"L10n": {
+					"en-us": "I've lost Facebook Credits and/or Smurfs coins. I paid for an item but never received the item. How come?"
+				}
+			},
+			"loading_sync_gift": {
+				"icon": {
+					"q": "Clumsy",
+					"a": "Handy"
+				},
+				"L10n": {
+					"en-us": "I have Loading/Out of Sync issues. I'm not able to send and/or receive gifts. What should I do?"
+				}
+			},
+			"quest_counter": {
+				"icon": {
+					"q": "Clumsy",
+					"a": "Handy"
+				},
+				"L10n": {
+					"en-us": "I've already built a building for my quest or I have collected enough resources but my quest is not complete. Why?"
+				}
+			},
+			"email": {
+				"icon": {
+					"q": "Clumsy",
+					"a": "Handy"
+				},
+				"L10n": {
+					"en-us": "I can't find a way to ask the support team a question. How can I do that?"
+				}
+			}
+		}
+	}
+}
