@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Smurfs2 runtime saves, logs, and debug screenshots
+saves/
+markut-logs/
+Screenshot From *.png
+screenshot_*.png
+*.tmp
+*.bak
+.DS_Store
