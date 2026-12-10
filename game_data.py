@@ -261,13 +261,13 @@ def _make_house_meta(hid, art_class, npc_id, rows=3, cols=3):
     )
 
 
-def _make_shop_good(gid, target_type, target_id, tab_id, blue_cost=50):
+def _make_shop_good(gid, target_type, target_id, tab_id, blue_cost=50, order=1):
     return T(
         "Smurf.Vo.Meta.Item.ShopGoods",
         _id=gid,
         targetType=target_type,
         targetId=target_id,
-        tabs={tab_id: tab_id},
+        tabs={tab_id: order},
         cost={"blue": blue_cost},
         unlockLevel=1,
         isActive=True,
@@ -428,19 +428,21 @@ def mk_metadata():
         leagueBuildings={},
         leagueMapLevels={},
         shopTabs={
-            "tab_deco": T("Smurf.Vo.Meta.Tab.Shop", _id="tab_deco", parentId="", isVisible=True, order=1),
-            "tab_house": T("Smurf.Vo.Meta.Tab.Shop", _id="tab_house", parentId="", isVisible=True, order=2),
+            "tab_deco": T("Smurf.Vo.Meta.Tab.Shop", _id="tab_deco", parentId="", isVisible=True, rank=1),
+            "sub_deco": T("Smurf.Vo.Meta.Tab.Shop", _id="sub_deco", parentId="tab_deco", isVisible=True, rank=1),
+            "tab_house": T("Smurf.Vo.Meta.Tab.Shop", _id="tab_house", parentId="", isVisible=True, rank=2),
+            "sub_house": T("Smurf.Vo.Meta.Tab.Shop", _id="sub_house", parentId="tab_house", isVisible=True, rank=1),
         },
         shopGoods={
-            "sg_dogwood": _make_shop_good("sg_dogwood", "Decoration", "deco_dogwood", "tab_deco", 100),
-            "sg_oak": _make_shop_good("sg_oak", "Decoration", "deco_oak", "tab_deco", 50),
-            "sg_pine": _make_shop_good("sg_pine", "Decoration", "deco_pine", "tab_deco", 50),
-            "sg_blue_flowers": _make_shop_good("sg_blue_flowers", "Decoration", "deco_blue_flowers", "tab_deco", 30),
-            "sg_flower_bed": _make_shop_good("sg_flower_bed", "Decoration", "deco_flower_bed", "tab_deco", 40),
-            "sg_path": _make_shop_good("sg_path", "Decoration", "deco_path", "tab_deco", 10),
-            "sg_house_brainy": _make_shop_good("sg_house_brainy", "House", "house_brainy", "tab_house", 250),
-            "sg_house_farmer": _make_shop_good("sg_house_farmer", "House", "house_farmer", "tab_house", 250),
-            "sg_house_clumsy": _make_shop_good("sg_house_clumsy", "House", "house_clumsy", "tab_house", 250),
+            "sg_dogwood": _make_shop_good("sg_dogwood", "Decoration", "deco_dogwood", "sub_deco", 100, 1),
+            "sg_oak": _make_shop_good("sg_oak", "Decoration", "deco_oak", "sub_deco", 50, 2),
+            "sg_pine": _make_shop_good("sg_pine", "Decoration", "deco_pine", "sub_deco", 50, 3),
+            "sg_blue_flowers": _make_shop_good("sg_blue_flowers", "Decoration", "deco_blue_flowers", "sub_deco", 30, 4),
+            "sg_flower_bed": _make_shop_good("sg_flower_bed", "Decoration", "deco_flower_bed", "sub_deco", 40, 5),
+            "sg_path": _make_shop_good("sg_path", "Decoration", "deco_path", "sub_deco", 10, 6),
+            "sg_house_brainy": _make_shop_good("sg_house_brainy", "House", "house_brainy", "sub_house", 250, 1),
+            "sg_house_farmer": _make_shop_good("sg_house_farmer", "House", "house_farmer", "sub_house", 250, 2),
+            "sg_house_clumsy": _make_shop_good("sg_house_clumsy", "House", "house_clumsy", "sub_house", 250, 3),
         },
         shopKits={},
         events={},

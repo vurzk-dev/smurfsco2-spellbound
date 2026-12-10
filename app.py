@@ -251,6 +251,9 @@ def _find_map_entity(user_map, entity_id):
     return None, None
 
 
+_LEAGUES = []
+
+
 def handle(service, method, uid, params):
     """Dispatch an AMF3 service/method invocation for the active player."""
     safe_uid = _sanitize_uid(uid)
@@ -325,10 +328,40 @@ def handle(service, method, uid, params):
             save_player(safe_uid, p)
         return True
     if service == 'Smurf.Service.Game.Dealer':
-        return T('Smurf.Vo.User.Tile.Dealer', _id='dealer_1', metaId='dealer_1', x=53, y=53)
+        if method in ('checkOut', 'complete'):
+            p = load_player(safe_uid)
+            cur = p['profile'].get('currencies', {})
+            cur['blue'] = int(cur.get('blue', 0)) + 100
+            cur['xp'] = int(cur.get('xp', 0)) + 25
+            save_player(safe_uid, p)
+        return T(
+            'Smurf.Vo.User.Tile.Dealer',
+            _id='dealer_1',
+            metaId='dealer_1',
+            x=53,
+            y=53,
+            cost={'blue': 50},
+            reward={'blue': 150, 'xp': 25},
+        )
     if service == 'Smurf.Service.Game.League':
+        if method == 'create':
+            name = str(params[0]) if params else f'{safe_uid} League'
+            league = T(
+                'Smurf.Vo.User.League',
+                _id=f'league_{len(_LEAGUES) + 1}',
+                name=name,
+                leaderId=safe_uid,
+                level=1,
+                memberCount=1,
+            )
+            _LEAGUES.append(league)
+            p = load_player(safe_uid)
+            p['profile']['currentLeagueId'] = league['_id']
+            p['profile']['currentLeague'] = league
+            save_player(safe_uid, p)
+            return league
         if method in ('getLeaguesByScore', 'getLeaguesByMember'):
-            return {'list': [], 'total': 0, 'currentPage': 0}
+            return {'list': list(_LEAGUES), 'total': len(_LEAGUES), 'currentPage': 0}
         return True
     if service == 'Smurf.Service.Game.Neighbor':
         if method == 'get':

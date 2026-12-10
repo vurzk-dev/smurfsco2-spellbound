@@ -90,6 +90,25 @@ class ServerTests(unittest.TestCase):
         else:
             self.fail('hhea table not found in patched fonts.swf')
 
+    def test_shop_subtabs_dealer_and_league_create(self):
+        meta = game_data.mk_metadata()
+        subtabs = {k for k, v in meta['shopTabs'].items() if v.get('parentId')}
+        self.assertTrue(subtabs)
+        for g in meta['shopGoods'].values():
+            for tid, order in g['tabs'].items():
+                self.assertIn(tid, subtabs)
+                self.assertIsInstance(order, int)
+
+        dealer = srv.handle('Smurf.Service.Game.Dealer', 'start', 'unit_player', [])
+        self.assertIn('cost', dealer)
+        self.assertIn('reward', dealer)
+
+        srv._LEAGUES.clear()
+        league = srv.handle('Smurf.Service.Game.League', 'create', 'unit_player', ['Smurf Squad'])
+        self.assertEqual(league['name'], 'Smurf Squad')
+        listed = srv.handle('Smurf.Service.Game.League', 'getLeaguesByScore', 'unit_player', [])
+        self.assertEqual(listed['total'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()
