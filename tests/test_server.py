@@ -172,6 +172,88 @@ class ServerTests(unittest.TestCase):
             self.assertNotEqual(d3, os.path.join(ro_exec, 'data'))
             self.assertTrue(os.path.isdir(s3))
 
+    def test_login_api_validation_and_cookie(self):
+        sanitized = self.client.post('/api/login', json={'user': '../bad!'})
+        self.assertEqual(sanitized.status_code, 200)
+        self.assertEqual(sanitized.get_json(), {'ok': True, 'user': 'bad'})
+
+        ok = self.client.post('/api/login', json={'user': 'player_01'})
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(ok.get_json(), {'ok': True, 'user': 'player_01'})
+        self.assertIn('smurfs_user=player_01', ok.headers.get('Set-Cookie', ''))
+
+    def test_crossdomain_and_asset_fallbacks(self):
+        cd = self.client.get('/crossdomain.xml')
+        self.assertEqual(cd.status_code, 200)
+        self.assertIn(b'allow-access-from', cd.data)
+
+        xml_res = self.client.get('/assets/missing_config.xml')
+        self.assertEqual(xml_res.status_code, 200)
+        self.assertIn(b'<root></root>', xml_res.data)
+
+        json_res = self.client.get('/assets/missing_data.json')
+        self.assertEqual(json_res.status_code, 200)
+        self.assertEqual(json_res.data, b'{}')
+
+        mo_res = self.client.get('/assets/missing_lang.mo')
+        self.assertEqual(mo_res.status_code, 200)
+        self.assertEqual(struct.unpack('<I', mo_res.data[:4])[0], 0x950412DE)
+
+        missing = self.client.get('/assets/definitely_missing_file_xyz.bin')
+        self.assertEqual(missing.status_code, 404)
+
+    def test_gateway_amf3_binary_roundtrip_and_errors(self):
+        opt = self.client.options('/common/gateway.php')
+        self.assertEqual(opt.status_code, 200)
+        self.assertEqual(opt.headers.get('Access-Control-Allow-Origin'), '*')
+
+        bad = self.client.post('/common/gateway.php', data=b'not-amf')
+        self.assertEqual(bad.status_code, 400)
+
+        req_env = remoting.Envelope(amfVersion=pyamf.AMF3)
+        req_env['/1'] = remoting.Request(
+            target='Smurf.Service.Game.User/get',
+            body=[None],
+        )
+        self.client.set_cookie('smurfs_user', 'amf_user')
+        res = self.client.post(
+            '/common/gateway.php',
+            data=remoting.encode(req_env).getvalue(),
+            content_type='application/x-amf',
+        )
+        self.assertEqual(res.status_code, 200)
+        resp_env = remoting.decode(res.data)
+        body = resp_env['/1'].body
+        self.assertEqual(body['_id'], 'amf_user')
+        self.assertIn('currencies', body)
+
+    def test_house_move_upgrade_stash_and_map_unlock_area(self):
+        self.assertEqual(srv.handle('Panda.Basis.Service', 'refresh', 'house_user', []), 'tok_house_user')
+
+        srv.load_player('house_user')
+        self.assertTrue(srv.handle('Smurf.Service.Game.Map', 'unlockArea', 'house_user', ['area_0_0']))
+        self.assertFalse(srv.load_player('house_user')['map']['areas']['area_0_0']['isCursed'])
+
+        built = srv.handle('Smurf.Service.Game.House', 'build', 'house_user', ['house_mushroom', 30, 35])
+        hid = built['_id']
+        srv.handle('Smurf.Service.Game.House', 'move', 'house_user', [hid, 44, 48])
+        moved = srv.load_player('house_user')['map']['houses'][hid]
+        self.assertEqual((moved['x'], moved['y']), (44, 48))
+
+        srv.handle('Smurf.Service.Game.House', 'upgrade', 'house_user', [hid])
+        upgraded = srv.load_player('house_user')['map']['houses'][hid]
+        self.assertEqual(upgraded['level'], 2)
+
+        before_blue = srv.load_player('house_user')['profile']['currencies']['blue']
+        srv.handle('Smurf.Service.Game.House', 'gather', 'house_user', [hid])
+        after_gather = srv.load_player('house_user')['profile']['currencies']['blue']
+        self.assertEqual(after_gather, before_blue + 20)
+
+        srv.handle('Smurf.Service.Game.House', 'stash', 'house_user', [hid])
+        stashed_player = srv.load_player('house_user')
+        self.assertNotIn(hid, stashed_player['map']['houses'])
+        self.assertEqual(stashed_player['profile']['currencies']['blue'], after_gather)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -122,13 +122,22 @@ Para ejecutar el cliente con el motor original de Flash:
 
 ---
 
-## 🧪 Pruebas Unitarias
+## 🧪 Pruebas Unitarias y E2E
 
-Ejecuta la suite de pruebas con:
+Ejecuta la suite de pruebas unitarias con:
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
 ```
+
+Para ejecutar las pruebas automatizadas E2E con `google-chrome-dev` sobre `http://127.0.0.1:8080/`:
+
+```bash
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 uv pip install --python .venv/bin/python -r requirements-dev.txt
+E2E_CHROME=1 .venv/bin/python -m unittest tests/test_e2e_chrome.py -v
+```
+
+*(Opcional: usa `E2E_HEADLESS=0` para ver la ventana de Chrome o `E2E_USE_RUNNING_SERVER=1` si ya tienes el servidor corriendo en `http://127.0.0.1:8080/`).*
 
 ---
 
