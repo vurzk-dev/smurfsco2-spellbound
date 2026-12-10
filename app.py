@@ -160,6 +160,7 @@ def _serve_asset(filename):
     for token in ('null/', 'undefined/', 'NaN/', '/null', '/undefined', '/NaN'):
         filename = filename.replace(token, '')
     filename = filename.lstrip('/').replace('\\', '/').replace('//', '/')
+    filename = re.sub(r'^(?:sspp|spellbound)/', '', filename, flags=re.IGNORECASE)
     filename = filename.replace('assets/assets/', 'assets/')
 
     if 'locale/' in filename and 'en_US' not in filename:
@@ -169,6 +170,8 @@ def _serve_asset(filename):
     path_mappings = []
 
     for root in ROOTS:
+        path_mappings.append(os.path.join(root, filename))
+        path_mappings.append(os.path.join(root, clean_filename))
         path_mappings.append(os.path.join(root, 'main', '45008', filename))
 
         if 'events/' in filename or (filename.endswith('.swf') and not filename.startswith(('locale/', 'library/'))):

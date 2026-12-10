@@ -288,6 +288,28 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(fallback['map']['_id'], 'fallback_hero_map')
         self.assertEqual(len(fallback['map']['areas']), 100)
 
+    def test_sspp_and_spellbound_prefix_resolution(self):
+        with tempfile.TemporaryDirectory() as tmp_sb, tempfile.TemporaryDirectory() as tmp_sp:
+            os.makedirs(os.path.join(tmp_sp, 'static', 'image'), exist_ok=True)
+            sample_rel = os.path.join('static', 'image', 'only_sspp.png')
+            with open(os.path.join(tmp_sp, sample_rel), 'wb') as f:
+                f.write(b'\x89PNG\r\n\x1a\nTEST')
+
+            orig_roots = srv.ROOTS
+            srv.ROOTS = [tmp_sb, tmp_sp]
+            try:
+                r1 = self.client.get('/sspp/static/image/only_sspp.png')
+                self.assertEqual(r1.status_code, 200)
+                self.assertTrue(r1.data.startswith(b'\x89PNG'))
+
+                r2 = self.client.get('/Spellbound/static/image/only_sspp.png')
+                self.assertEqual(r2.status_code, 200)
+
+                r3 = self.client.get('/assets/image/only_sspp.png')
+                self.assertEqual(r3.status_code, 200)
+            finally:
+                srv.ROOTS = orig_roots
+
 
 if __name__ == '__main__':
     unittest.main()

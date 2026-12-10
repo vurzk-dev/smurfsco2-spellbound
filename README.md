@@ -25,7 +25,8 @@
 | `requirements.txt` | Dependencias Python fijadas (`Flask==3.1.3`, `py3amf==0.9.1`). |
 | `Dockerfile` / `docker-compose.yml` | Empaquetado ligero en contenedor (~150 MB) montando `Spellbound/` y `sspp/` en modo solo lectura (`:ro`). |
 | `Spellbound/` | Builds y assets principales del cliente (`main/45008/Smurfs2.swf`, librerías Flex `.swz`, `static/`, `_extra_`, `_fb_`). |
-| `sspp/` | Assets y recursos estáticos adicionales del cliente. |
+| `sspp/` | Segundo root de assets y respaldo histórico (`1,075` archivos exclusivos). Ver detalle en [ASSETS.md](ASSETS.md). |
+| `ASSETS.md` | Auditoría y comparación detallada entre `Spellbound/` y `sspp/`. |
 | `promotion/` | Páginas y recursos promocionales históricos (`sco`, `ccofb`, `ccotc`). |
 | `test/` | Scripts y archivos auxiliares de prueba heredados del frontend. |
 | `Spellbound_Static7_CDN_Production.txt` | Metadatos de referencia del CDN original. |
