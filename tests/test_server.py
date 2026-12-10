@@ -144,6 +144,34 @@ class ServerTests(unittest.TestCase):
         papa_map = srv.handle('Smurf.Service.Game.Map', 'get', 'unit_player', ['papa_map'])
         self.assertEqual(papa_map['_id'], 'papa_map')
 
+    def test_portable_data_dir_resolution_and_fallbacks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir, saves_dir, log_dir = srv._resolve_data_dirs(exec_dir=tmp, env={})
+            self.assertEqual(data_dir, os.path.join(tmp, 'data'))
+            self.assertEqual(saves_dir, os.path.join(tmp, 'data', 'saves'))
+            self.assertEqual(log_dir, os.path.join(tmp, 'data', 'logs'))
+            self.assertTrue(os.path.isdir(saves_dir))
+
+            legacy_saves = os.path.join(tmp, 'saves')
+            os.makedirs(legacy_saves, exist_ok=True)
+            _, resolved_legacy_saves, _ = srv._resolve_data_dirs(exec_dir=tmp, env={})
+            self.assertEqual(resolved_legacy_saves, legacy_saves)
+
+            custom_data = os.path.join(tmp, 'custom_data')
+            custom_logs = os.path.join(tmp, 'custom_logs')
+            d2, s2, l2 = srv._resolve_data_dirs(
+                exec_dir=tmp,
+                env={'SMURFS_DATA_DIR': custom_data, 'SMURFS_LOG_DIR': custom_logs},
+            )
+            self.assertEqual(d2, custom_data)
+            self.assertEqual(s2, os.path.join(custom_data, 'saves'))
+            self.assertEqual(l2, custom_logs)
+
+            ro_exec = os.path.join(tmp, 'nonexistent_parent', 'app')
+            d3, s3, _ = srv._resolve_data_dirs(exec_dir=ro_exec, env={})
+            self.assertNotEqual(d3, os.path.join(ro_exec, 'data'))
+            self.assertTrue(os.path.isdir(s3))
+
 
 if __name__ == '__main__':
     unittest.main()

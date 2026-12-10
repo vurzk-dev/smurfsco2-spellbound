@@ -1,0 +1,19 @@
+services:
+  smurfs-server:
+    build: .
+    container_name: smurfsco2-spellbound
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      SMURFS_DATA_DIR: "/data"
+      SMURFS_LOG_TO_FILE: "${SMURFS_LOG_TO_FILE:-1}"
+    volumes:
+      - ./Spellbound:/app/Spellbound:ro
+      - ./sspp:/app/sspp:ro
+      - smurfs_data:/data
+    restart: unless-stopped
+
+volumes:
+  smurfs_data:

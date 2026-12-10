@@ -7,6 +7,7 @@ import os
 import re
 import struct
 import sys
+import tempfile
 
 from flask import Flask, Response, jsonify, request, send_file
 import pyamf
@@ -36,20 +37,69 @@ ROOTS = [
     os.path.join(BASE_DIR, 'sspp'),
 ]
 
-SAVES_DIR = os.path.join(EXEC_DIR, 'saves')
-LOG_DIR = os.path.join(EXEC_DIR, 'markut-logs')
+def _is_writable_base(path):
+    """Return True if path exists and is writable (or can be created)."""
+    if os.path.exists(path):
+        return os.path.isdir(path) and os.access(path, os.W_OK)
+    parent = os.path.dirname(os.path.abspath(path))
+    return os.path.isdir(parent) and os.access(parent, os.W_OK)
 
-os.makedirs(LOG_DIR, exist_ok=True)
-os.makedirs(SAVES_DIR, exist_ok=True)
-LOG_FILE = os.path.join(LOG_DIR, 'logs.txt')
+
+def _resolve_data_dirs(exec_dir=EXEC_DIR, env=None):
+    """Resolve portable data, saves, and log directories with writable fallbacks."""
+    env = os.environ if env is None else env
+    data_dir_env = env.get('SMURFS_DATA_DIR', '').strip()
+    saves_dir_env = env.get('SMURFS_SAVES_DIR', '').strip()
+    log_dir_env = env.get('SMURFS_LOG_DIR', '').strip()
+
+    if data_dir_env:
+        data_dir = os.path.abspath(os.path.expanduser(data_dir_env))
+    else:
+        candidates = [
+            os.path.join(exec_dir, 'data'),
+            os.path.join(os.path.expanduser('~'), '.local', 'share', 'smurfsco2-spellbound'),
+            os.path.join(tempfile.gettempdir(), 'smurfsco2-spellbound'),
+        ]
+        data_dir = next((c for c in candidates if _is_writable_base(c)), candidates[-1])
+
+    legacy_saves = os.path.join(exec_dir, 'saves')
+    if saves_dir_env:
+        saves_dir = os.path.abspath(os.path.expanduser(saves_dir_env))
+    elif not data_dir_env and os.path.isdir(legacy_saves) and os.access(legacy_saves, os.W_OK):
+        saves_dir = legacy_saves
+    else:
+        saves_dir = os.path.join(data_dir, 'saves')
+
+    if log_dir_env:
+        log_dir = os.path.abspath(os.path.expanduser(log_dir_env))
+    else:
+        log_dir = os.path.join(data_dir, 'logs')
+
+    try:
+        os.makedirs(saves_dir, exist_ok=True)
+    except OSError:
+        saves_dir = os.path.join(tempfile.gettempdir(), 'smurfsco2-spellbound', 'saves')
+        os.makedirs(saves_dir, exist_ok=True)
+
+    return data_dir, saves_dir, log_dir
+
+
+DATA_DIR, SAVES_DIR, LOG_DIR = _resolve_data_dirs()
+_LOG_TO_FILE = os.environ.get('SMURFS_LOG_TO_FILE', '1').strip().lower() not in ('0', 'false', 'no', 'off')
+_LOG_HANDLERS = [logging.StreamHandler()]
+LOG_FILE = None
+if _LOG_TO_FILE:
+    try:
+        os.makedirs(LOG_DIR, exist_ok=True)
+        LOG_FILE = os.path.join(LOG_DIR, 'logs.txt')
+        _LOG_HANDLERS.insert(0, logging.FileHandler(LOG_FILE, mode='a', encoding='utf-8'))
+    except OSError:
+        LOG_FILE = None
 
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s [%(levelname)s] %(message)s',
-    handlers=[
-        logging.FileHandler(LOG_FILE, mode='a', encoding='utf-8'),
-        logging.StreamHandler(),
-    ],
+    handlers=_LOG_HANDLERS,
 )
 log = logging.getLogger('smurfs')
 

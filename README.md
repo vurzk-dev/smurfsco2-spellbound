@@ -14,9 +14,15 @@
 
 | Ruta | Descripción |
 | :--- | :--- |
-| `app.py` | Servidor local en Python (`Flask` + `Py3AMF`) que emula el gateway AMF3 (`/common/gateway.php`, `/common/getAmf.php`), localización (`/common/L10n/...`), persistencia en `saves/<usuario>.json` y entrega de assets. |
+| `app.py` | Servidor local en Python (`Flask` + `Py3AMF`) que emula el gateway AMF3 (`/common/gateway.php`, `/common/getAmf.php`), localización (`/common/L10n/...`), persistencia de partidas y entrega de assets. |
+| `game_data.py` | Definiciones de esquema del jugador, metadata inicial, mapa de aldea (`mk_user_map`), migraciones (`ensure_player_schema`) y utilidades de fechas. |
+| `l10n_data.py` | Diccionario de localización (`L10N_STRINGS`) y traducción del juego. |
+| `font_patch.py` | Parche dinámico en memoria para el SWF de fuentes (`fonts_latin.swf`) en Ruffle. |
+| `tests/` | Suite de pruebas unitarias (`unittest`) para el servidor, esquema de datos y rutas portables. |
 | `login.html` | Pantalla de inicio de sesión local (`/`) para seleccionar o crear tu perfil. |
 | `index.html` | Contenedor del juego (`/game`) con integración de **Ruffle**, `flashvars` y callbacks de `ExternalInterface`. |
+| `requirements.txt` | Dependencias Python fijadas (`Flask==3.1.3`, `py3amf==0.9.1`). |
+| `Dockerfile` / `docker-compose.yml` | Empaquetado ligero en contenedor (~150 MB) montando `Spellbound/` y `sspp/` en modo solo lectura (`:ro`). |
 | `Spellbound/` | Builds y assets principales del cliente (`main/45008/Smurfs2.swf`, librerías Flex `.swz`, `static/`, `_extra_`, `_fb_`). |
 | `sspp/` | Assets y recursos estáticos adicionales del cliente. |
 | `promotion/` | Páginas y recursos promocionales históricos (`sco`, `ccofb`, `ccotc`). |
@@ -32,13 +38,24 @@
 2. Extrae el archivo `.zip` en una carpeta accesible.
 3. Ejecuta `Smurfs and Co.exe`.
 
-### Opción 2: Desde el código fuente (Python 3.9+)
+### Opción 2: Con Docker / Docker Compose (Recomendado para multiplataforma)
+Los assets (`Spellbound/` y `sspp/`) pesan ~3.2 GB, por lo que **no se copian dentro de la imagen**; se montan en solo lectura (`:ro`) y las partidas/logs persisten en el volumen `smurfs_data` (`/data`).
+
+1. Asegúrate de tener Docker y Docker Compose instalados.
+2. Desde la raíz del repositorio, construye e inicia el contenedor:
+   ```bash
+   docker compose up --build
+   ```
+3. Abre `http://127.0.0.1:8080/` en tu navegador.
+   *(Puedes cambiar el puerto publicado ejecutando `PORT=8090 docker compose up --build`).*
+
+### Opción 3: Desde el código fuente (Python 3.9+)
 1. Clona el repositorio y entra en la carpeta del proyecto:
    ```bash
    git clone https://github.com/vurzk-dev/smurfsco2-spellbound.git
    cd smurfsco2-spellbound
    ```
-2. Crea un entorno virtual con **Python 3.9** e instala las dependencias (`flask` y `Py3AMF`):
+2. Crea un entorno virtual con **Python 3.9** e instala las dependencias:
    ```bash
    python3.9 -m venv .venv
    # En Linux/macOS:
@@ -46,18 +63,31 @@
    # En Windows (PowerShell):
    # .venv\Scripts\Activate.ps1
 
-   pip install flask Py3AMF
+   pip install -r requirements.txt
    ```
 3. Inicia el servidor:
    - **En Windows (puerto 80 por defecto):**
      ```bash
      python app.py
      ```
-   - **En Linux sin `sudo` (puerto configurable, p. ej. `8080`):**
+   - **En Linux/macOS sin `sudo` (puerto configurable, p. ej. `8080`):**
      ```bash
      PORT=8080 python app.py
      ```
      *(Si deseas usar el puerto `80` en Linux, ejecuta `sudo .venv/bin/python app.py`).*
+
+---
+
+## 🔧 Variables de Entorno
+
+| Variable | Por defecto | Descripción |
+| :--- | :--- | :--- |
+| `HOST` | `127.0.0.1` | Interfaz de escucha (`0.0.0.0` en Docker). |
+| `PORT` | `80` | Puerto HTTP del servidor (`8080` en Docker). |
+| `SMURFS_DATA_DIR` | `./data` (con fallback a `~/.local/share/smurfsco2-spellbound` o `/tmp` si el directorio no es escribible) | Carpeta base portable para partidas y logs. |
+| `SMURFS_SAVES_DIR` | `<SMURFS_DATA_DIR>/saves` (o `./saves` si ya existe de versiones previas) | Carpeta donde se guardan los perfiles `<usuario>.json`. |
+| `SMURFS_LOG_DIR` | `<SMURFS_DATA_DIR>/logs` | Carpeta donde se escribe `logs.txt`. |
+| `SMURFS_LOG_TO_FILE` | `1` | Ponlo en `0` o `false` para registrar solo en consola (`stdout`/`stderr`). Si no hay permisos de escritura, el servidor hace fallback automático a consola. |
 
 ---
 
@@ -66,10 +96,10 @@
 ### 🧭 En Navegadores Modernos (Google Chrome, Edge, Firefox, Brave — con Ruffle)
 No necesitas instalar Adobe Flash Player. [index.html](index.html) carga automáticamente **Ruffle** (`@ruffle-rs/ruffle@nightly`) con los `flashvars` y puentes `ExternalInterface` configurados:
 
-1. Asegúrate de tener `app.py` corriendo.
-2. Abre tu navegador moderno (por ejemplo **Google Chrome**) y entra a:
+1. Asegúrate de tener `app.py` (o el contenedor Docker) corriendo.
+2. Abre tu navegador moderno (por ejemplo **Google Chrome** o **Firefox**) y entra a:
    - `http://127.0.0.1/` (si corre en puerto `80`)
-   - `http://127.0.0.1:8080/` (si corre con `PORT=8080`)
+   - `http://127.0.0.1:8080/` (si corre con `PORT=8080` o Docker)
 3. Ingresa tu nombre de usuario en la pantalla de login y haz clic en **Entrar al Juego**.
 4. Si estás depurando, abre **DevTools (`F12`) → Console / Network** para revisar los logs de Ruffle y las peticiones AMF3.
 
@@ -87,8 +117,18 @@ Para ejecutar el cliente con el motor original de Flash:
 
 ## 💾 Guardado de Partidas y Logs
 
-- Los perfiles de cada jugador se guardan automáticamente en `saves/<usuario>.json` (incluyendo `"cookies": 1`, perfil y mapa).
-- Los registros del servidor se almacenan en `markut-logs/logs.txt`.
+- Los perfiles de cada jugador se guardan automáticamente en `<SMURFS_SAVES_DIR>/<usuario>.json` (por defecto `data/saves/<usuario>.json`, o `saves/<usuario>.json` si ya existía localmente).
+- Los registros del servidor se almacenan en `<SMURFS_LOG_DIR>/logs.txt` (por defecto `data/logs/logs.txt`), y pueden desactivarse con `SMURFS_LOG_TO_FILE=0`.
+
+---
+
+## 🧪 Pruebas Unitarias
+
+Ejecuta la suite de pruebas con:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
 
 ---
 

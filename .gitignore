@@ -225,6 +225,8 @@ __marimo__/
 # Smurfs2 runtime saves, logs, and debug screenshots
 saves/
 markut-logs/
+data/
+logs/
 Screenshot From *.png
 screenshot_*.png
 *.tmp
