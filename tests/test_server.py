@@ -109,6 +109,29 @@ class ServerTests(unittest.TestCase):
         listed = srv.handle('Smurf.Service.Game.League', 'getLeaguesByScore', 'unit_player', [])
         self.assertEqual(listed['total'], 1)
 
+    def test_economy_build_flip_sell_gather_and_featured_goods(self):
+        meta = game_data.mk_metadata()
+        self.assertGreaterEqual(len(meta['featuredGoods']), 2)
+
+        srv.load_player('econ_user')
+        created = srv.handle('Smurf.Service.Game.Decoration', 'build', 'econ_user', ['deco_dogwood', 40, 40])
+        after_buy = srv.load_player('econ_user')
+        self.assertEqual(after_buy['profile']['currencies']['blue'], 4900)
+
+        srv.handle('Smurf.Service.Game.Decoration', 'flip', 'econ_user', [created['_id']])
+        self.assertTrue(srv.load_player('econ_user')['map']['decorations'][created['_id']]['isFlipped'])
+
+        srv.handle('Smurf.Service.Game.Decoration', 'sell', 'econ_user', [created['_id']])
+        after_sell = srv.load_player('econ_user')
+        self.assertNotIn(created['_id'], after_sell['map']['decorations'])
+        self.assertEqual(after_sell['profile']['currencies']['blue'], 4950)
+
+        srv.handle('Smurf.Service.Game.House', 'gather', 'econ_user', ['house_1'])
+        self.assertEqual(srv.load_player('econ_user')['profile']['currencies']['blue'], 4960)
+
+        srv.handle('Smurf.Service.Game.Debris', 'cutDebris', 'econ_user', ['deb_1'])
+        self.assertNotIn('deb_1', srv.load_player('econ_user')['map']['debrises'])
+
 
 if __name__ == '__main__':
     unittest.main()

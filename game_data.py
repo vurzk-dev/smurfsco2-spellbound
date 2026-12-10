@@ -445,6 +445,24 @@ def mk_metadata():
             "sg_house_clumsy": _make_shop_good("sg_house_clumsy", "House", "house_clumsy", "sub_house", 250, 3),
         },
         shopKits={},
+        featuredGoods={
+            "fg_dogwood": T(
+                "Smurf.Vo.Meta.Item.FeaturedGoods",
+                _id="fg_dogwood",
+                artClassName="Decoration_DogwoodTree",
+                isActive=True,
+                tab="tab_deco",
+                targetTab="sub_deco",
+            ),
+            "fg_brainy": T(
+                "Smurf.Vo.Meta.Item.FeaturedGoods",
+                _id="fg_brainy",
+                artClassName="House_BrainyHouse_Lv1",
+                isActive=True,
+                tab="tab_house",
+                targetTab="sub_house",
+            ),
+        },
         events={},
         seasons={
             "spring": T(

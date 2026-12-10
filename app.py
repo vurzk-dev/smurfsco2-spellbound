@@ -254,6 +254,24 @@ def _find_map_entity(user_map, entity_id):
 _LEAGUES = []
 
 
+_SHOP_COST_BY_TARGET = {
+    'deco_dogwood': 100,
+    'deco_oak': 50,
+    'deco_pine': 50,
+    'deco_blue_flowers': 30,
+    'deco_flower_bed': 40,
+    'deco_path': 10,
+    'house_brainy': 250,
+    'house_farmer': 250,
+    'house_clumsy': 250,
+}
+
+
+def _adjust_blue(profile, delta):
+    cur = profile.setdefault('currencies', {})
+    cur['blue'] = max(0, int(cur.get('blue', 0)) + int(delta))
+
+
 def handle(service, method, uid, params):
     """Dispatch an AMF3 service/method invocation for the active player."""
     safe_uid = _sanitize_uid(uid)
@@ -295,7 +313,7 @@ def handle(service, method, uid, params):
         p = load_player(safe_uid)
         m = p['map']
         eid = str(params[0]) if params else ''
-        if method == 'buy' and len(params) >= 3:
+        if method in ('buy', 'build', 'place') and len(params) >= 3:
             bucket = 'houses' if service.endswith('House') else 'decorations'
             vo_type = 'Smurf.Vo.User.Tile.House' if bucket == 'houses' else 'Smurf.Vo.User.Tile.Decoration'
             item_type = 'House' if bucket == 'houses' else 'Decoration'
@@ -304,6 +322,7 @@ def handle(service, method, uid, params):
             if bucket == 'houses':
                 entry.update(level=1, buildStatus=3, lastCollectDate=w3cdtf())
             m.setdefault(bucket, {})[new_id] = entry
+            _adjust_blue(p['profile'], -_SHOP_COST_BY_TARGET.get(eid, 50))
             save_player(safe_uid, p)
             return entry
         bucket, group = _find_map_entity(m, eid)
@@ -311,18 +330,22 @@ def handle(service, method, uid, params):
             if method == 'move' and len(params) >= 3:
                 group[eid]['x'] = int(params[1])
                 group[eid]['y'] = int(params[2])
-            elif method == 'rotate':
+            elif method in ('flip', 'rotate'):
                 group[eid]['isFlipped'] = not bool(group[eid].get('isFlipped', False))
             elif method in ('sell', 'stash'):
-                group.pop(eid, None)
-            elif method == 'collect' and bucket == 'houses':
+                removed = group.pop(eid, None)
+                if method == 'sell' and isinstance(removed, dict):
+                    _adjust_blue(p['profile'], _SHOP_COST_BY_TARGET.get(removed.get('metaId', ''), 50) // 2)
+            elif method in ('collect', 'gather', 'complete') and bucket == 'houses':
+                group[eid]['buildStatus'] = 3
                 group[eid]['lastCollectDate'] = w3cdtf()
+                _adjust_blue(p['profile'], 10 * int(group[eid].get('level', 1)))
             elif method == 'upgrade' and bucket == 'houses':
                 group[eid]['level'] = int(group[eid].get('level', 1)) + 1
             save_player(safe_uid, p)
         return True
     if service == 'Smurf.Service.Game.Debris':
-        if method == 'cut' and params:
+        if method in ('cut', 'cutDebris') and params:
             p = load_player(safe_uid)
             p['map'].get('debrises', {}).pop(str(params[0]), None)
             save_player(safe_uid, p)
