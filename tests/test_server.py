@@ -254,6 +254,40 @@ class ServerTests(unittest.TestCase):
         self.assertNotIn(hid, stashed_player['map']['houses'])
         self.assertEqual(stashed_player['profile']['currencies']['blue'], after_gather)
 
+    def test_initial_village_template_instantiation_and_fallback(self):
+        import json as _json
+        data = game_data.build_new_player_from_template('new_hero')
+        serialized = _json.dumps(data)
+        for token in ('__UID__', '__MAP_ID__', '__NOW__', '__WEATHER_END__'):
+            self.assertNotIn(token, serialized)
+
+        self.assertEqual(data['profile']['_id'], 'new_hero')
+        self.assertEqual(data['profile']['currentMapId'], 'new_hero_map')
+        self.assertIn('new_hero', data['profile']['neighbors'])
+        self.assertEqual(data['map']['_id'], 'new_hero_map')
+        self.assertTrue(data['map'].get('daytimeStartDate'))
+        self.assertIn('deco_papa_square_1', data['map']['decorations'])
+        self.assertEqual(len(data['map']['areas']), 100)
+
+        # Ensure starter objects do not share coordinates or overlap the 4x4 Papa Square
+        sq = data['map']['decorations']['deco_papa_square_1']
+        sx, sy = sq['x'], sq['y']
+        seen_coords = set()
+        for bucket in ('decorations', 'houses', 'debrises'):
+            for eid, item in data['map'][bucket].items():
+                coord = (item['x'], item['y'])
+                self.assertNotIn(coord, seen_coords, f'Duplicate starter coord {coord} on {eid}')
+                seen_coords.add(coord)
+                if eid != 'deco_papa_square_1':
+                    inside_square = sx <= item['x'] < sx + 4 and sy <= item['y'] < sy + 4
+                    self.assertFalse(inside_square, f'{eid} at {coord} overlaps deco_papa_square_1 ({sx},{sy})')
+
+        with tempfile.TemporaryDirectory() as empty_dir:
+            fallback = game_data.build_new_player_from_template('fallback_hero', base_dir=empty_dir)
+        self.assertEqual(fallback['profile']['_id'], 'fallback_hero')
+        self.assertEqual(fallback['map']['_id'], 'fallback_hero_map')
+        self.assertEqual(len(fallback['map']['areas']), 100)
+
 
 if __name__ == '__main__':
     unittest.main()

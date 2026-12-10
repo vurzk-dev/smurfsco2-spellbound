@@ -15,7 +15,8 @@
 | Ruta | Descripción |
 | :--- | :--- |
 | `app.py` | Servidor local en Python (`Flask` + `Py3AMF`) que emula el gateway AMF3 (`/common/gateway.php`, `/common/getAmf.php`), localización (`/common/L10n/...`), persistencia de partidas y entrega de assets. |
-| `game_data.py` | Definiciones de esquema del jugador, metadata inicial, mapa de aldea (`mk_user_map`), migraciones (`ensure_player_schema`) y utilidades de fechas. |
+| `game_data.py` | Definiciones de esquema del jugador, metadata inicial, cargador de plantilla (`build_new_player_from_template`), migraciones (`ensure_player_schema`) y utilidades de fechas. |
+| `villages/initial.json` | Plantilla declarativa de la aldea y perfil inicial que se instancia para cada jugador nuevo. |
 | `l10n_data.py` | Diccionario de localización (`L10N_STRINGS`) y traducción del juego. |
 | `font_patch.py` | Parche dinámico en memoria para el SWF de fuentes (`fonts_latin.swf`) en Ruffle. |
 | `tests/` | Suite de pruebas unitarias (`unittest`) para el servidor, esquema de datos y rutas portables. |

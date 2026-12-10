@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import socket
 import struct
 import subprocess
 import sys
@@ -48,17 +49,26 @@ class ChromeDevE2ETests(unittest.TestCase):
             raise unittest.SkipTest(f'playwright not installed: {exc}')
 
         cls._sync_playwright = staticmethod(sync_playwright)
-        cls.base_url = os.environ.get('E2E_BASE_URL', 'http://127.0.0.1:8080').rstrip('/')
         cls.use_running = os.environ.get('E2E_USE_RUNNING_SERVER', '0') == '1'
         cls._tmpdir = None
         cls._proc = None
 
-        if not cls.use_running:
+        if cls.use_running:
+            cls.base_url = os.environ.get('E2E_BASE_URL', 'http://127.0.0.1:8080').rstrip('/')
+        else:
+            port_env = os.environ.get('E2E_PORT', '').strip()
+            if port_env:
+                port = int(port_env)
+            else:
+                with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                    s.bind(('127.0.0.1', 0))
+                    port = s.getsockname()[1]
+            cls.base_url = f'http://127.0.0.1:{port}'
             cls._tmpdir = tempfile.TemporaryDirectory()
             env = os.environ.copy()
             env.update({
                 'HOST': '127.0.0.1',
-                'PORT': '8080',
+                'PORT': str(port),
                 'SMURFS_DATA_DIR': cls._tmpdir.name,
             })
             cls._proc = subprocess.Popen(
@@ -271,7 +281,23 @@ class ChromeDevE2ETests(unittest.TestCase):
                 page.wait_for_timeout(500)
 
             page.wait_for_timeout(3000)
+            page.evaluate("""() => {
+                const rp = document.querySelector('ruffle-player');
+                if (!rp || !rp.shadowRoot) return;
+                const btns = rp.shadowRoot.querySelectorAll('button, [role="button"], #close-modal');
+                for (const b of btns) {
+                    const txt = (b.textContent || '').trim();
+                    if (txt === '×' || txt.toLowerCase().includes('close') || b.id.includes('close')) {
+                        b.click();
+                    }
+                }
+            }""")
+            page.wait_for_timeout(500)
             png_bytes = page.screenshot()
+            existing_shot = os.environ.get('E2E_EXISTING_SCREENSHOT_PATH', '').strip()
+            if existing_shot:
+                with open(existing_shot, 'wb') as f:
+                    f.write(png_bytes)
             browser.close()
 
         self.assertEqual(page_errors, [], f'Unexpected JS pageerrors: {page_errors}')

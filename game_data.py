@@ -1,5 +1,8 @@
 """Game world metadata, localization strings, and initial player/map builders."""
 
+import copy
+import json
+import os
 import time
 
 from l10n_data import L10N_STRINGS  # noqa: F401
@@ -59,36 +62,37 @@ def build_default_areas():
 def build_default_village_objects():
     """Build initial decorations, houses, debrises, and NPCs around tile (50, 50)."""
     decorations = {
-        "deco_tree_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_1", metaId="deco_dogwood", type="Decoration", x=39, y=43),
-        "deco_tree_2": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_2", metaId="deco_dogwood", type="Decoration", x=60, y=44),
-        "deco_oak_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_oak_1", metaId="deco_oak", type="Decoration", x=41, y=52),
-        "deco_pine_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_pine_1", metaId="deco_pine", type="Decoration", x=59, y=54),
-        "deco_fl_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_fl_1", metaId="deco_blue_flowers", type="Decoration", x=48, y=51),
-        "deco_fl_2": T("Smurf.Vo.User.Tile.Decoration", _id="deco_fl_2", metaId="deco_flower_bed", type="Decoration", x=53, y=51),
-        "deco_fl_3": T("Smurf.Vo.User.Tile.Decoration", _id="deco_fl_3", metaId="deco_blue_flowers", type="Decoration", x=51, y=45),
+        "deco_papa_square_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_papa_square_1", metaId="deco_papa_square", type="Decoration", x=48, y=48),
+        "deco_tree_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_1", metaId="deco_dogwood", type="Decoration", x=49, y=38),
+        "deco_tree_2": T("Smurf.Vo.User.Tile.Decoration", _id="deco_tree_2", metaId="deco_dogwood", type="Decoration", x=61, y=50),
+        "deco_oak_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_oak_1", metaId="deco_oak", type="Decoration", x=36, y=47),
+        "deco_pine_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_pine_1", metaId="deco_pine", type="Decoration", x=56, y=55),
+        "deco_fl_1": T("Smurf.Vo.User.Tile.Decoration", _id="deco_fl_1", metaId="deco_blue_flowers", type="Decoration", x=46, y=50),
+        "deco_fl_2": T("Smurf.Vo.User.Tile.Decoration", _id="deco_fl_2", metaId="deco_flower_bed", type="Decoration", x=53, y=50),
+        "deco_fl_3": T("Smurf.Vo.User.Tile.Decoration", _id="deco_fl_3", metaId="deco_blue_flowers", type="Decoration", x=50, y=46),
     }
-    for idx, (px, py) in enumerate([(49, 50), (50, 50), (51, 50), (50, 49), (50, 51), (50, 52)]):
+    for idx, (px, py) in enumerate([(47, 49), (47, 50), (52, 49), (52, 50), (49, 52), (50, 52)]):
         pid = f"deco_path_{idx}"
         decorations[pid] = T("Smurf.Vo.User.Tile.Decoration", _id=pid, metaId="deco_path", type="Decoration", x=px, y=py)
 
     now = w3cdtf()
     houses = {
-        "house_1": T("Smurf.Vo.User.Tile.House", _id="house_1", metaId="house_brainy", type="House", x=45, y=45, level=1, buildStatus=3, lastCollectDate=now),
-        "house_2": T("Smurf.Vo.User.Tile.House", _id="house_2", metaId="house_farmer", type="House", x=55, y=46, level=1, buildStatus=3, lastCollectDate=now),
-        "house_3": T("Smurf.Vo.User.Tile.House", _id="house_3", metaId="house_clumsy", type="House", x=45, y=54, level=1, buildStatus=3, lastCollectDate=now),
+        "house_1": T("Smurf.Vo.User.Tile.House", _id="house_1", metaId="house_brainy", type="House", x=42, y=42, level=1, buildStatus=3, lastCollectDate=now),
+        "house_2": T("Smurf.Vo.User.Tile.House", _id="house_2", metaId="house_farmer", type="House", x=57, y=42, level=1, buildStatus=3, lastCollectDate=now),
+        "house_3": T("Smurf.Vo.User.Tile.House", _id="house_3", metaId="house_clumsy", type="House", x=41, y=55, level=1, buildStatus=3, lastCollectDate=now),
     }
 
     debrises = {
-        "deb_1": T("Smurf.Vo.User.Tile.Debris", _id="deb_1", metaId="debris_bush1", type="Debris", x=40, y=47, step=0),
-        "deb_2": T("Smurf.Vo.User.Tile.Debris", _id="deb_2", metaId="debris_bush2", type="Debris", x=60, y=49, step=0),
-        "deb_3": T("Smurf.Vo.User.Tile.Debris", _id="deb_3", metaId="debris_rock1", type="Debris", x=41, y=57, step=0),
-        "deb_4": T("Smurf.Vo.User.Tile.Debris", _id="deb_4", metaId="debris_rock2", type="Debris", x=57, y=57, step=0),
+        "deb_1": T("Smurf.Vo.User.Tile.Debris", _id="deb_1", metaId="debris_bush1", type="Debris", x=28, y=38, step=0),
+        "deb_2": T("Smurf.Vo.User.Tile.Debris", _id="deb_2", metaId="debris_bush2", type="Debris", x=68, y=46, step=0),
+        "deb_3": T("Smurf.Vo.User.Tile.Debris", _id="deb_3", metaId="debris_rock1", type="Debris", x=30, y=56, step=0),
+        "deb_4": T("Smurf.Vo.User.Tile.Debris", _id="deb_4", metaId="debris_rock2", type="Debris", x=66, y=58, step=0),
     }
 
     npcs = {
-        "npc_papa": T("Smurf.Vo.User.Tile.Npc", _id="npc_papa", metaId="npc_papa", type="NPC", x=52, y=49),
-        "npc_smurfette": T("Smurf.Vo.User.Tile.Npc", _id="npc_smurfette", metaId="npc_smurfette", type="NPC", x=47, y=52),
-        "npc_farmer": T("Smurf.Vo.User.Tile.Npc", _id="npc_farmer", metaId="npc_farmer", type="NPC", x=55, y=52),
+        "npc_papa": T("Smurf.Vo.User.Tile.Npc", _id="npc_papa", metaId="npc_papa", type="NPC", x=50, y=53),
+        "npc_smurfette": T("Smurf.Vo.User.Tile.Npc", _id="npc_smurfette", metaId="npc_smurfette", type="NPC", x=46, y=55),
+        "npc_farmer": T("Smurf.Vo.User.Tile.Npc", _id="npc_farmer", metaId="npc_farmer", type="NPC", x=57, y=47),
     }
     return decorations, houses, debrises, npcs
 
@@ -198,6 +202,7 @@ def mk_user_map(uid):
         protoId="default_proto",
         name="Map",
         areas=build_default_areas(),
+        daytimeStartDate=w3cdtf(),
         weather=T("Smurf.Vo.User.Weather", metaId="sunny", endDate=w3cdtf(time.time() + 86400)),
         decorations=decorations,
         houses=houses,
@@ -234,6 +239,9 @@ def ensure_player_schema(data):
         if not m.get("weather"):
             m["weather"] = T("Smurf.Vo.User.Weather", metaId="sunny", endDate=w3cdtf(time.time() + 86400))
             changed = True
+        if not m.get("daytimeStartDate"):
+            m["daytimeStartDate"] = w3cdtf()
+            changed = True
         if data.get("schemaVersion", 0) < MAP_SCHEMA_VERSION or len(m.get("areas", {})) < AREA_GRID_SIZE * AREA_GRID_SIZE:
             decorations, houses, debrises, npcs = build_default_village_objects()
             m["areas"] = build_default_areas()
@@ -244,6 +252,57 @@ def ensure_player_schema(data):
             data["schemaVersion"] = MAP_SCHEMA_VERSION
             changed = True
     return changed
+
+
+def _hydrate_template(value, replacements):
+    """Recursively replace string placeholders in a village template structure."""
+    if isinstance(value, str):
+        return replacements.get(value, value)
+    if isinstance(value, list):
+        return [_hydrate_template(item, replacements) for item in value]
+    if isinstance(value, dict):
+        return {
+            replacements.get(k, k) if isinstance(k, str) else k: _hydrate_template(v, replacements)
+            for k, v in value.items()
+        }
+    return value
+
+
+def load_initial_village_template(base_dir=None):
+    """Load the raw villages/initial.json template, or return None if unavailable."""
+    root = base_dir or os.path.dirname(os.path.abspath(__file__))
+    tpl_path = os.path.join(root, "villages", "initial.json")
+    if not os.path.isfile(tpl_path):
+        return None
+    try:
+        with open(tpl_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and "profile" in data and "map" in data:
+            return data
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+def build_new_player_from_template(uid, base_dir=None):
+    """Instantiate a new player save from villages/initial.json with safe fallback."""
+    now = w3cdtf()
+    weather_end = w3cdtf(time.time() + 86400)
+    template = load_initial_village_template(base_dir=base_dir)
+    if template is not None:
+        replacements = {
+            "__UID__": str(uid),
+            "__MAP_ID__": f"{uid}_map",
+            "__NOW__": now,
+            "__WEATHER_END__": weather_end,
+        }
+        return _hydrate_template(copy.deepcopy(template), replacements)
+    return {
+        "cookies": 1,
+        "schemaVersion": MAP_SCHEMA_VERSION,
+        "profile": mk_game_profile(uid),
+        "map": mk_user_map(uid),
+    }
 
 
 def _make_house_meta(hid, art_class, npc_id, rows=3, cols=3):

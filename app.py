@@ -18,6 +18,7 @@ from game_data import (
     L10N_STRINGS,
     MAP_SCHEMA_VERSION,
     T,
+    build_new_player_from_template,
     ensure_player_schema,
     mk_game_profile,
     mk_metadata,
@@ -283,12 +284,7 @@ def load_player(uid):
                 return data
         except Exception:
             pass
-    p = {
-        'cookies': 1,
-        'schemaVersion': MAP_SCHEMA_VERSION,
-        'profile': mk_game_profile(safe_uid),
-        'map': mk_user_map(safe_uid),
-    }
+    p = build_new_player_from_template(safe_uid, base_dir=BASE_DIR)
     save_player(safe_uid, p)
     return p
 
