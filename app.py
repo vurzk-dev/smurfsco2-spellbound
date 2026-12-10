@@ -300,7 +300,11 @@ def handle(service, method, uid, params):
         return True
     if service == 'Smurf.Service.Game.Map':
         if method == 'get':
-            return load_player(safe_uid)['map']
+            map_id = str(params[0]) if params else f'{safe_uid}_map'
+            if map_id == f'{safe_uid}_map' or not map_id.endswith('_map'):
+                return load_player(safe_uid)['map']
+            target_uid = _sanitize_uid(map_id[:-4])
+            return mk_user_map(target_uid)
         if method in ('unlockArea', 'uncurseArea', 'unlock') and params:
             p = load_player(safe_uid)
             area = p['map'].get('areas', {}).get(str(params[0]))
@@ -368,14 +372,17 @@ def handle(service, method, uid, params):
         )
     if service == 'Smurf.Service.Game.League':
         if method == 'create':
-            name = str(params[0]) if params else f'{safe_uid} League'
+            name = str(params[0]).strip() if params and str(params[0]).strip() else f'{safe_uid} League'
+            is_public = bool(params[1]) if len(params) > 1 else True
             league = T(
                 'Smurf.Vo.User.League',
                 _id=f'league_{len(_LEAGUES) + 1}',
                 name=name,
+                isPublic=is_public,
                 leaderId=safe_uid,
                 level=1,
                 memberCount=1,
+                members={safe_uid: T('Smurf.Vo.User.Neighbor', _id=safe_uid, type='self', name=safe_uid, level=1)},
             )
             _LEAGUES.append(league)
             p = load_player(safe_uid)
@@ -388,9 +395,13 @@ def handle(service, method, uid, params):
         return True
     if service == 'Smurf.Service.Game.Neighbor':
         if method == 'get':
+            nid = _sanitize_uid(params[0] if params else '999')
+            nprof = mk_game_profile(nid)
+            nprof['avatar'] = T('Smurf.Vo.User.Avatar', _id=nid, metaId='Avatar_Smurf_Original', type='Avatar', x=50, y=50)
+            first_name = 'Papa Smurf' if nid == 'papa' else nid
             return {
-                'profile': mk_game_profile(params[0] if params else '999'),
-                'info': {'firstName': 'Vecino'},
+                'profile': nprof,
+                'info': {'firstName': first_name},
                 'neighborActions': {},
             }
         return {}

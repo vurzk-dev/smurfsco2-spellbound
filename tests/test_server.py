@@ -132,6 +132,18 @@ class ServerTests(unittest.TestCase):
         srv.handle('Smurf.Service.Game.Debris', 'cutDebris', 'econ_user', ['deb_1'])
         self.assertNotIn('deb_1', srv.load_player('econ_user')['map']['debrises'])
 
+    def test_neighbor_visit_map_routing_and_coming_home_l10n(self):
+        import l10n_data
+        self.assertEqual(l10n_data.L10N_STRINGS['UI_Popup_Visiting_ComingHome_Title'], 'Returning Home')
+        self.assertEqual(l10n_data.L10N_STRINGS['UI_Popup_Visiting_League_Title'], 'Visiting League')
+
+        nb = srv.handle('Smurf.Service.Game.Neighbor', 'get', 'unit_player', ['papa'])
+        self.assertEqual(nb['info']['firstName'], 'Papa Smurf')
+        self.assertEqual(nb['profile']['avatar']['metaId'], 'Avatar_Smurf_Original')
+
+        papa_map = srv.handle('Smurf.Service.Game.Map', 'get', 'unit_player', ['papa_map'])
+        self.assertEqual(papa_map['_id'], 'papa_map')
+
 
 if __name__ == '__main__':
     unittest.main()
