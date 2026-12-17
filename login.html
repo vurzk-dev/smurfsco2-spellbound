@@ -3,22 +3,35 @@
 <head>
     <meta charset="utf-8">
     <title>Login - Smurfs & Co</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: #1e293b; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,.4); width: 320px; text-align: center; }
+        input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; margin: 12px 0; }
+        button { width: 100%; padding: 10px 16px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+    </style>
 </head>
 <body>
-    <h2>Ingresa tu usuario</h2>
-    <input type="text" id="user" placeholder="Escribe tu nombre de usuario aqui...">
-    <button onclick="login()">Entrar al Juego</button>
-    
+    <div class="card">
+        <h2>Smurfs &amp; Co: Spellbound</h2>
+        <p>Ingresa tu usuario para cargar tu aldea</p>
+        <input type="text" id="user" placeholder="Escribe tu nombre de usuario aquí..." onkeydown="if(event.key==='Enter')login()">
+        <button onclick="login()">Entrar al Juego</button>
+    </div>
+
     <script>
         function login() {
             var u = document.getElementById('user').value.trim();
-            if (u.length < 2) { alert("Escribe un nombre válido"); return; }
-            
+            if (u.length < 2) { alert("Escribe un nombre válido (mínimo 2 caracteres)"); return; }
+
             fetch('/api/login', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({user: u})
-            }).then(() => window.location.href = '/game?user=' + u);
+            })
+            .then(r => { if (!r.ok) throw new Error('Error HTTP ' + r.status); return r.json(); })
+            .then(() => { window.location.href = '/game?user=' + encodeURIComponent(u); })
+            .catch(err => alert("No se pudo iniciar sesión: " + err.message));
         }
     </script>
 </body>
