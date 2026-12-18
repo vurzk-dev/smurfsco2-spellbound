@@ -1,0 +1,46 @@
+# Hikâye: Gargamel'in iksiri patlayınca köyü büyülü bir fırtına bastı ve herkesi taşa çevirdi. Yalnızca oyuncunun Şirin'i kurtuldu.
+# Usta ilk kurtulur: Şirin Baba ve Şirine ile birlikte lanetin ulaşmadığı açıklıktadır, ötekiler karanlık ormanda.
+# Sıra ve seviyeler oyunun wiki sayfasındaki gibidir (smurfs.fandom.com).
+# Her Şirin, onu mutlu eden şey yapılınca canlanır ve beyaz bir yıldız parçası bırakır. Şirin Baba yıldızlar tamamlanınca, en son kurtulur.
+#
+# [Kurtar | Şirin | en düşük seviye | önce bitmesi gereken görev ya da -]      "yıldız": görev değil, Sihirli Yıldızlar (server/stars.py)
+# Şirin kapalı bir arazideyse (server/world.py: STOOD) görev, o arazi kurtarılınca gelir; arazi de Şirin'in en düşük seviyesinde açılır.
+# başlık | Şirin Baba'nın sözü | bitince söylediği | yapılacaklar | ödüller     (yazım kuralları gorevler.txt ile aynı)
+# Taş bir Şirin'in işliği çalışmaz ve konuştuğu görevler gelmez; görevler bunu kendiliğinden bekler.
+
+[Kurtar | Handy | 1 | Baslangic_3]
+Usta'ya Yardım | Çekici bulduğunda Usta'nın lanetinin çatladığını duydum. Atölyesini kuralım, bakalım ne olacak! | İşe yaradı! Usta tezgâhının başına koştu bile. | kur HandyWorkshop 1 | mavi 200, xp 20
+[Kurtar | Smurfette | 2 | Evsiz_3]
+Şirine'yi Kurtarmak | Şirine taş bir pencerenin ardında kaldı. Usta bir sapan yapsın, camı kıralım! | Şangır! Şirine saçını düzeltip dışarı çıktı. | teslim Slingshot 1 | mavi 300, xp 30
+[Kurtar | Farmer | 4 | Papa_5]
+Çiftçi'ye Özgürlük | Çiftçi Şirin'i yalnız taze buğday kokusu uyandırır. Biraz daha biç, yanına götürelim. | Taş çatladı! Çiftçi hemen tarlaya koştu. | hasat Wheat 3 | mavi 400, xp 50
+[Kurtar | Miner | 6 | Papa_5]
+Madenciyi Kazıp Çıkar | Madenci taşların dilinden anlar. Dört taş getir, birbirine vurup ona seslenelim. | Tık tık sesini duydu, içeriden cevap verdi! | teslim Stone 4 | mavi 500, xp 70
+[Kurtar | Greedy | 8 | Papa_5]
+Obur'u Gören Var mı? | Obur Şirin taşken bile acıkır! Burnunun dibine taze çilek koyarsak dayanamaz. | Önce çilekleri yedi, sonra teşekkür etti! | hasat Strawberry 2 | mavi 600, xp 90
+[Kurtar | Hefty | 10 | Papa_5]
+Taş Gibi Güçlü | Güçlü Şirin yarışmaya bayılır. Dört tarla patates biç, gücünü kıskansın! | Ben daha hızlı biçerdim, dedi ve taşı kırdı! | hasat Potato 4 | mavi 700, xp 110
+[Kurtar | Wild | 14 | Papa_5]
+Vahşi Nerede? | Sincaplar Vahşi Şirin'in başından ayrılmıyor. Fıstık verelim, sevinçleri taşı çözsün. | Sincaplar gıdıkladı, taş döküldü! | hasat Peanut 3 | mavi 900, xp 150
+[Kurtar | Jokey | 15 | Papa_5]
+Şaka Bu Kez Şakacı'ya | Şakacı'yı ancak gülmek çözer. Yürü, temizlikte ayağın takılsın, o hepsini görür! | Hi hi hi! Taşın içinden gülerek çıktı! | temizle 5 | mavi 1000, xp 160
+[Kurtar | Lazy | 16 | Papa_5]
+Uykucu'yu Uyandırmak | Uykucu taş mı, uyuyor mu, anlayamadım! Ev ev dolaşıp gürültü yap, belki uyanır. | Uyandı! Esnedi... ve yine uyudu. | topla 5 | mavi 1000, xp 170
+[Kurtar | Painter | 18 | Papa_5]
+Ressam'ın İkilemi | Ressam için gri olmak en büyük acı! Mor ve kırmızı meyveler topla, renk görsün. | Ah, renkler! diye haykırdı ve canlandı. | hasat BlueBerry 2, hasat Raspberry 2 | mavi 1200, xp 200
+[Kurtar | Brainy | 21 | Kurtar_Handy]
+Gözlüklü'ye Rüşvet | Gözlüklü yalnız biri onu dinlerse mutlu olur! Tahtadan kürsü yapalım, hevesi gelsin. | Üç saattir konuşuyor. Acaba acele mi ettik? | teslim Planks 2 | mavi 1400, xp 230
+[Kurtar | Clumsy | 22 | Kurtar_Smurfette]
+Sakar'ı Geri Almak | Sakar Şirin düşerken taş olmuş! Altına ip gerelim, çözülünce yere çakılmasın. | İpi ıskaladı, yere düştü ama canlandı! | teslim VineRope 2 | mavi 1500, xp 240
+[Kurtar | Vanity | 25 | Papa_5]
+Süslü Çılgınlığı | Süslü Şirin toz içinde kaldığını bilse ağlardı! Yumuşacık pamukla silelim. | İlk sözü şu oldu: Aynam nerede? | hasat Cotton 2 | mavi 1700, xp 270
+[Kurtar | Harmony | 28 | Kurtar_Clumsy]
+Müzisyen'in Bando Kampı | Müzisyen borusuna üflerken taş olmuş. Bir düdük çal, sustuğu yerden sürdürsün. | Zart zuuurt! Evet, kesinlikle canlandı. | teslim Whistle 1 | mavi 2000, xp 300
+[Kurtar | Baby | 31 | Papa_5]
+Bebek ve Kunduz | Taş olan Bebek Şirin'i bir kunduz bekliyor. Oyuncak bir kule kur, ikisi de gülsün. | Agu! Bütün köyün içi ısındı. | kur ToyBrickTower 1 | mavi 2200, xp 330
+[Kurtar | Tracker | 51 | Kurtar_Greedy]
+Yeni Bir Dostun İzinde | İzci uzaklarda, bir izin peşinde taş olmuş. Kokusunu tanıdığı bir çay onu geri getirir. | Burnunu çekti, izi buldu ve canlandı! | teslim SmurfrootTea 2 | mavi 4000, elmas 3, xp 500
+[Kurtar | Archeologist | 60 | Kurtar_Tracker]
+Eskilerin Bilgeliği | Arkeolog toprağa gömülmüş bir heykel! Ona bulunmuş bir hazine gösterirsek dayanamaz. | Bu kaç yıllık? diye sordu ve canlandı! | teslim StoneBlock 5, teslim Truffle 3 | mavi 5000, elmas 4, xp 600
+[Kurtar | Papa | 5 | yıldız]
+Şirin Baba'yı Sihirli Yıldızlar kurtarır

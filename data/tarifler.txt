@@ -1,0 +1,192 @@
+# Atölye tarifleri; sayıların çoğu oyunun wiki sayfasından alınmıştır (smurfs.fandom.com, The Smurfs & Co.: Spellbound).
+# [Atölye | Şirin | onun evi | açılma seviyesi | fiyat]
+# Ürün*adet | süre (s saniye, m dakika, h saat) | ev seviyesi | mavi mantar, sm şirinlik, red kırmızı mantar | malzeme adet, ... (en çok 3)
+# Aynı ürün iki atölyede yapılabilir: ikincisi ayrı bir tarif sayılır. Ürün bir süs de olabilir. Wiki'de olmayanların sonunda * var.
+[HandyWorkshop | Handy | HandyHouse | 1 | 100]
+Planks | 30s | 1 | 50 | Sticks 5
+Cement | 2.5m | 1 | 100 | Sand 1, Pebbles 7
+Slingshot | 2m | 1 | 60 | Sticks 4, Vine 2 *
+Hammer | 5m | 1 | 80 | Planks 1, Stone 1 *
+Glass | 1m | 2 | 100 | Sand 5
+PolishedWood | 5m | 2 | 150 | Sticks 8, Sand 2
+Ladder | 1h | 2 | 500 | Sticks 10, Vine 10
+StoneBlock | 10m | 2 | 120 | Stone 3 *
+ClayBricks | 30m | 2 | 200 | Clay 2, Water 4
+IronBar | 2h | 2 | 200 | IronOre 2
+CopperBar | 30m | 2 | 200 | CopperOre 2
+WorkoutBench | 4h | 3 | 800 | Planks 5, IronBar 1, Sticks 10
+Clockwork | 1h | 3 | 400 | CopperBar 1
+LongLever | 40m | 3 | 250 | Planks 2, IronBar 1 *
+Easel | 4h | 3 | 300 | Sticks 15, Canvas 2
+Hammock | 2h | 3 | 600 | VineRope 3, Planks 4
+Quill | 30m | 3 | 700 | Feather 5
+NoiseSmurfer | 6h | 4 | 800 | IronOre 2, PolishedWood 4, Needle 2
+Smurfapult | 12h | 4 | 1500 | Planks 5, Stone 5, Clockwork 2
+MetalFences | 2h | 4 | 100 | Mythril 3
+MetalPortal | 2h | 4 | 150 | Mythril 2, Platinium 1
+AlchemyStand | 12h | 5 | 1000 | Flame 6, PolishedWood 2, Mythril 1
+GoCart | 22h | 5 | 800 | Clockwork 4, IronBar 4, BrightPaint 1
+ArcheologistBrush | 6h | 5 | 1600 | PolishedWood 5, Quill 20
+[SmurfetteFlowershop | Smurfette | SmurfetteHouse | 2 | 150]
+VineRope | 1m | 1 | 25 | Vine 6
+Dye | 30m | 1 | 150 | FlowerPetals 3
+BlueFlowerPatch | 15m | 1 | 100, sm 50 | FlowerSeeds 3, FlowerPetals 1
+PicnicBasket | 30m | 1 | 150 | Vine 10, Sticks 8
+RoseBouquet | 25m | 2 | 200 | RedRoseFlower 6, Ribbon 1 *
+MushroomRoofing | 30m | 2 | 300 | BigMushroom 2, Vine 2, Water 5
+PinkFlowerPatch | 30m | 2 | 100, red 50 | FlowerSeeds 4, Clay 2
+BrightDye | 30m | 2 | 250, sm 300 | FlowerPetals 5
+LilyGarland | 1h | 3 | 300 | Lily 6, VineRope 1 *
+FlowerCake | 2h | 3 | 400 | CakeBatter 1, Sugar 2, PinkRoseFlower 6 *
+HeartFlowerBouquet | 4h | 3 | 650 | FlowerSeeds 5, PinkFlowerPatch 5, Slime 5
+RareOrchids | 12h | 4 | 1200 | FlowerSeeds 10, Slime 4, Crystal 2
+TreeofLove | 22h | 4 | 2200, red 1000 | FlowerSeeds 15, Ruby 3
+GlowFruitShrub | 12h | 5 | 4700 | FlowerSeeds 15, Flame 5
+[GreedyBakery | Greedy | GreedyHouse | 8 | 600]
+Flour | 1m | 1 | 100 | Wheat 4
+Sugar | 5m | 1 | 100 | SugarBeet 4
+Oil*2 | 1m | 1 | 50 | Sunflower 1
+Cookie | 5m | 1 | 120 | Flour 1, Sugar 1 *
+CornFritter | 30m | 1 | 225 | Corn 3, Flour 1, Oil 1
+TomatoSauce | 12m | 1 | 120 | Tomato 4 *
+PotatoPancake | 25m | 1 | 200 | Potato 4, Oil 1 *
+Salad | 1h | 1 | 450 | Lettuce 9, Corn 3, Carrot 3
+Popcorn | 10m | 2 | 100 | Corn 2, Salt 1 *
+GrapeJuice | 15m | 2 | 250 | Grape 8, Water 2
+LemonJuice | 1h | 2 | 250 | MiniLemonTree 4, Sugar 1, Water 10
+MintCandy | 1h | 2 | 220 | Mint 5, Sugar 3
+Chocolate | 30m | 2 | 300 | CocoaBean 13
+AlmondMilk | 5m | 2 | 100 | Almonds 4
+Butter | 15m | 2 | 200 | AlmondMilk 2
+Cream | 15m | 2 | 200 | AlmondMilk 2, Sugar 1 *
+Spices | 20m | 2 | 200 | Pepper 2, Vanilla 1 *
+CakeBatter | 1h | 2 | 300 | Sugar 1, Flour 2, Butter 1
+OnionRings | 25m | 2 | 250 | Onion 4, Oil 1 *
+PeaSoup | 45m | 2 | 300 | Peas 6, Water 2 *
+SaltedPeanuts | 15m | 2 | 150 | Peanut 5, Salt 1 *
+SmurfrootTea | 30m | 2 | 450 | Smurfroot 12, Water 2, Sugar 1
+WatermelonShavedIce | 1h | 3 | 200 | Watermelon 2, Water 2, Sugar 5
+VanillaLemonTea | 2h | 3 | 475 | Vanilla 2, MiniLemonTree 4, Water 10
+Pasta | 30m | 3 | 250 | Flour 3, Water 3 *
+MintIceCream | 6h | 3 | 425 | Mint 5, Cream 3, Water 15
+VanillaAndMintDonut | 12h | 3 | 300 | Mint 6, Butter 6
+RaspberryJam | 4h | 3 | 625 | Raspberry 15, Sugar 3, Glass 1
+JamRoll | 6h | 3 | 450 | RaspberryJam 1, CakeBatter 1
+RaspberryDonut | 2h | 3 | 350 | Flour 2, RaspberryJam 1 *
+CarrotCake | 4h | 3 | 800 | Carrot 10, CakeBatter 1, Sugar 1
+StrawberryShortcake | 6h | 3 | 500 | Strawberry 12, CakeBatter 1, Cream 1
+PuffPastry | 2h | 3 | 150 | Flour 5, Water 5, Butter 2
+SummerIcecream | 2h | 4 | 400 | Chocolate 2, Mango 2, Watermelon 2
+ChocolateDonut | 75m | 4 | 350 | Flour 2, Chocolate 1 *
+PumpkinPie | 6h | 4 | 800 | Pumpkin 3, Flour 4, Spices 3
+GingerbreadHouse | 6h | 4 | 1000 | Sugar 4, Spices 1, CakeBatter 2
+RootBeer | 6h | 4 | 875 | Sugar 4, Sarsaparilla 12, Water 5
+SmurfSalad | 6h | 4 | 1000 | Salad 1, PookaNut 8, Sarsaparilla 8
+BerrySurprise | 4h | 4 | 400 | Cherry 8, Strawberry 10, Raspberry 10
+CherryTart | 6h | 4 | 1100 | Cherry 15, Flour 3, Cream 1
+PepperCoulis | 6h | 4 | 250 | Pepper 8, Oil 20
+PepperSalad | 8h | 4 | 1250 | Pepper 4, Lettuce 10
+BananaSplit | 4h | 5 | 800 | Banana 6, SummerIcecream 2, Chocolate 2
+FruitSalad | 6h | 5 | 500 | Cherry 14, Grape 15, Smurfmelon 3
+CantaloupeJuice | 6h | 5 | 500 | Canteloupe 6, Water 16, Sugar 8
+CantaloupeSoup | 6h | 5 | 500 | Canteloupe 8, Water 16, MiniLemonTree 4
+PepperPuffPastry | 12h | 5 | 1500 | Pepper 5, PepperCoulis 1, PuffPastry 1
+TrufflePasta | 22h | 5 | 2500 | Truffle 8, Pasta 1
+GiantPie | 8h | 5 | 1200 | Flour 5, CherryTart 1, BigMushroom 3 *
+[WildPharmacy | Wild | WildTreeHouse | 14 | 1200]
+SnailChow | 5m | 1 | 100, sm 100 | Lettuce 2, Grape 2
+SparrowFeed | 5m | 1 | 200, sm 250 | FlowerSeeds 5, Lettuce 3
+Slime*6 | 15m | 1 | 20 | SnailChow 1 *
+Feather*6 | 15m | 1 | 20 | SparrowFeed 1 *
+SquirrelSnack | 5m | 1 | 200, sm 500 | PookaNut 5, Sugar 1
+Almonds*8 | 15m | 1 | 20 | SquirrelSnack 1 *
+BeeJuice | 30m | 2 | 400, sm 1500 | FlowerPetals 5, Sugar 2
+Wax*6 | 15m | 2 | 20 | BeeJuice 1 *
+NeedlePolish | 15m | 2 | 400, sm 1000 | Oil 4, Smurfroot 6
+Needle*6 | 15m | 2 | 20 | NeedlePolish 1 *
+BeaverCure | 1h | 2 | 400 | Sticks 10, Mint 5 *
+SpiderSalve | 30m | 3 | 600, sm 1000 | BigMushroom 1, Sarsaparilla 5
+Silk*6 | 15m | 3 | 20 | SpiderSalve 1 *
+FoxCure | 2h | 3 | 600 | Raspberry 10, SpiderSalve 1 *
+DragonDust | 4h | 4 | 1000, sm 5000 | Crystal 10
+Flame*6 | 1h | 4 | 50 | DragonDust 1 *
+[JokeyJokeshop | Jokey | JokeyHouse | 15 | 1300]
+GiftBox | 1m | 1 | 100 | Dye 1, Planks 1
+FunnyGift | 15m | 1 | 150 | GiftBox 1, Flour 1, Slime 1
+Cheapgift | 15m | 1 | 200 | GiftBox 1, Sugar 2
+NaughtyGift | 5m | 2 | 50 | GiftBox 1, Slime 3, Wax 1
+RegularGift | 15m | 1 | 300 | GiftBox 1, Crystal 1
+GreatGift | 1h | 3 | 500 | GiftBox 1, Emerald 1, Ribbon 3
+MagicGift | 4h | 4 | 1000 | GiftBox 1, Mythril 1, Diamond 1
+GiantJokeyGift | 8h | 5 | 1500 | GiftBox 5, Whistle 1, Ribbon 5 *
+[PainterStudio | Painter | PainterHouse | 18 | 1500]
+NormalPaint | 30m | 1 | 150 | Dye 1, Slime 5
+Canvas | 1h | 1 | 450 | Cotton 5, Planks 1
+Ink | 15m | 1 | 100 | Water 1, Dye 1
+BrightPaint | 15m | 1 | 300 | BrightDye 1, Slime 2, Wax 2
+AbstractPainting | 4h | 2 | 900 | Canvas 1, BrightPaint 1
+BrainyDartboard | 4h | 2 | 500 | Planks 4, NormalPaint 3, Needle 3
+LandscapePainting | 6h | 2 | 1000 | Canvas 1, BrightPaint 1, Planks 2
+MagicPaint | 2h | 2 | 800, sm 1000 | BrightPaint 2, Mythril 1
+MerryGoRound | 12h | 4 | 2000 | Planks 6, BrightPaint 2, Clockwork 1
+DiamondRattle | 22h | 4 | 2500 | BrightPaint 3, PolishedWood 2, Diamond 1
+PainterMasterpiece | 22h | 5 | 2500 | MagicPaint 1, Canvas 1
+[BrainyMagicEmporium | Brainy | BrainyHouse | 21 | 1700]
+QuotationsfromBrainySmurf | 25m | 1 | 300 | Ink 1, Quill 1, Leaves 5 *
+FizzyPotion | 30m | 1 | 300 | Mint 4, Sugar 1, Water 5 *
+PapaMagicWand | 12h | 5 | 2000, sm 2000 | Crystal 4, Emerald 1 *
+[ClumsyWorkshop | Clumsy | ClumsyHouse | 22 | 1800]
+Planks | 1m | 1 | 25 | Sticks 5
+Cement | 5m | 1 | 50 | Sand 1, Pebbles 7, Water 1
+Glass | 2m | 1 | 50 | Sand 5
+PolishedWood | 15m | 1 | 75 | Sticks 8, Sand 2
+Whistle | 25m | 1 | 150 | PolishedWood 1 *
+Ladder | 2h | 1 | 250 | Sticks 10, Vine 10
+ClayBricks | 1h | 1 | 100 | Clay 2, Water 4
+Scarecrow | 4h | 1 | 700 | Vine 8, Wheat 10, Canvas 2
+FailedTreasureMap | 40m | 2 | 250 | Ink 1, Leaves 5 *
+IronBar | 2h | 2 | 100 | IronOre 2
+CopperBar | 1h | 2 | 100 | CopperOre 2
+WorkoutBench | 12h | 2 | 400 | Planks 3, IronBar 1, Sticks 10
+Clockwork | 2h | 2 | 200 | CopperBar 1
+Easel | 6h | 3 | 150 | Sticks 15, Canvas 2
+Hammock | 6h | 3 | 300 | VineRope 3, Planks 4
+Quill | 2h | 3 | 350 | Feather 5
+Raft | 6h | 3 | 500 | Planks 6, VineRope 3 *
+Crane | 2h | 4 | 600 | Flame 2, PolishedWood 3, IronBar 3
+NoiseSmurfer | 12h | 4 | 400 | IronOre 2, PolishedWood 4, Needle 2
+Smurfapult | 22h | 4 | 850 | Planks 10, Stone 10, Clockwork 2
+AlchemyStand | 22h | 5 | 500 | Flame 6, PolishedWood 2, Mythril 1
+[VanityHabedashery | Vanity | Vanityhouse | 25 | 2000]
+CottonCloth | 30m | 1 | 200 | Cotton 8
+Ribbon | 15m | 1 | 150 | Silk 5, Dye 1
+Scarf | 1h | 1 | 300 | CottonCloth 2, Dye 1 *
+RedCarpet | 2h | 2 | 100, red 250 | BrightDye 1, CottonCloth 1
+MultiColorLamp | 4h | 2 | 500 | Glass 3, Dye 2
+Maypole | 4h | 2 | 300 | Ribbon 2, Planks 4, BrightPaint 6
+RainbowRug | 6h | 2 | 800 | CottonCloth 5, BrightDye 2
+Headwear | 2h | 3 | 400 | CottonCloth 1, Ribbon 1 *
+HandMirror | 2h | 3 | 400 | Glass 2, CopperBar 1 *
+Carpet | 4h | 3 | 600 | CottonCloth 3, Dye 2 *
+Perfume | 6h | 4 | 1600 | FlowerPetals 20, Oil 10, Water 20
+BaroqueMirror | 22h | 4 | 2500 | Glass 10, CopperBar 8, PolishedWood 6
+GoldenSundial | 10h | 5 | 600 | GoldCoin 15, Platinium 3
+MagicalMirror | 22h | 5 | 300 | Glass 10, Mythril 8, Flame 2
+PearlNecklace | 6h | 5 | 800 | Pearl 5, Ribbon 1 *
+[HarmonyMusicshop | Harmony | HarmonyHouse | 28 | 2200]
+Music | 20m | 1 | 200 | Ink 1, Leaves 4 *
+LoudMusic | 2h | 2 | 500 | Music 2, Ink 1 *
+SongOfLove | 1h | 2 | 400 | Music 1, RedRoseFlower 6 *
+MusicBox | 6h | 1 | 800 | Planks 2, Clockwork 1, Music 1 *
+TrumpetStand | 8h | 3 | 1200 | CopperBar 4, PolishedWood 2, Music 1 *
+Harp | 12h | 4 | 2000 | PolishedWood 6, Silk 10, Music 2 *
+[TrackerWorkshop | Tracker | TrackerHouse | 51 | 4000]
+Truffle*2 | 30m | 1 | 200 | SmurfrootTea 1 *
+Starfish*2 | 1h | 1 | 200 | SaltWater 4 *
+BunnyFinder | 2h | 2 | 500 | Carrot 10, VineRope 1, Whistle 1 *
+TreasureMap | 4h | 3 | 1000 | Canvas 1, Ink 2, GoldCoin 1 *
+[ArcheologistSite | Archeologist | ArcheologistHouse | 60 | 5000]
+VaseFragment*2 | 1h | 1 | 200 | Clay 6, Planks 1 *
+GoldCoin*3 | 2h | 1 | 400 | VaseFragment 1, Sand 10 *
+FishFossil | 4h | 2 | 500 | Stone 10, Shell 4 *
+MusicBox | 8h | 3 | 600 | GoldCoin 2, CopperBar 2, Music 1 *

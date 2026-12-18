@@ -1,0 +1,181 @@
+# Görevler.  [Kimlik | Şirin | en düşük seviye | önce bitmesi gereken zincir ya da - | çerçeve rengi]
+# Altında sırayla yapılan görevler:  başlık | Şirin'in sözü | bitince söylediği | yapılacaklar (en çok 3) | ödüller
+#
+# Yapılacaklar:  hasat Ürün n · üret Ürün n · kaz Alet n · tut Olta n · topla n (ev geliri) · temizle n (çalı çırpı) · arazi n (yeni arazi)
+#                kur Yapı n (köyde n tane bulunsun) · yükselt Ev seviye · teslim Ürün n (sandıktan alınır) · seviye n · biriktir Ürün n (sandıkta bulunsun, alınmaz)
+#                konuş Şirin (sözleri konusmalar.txt'de) · yen n (lanetli hayvan) · iyileştir n · evcilleştir Hayvan n · bul Ödül n (koleksiyon parçası) · keşfet n (hazine avı)
+# Ödüller:       mavi · kırmızı · şirinlik · elmas · xp · ürün ya da süs kimliği, ardından sayısı
+#
+# Yeni görevi bir zincirin SONUNA ekleyin: kayıtlar görevleri sıra numarasıyla hatırlar.
+# Sözler en çok 115, başlıklar en çok 24 harf olsun; pencereye daha fazlası sığmaz.
+
+[Baslangic | Papa | 1 | - | blue]
+Fırtınadan Sonra | Şirin aşkına! Köye ne oldu? Ama bir Şirin kurtulmuş, umut var! Etraftaki çalıları temizle. | Şimdiden daha iyi! Ama yardımına ihtiyacım olacak. Sana güveniyorum! | temizle 3 | mavi 50, xp 5
+Kum Lazım | Yeniden inşa etmek için kum gerek. Mağazadan bir kum havuzu al, tıkladıkça kum versin. | Kum hazır! Usta bunu görse çok sevinirdi. | kur SandPlot 1 | mavi 100, xp 10
+Usta'ya Yardım | Usta hemen şurada! Çevresindeki çalıları temizle, belki ona yardım edebiliriz. | Çalıların arasından Usta'nın çekici çıktı! | temizle 5 | Hammer 1, mavi 100, xp 15
+
+[Evsiz | Handy | 1 | - | yellow]
+Evsiz Usta | Evim yıkılmış! Mağazadan evimi al, temelini sen koy. Köyün ilk evi yeniden dikilsin. | Temel tamam! Şimdi sıra çekiçte. | kur HandyHouse 1 | mavi 150, xp 15
+Evin Bereketi | Temele tıkla, çekici vur, evi bitir! Sonra içinde biriken mantarla şirinliği topla. | Şirinlik lanete iyi gelir, iyi sakla! | topla 1 | mavi 100, şirinlik 10, xp 10
+İlk Tahtalar | Evim var ama köy hâlâ enkaz! Çalılıktan dal topla, atölyemde tahta keselim. | Mis gibi talaş kokusu! Şimdi sıra dostlarımızda. | üret Planks 1 | mavi 200, xp 20
+
+[Papa | Papa | 1 | Evsiz | blue]
+İlk Tarlalar | Karnımızı doyurmalıyız. Mağazadan iki tarla al, meydanın önüne kur ve buğday ek. | Buğday kokusu geldi! Çiftçi'nin heykeli bunu duysa... | kur SmallPlot 2, hasat Wheat 2, konuş Handy | mavi 150, xp 15
+Stokları Doldur | Onarım için malzeme biriktirelim. Kum havuzundan kum, kayalardan çakıl topla. | Sandık doldu! Bununla neler yapılmaz ki. | biriktir Sand 5, biriktir Pebbles 5 | mavi 200, xp 20
+Bahar Temizliği | Fırtınadan beri her yer çalı çırpı dolu. Biraz temizlik yapalım mı? | Artık top oynayacak yerimiz var! | temizle 4 | mavi 150, kırmızı 5, xp 15
+Harç Zamanı | Kum ile çakıl bir araya gelince ne olur? Çimento! Usta atölyesinde karıştırsın. | Artık duvarlarımız fırtınaya dayanır. | üret Cement 1 | mavi 250, xp 25
+Büyüyen Köy | Her iş sana deneyim kazandırır. İkinci seviyeye ulaş, yeni Şirinler yardımını istesin. | Seninle gurur duyuyorum! Köyün her yanından seni çağırıyorlar. | seviye 2 | mavi 300, elmas 2, xp 20
+
+[Sirine | Smurfette | 2 | Evsiz | pink]
+Köye Çeki Düzen | Köyün hâline bakın! Bana bir çiçekçi dükkânı kurun, gerisini ben güzelleştiririm. | Vazoları dizdim bile. Ne kadar zarif! | kur SmurfetteFlowershop 1, konuş Smurfette | mavi 350, xp 30
+Çiçek Tarhı | Mağazadan sarı çiçek tarhı al: Süslemeler, Çit ve Yol sekmesinde. Her 10 dakikada tıkla, tohum verir! | Arılar geri döndü bile. | kur YellowFlowerPatch 1 | mavi 250, xp 25
+Sarmaşık İpi | Sarmaşıktan ip örelim. Çiçekçiye tıkla, ben örerim. Parmaklarım çok hızlıdır! | Bu ip Güçlü Şirin'i bile taşır! | üret VineRope 2 | mavi 250, xp 30
+Şirine'nin Evi | Benim de bir evim olsun! İki ip ve dört çiçek tohumu yeter, zevk benden. | Perdeleri bile astım. Ne zarif, değil mi? | kur SmurfetteHouse 1, topla 2 | mavi 350, xp 40
+Bahçe Aletleri | Aletler yerlerde sürünüyor! Bir kürek standı koy, bahçemiz düzenli olsun. | İşte düzen! Artık kimse küreğe takılmaz. | kur ShovelStand 1 | mavi 250, kırmızı 5, xp 35
+Renk Zamanı | Taç yapraklarından boya yapalım. Dünya renkliyken daha güzel! | Bu renge bayıldım! Elbiseme de sürsem mi? | üret Dye 1 | mavi 350, elmas 1, xp 45
+
+[Usta | Handy | 2 | Papa | yellow]
+Malzeme Avı | Çekicim hazır, kalemim kulağımda! Bana dal parçası lazım, çalılıkta bolca var. | Tezgâh doldu. İşte ustalık! | temizle 4 | mavi 200, Sticks 6, xp 25
+Tahta Tahta Üstüne | Her şey sağlam bir tahtayla başlar. Dal parçalarını getir, biçelim. | Mis gibi talaş kokusu! | üret Planks 2 | mavi 250, xp 30
+Alet Sandığı | Aletlerim nerede? Evimin yanına bir alet sandığı koy da kaybolmasınlar. | Hepsi yerli yerinde. Kalemim hariç... | kur Toolbox 1 | mavi 350, xp 30
+Yeni Çekiç | Eski çekicimi Sakar ödünç aldı... Yenisini yapmamız gerekecek. | Bunu kimseye vermem! | üret Hammer 1 | mavi 350, kırmızı 8, xp 35
+Daha Sağlam Ev | Evimi ikinci seviyeye çıkaralım. Tahta, çakıl ve dal yeter; yeni tarifler açılır. | Yeni tezgâh, yeni tarifler! | yükselt HandyHouse 2 | mavi 450, elmas 1, xp 50
+Pırıl Pırıl | Tahtayı kumla zımparalarsan ayna gibi parlar. Bir tane cilalı tahta yapalım. | Kendimi görüyorum! Süslü görmesin. | üret PolishedWood 1 | mavi 400, xp 45
+Yukarı Doğru | Çatılara çıkmak için bir merdiven lazım. Biraz uzun sürer ama değer. | Manzara buradan harika! | üret Ladder 1 | mavi 900, BronzeHammerTrophy 1, xp 70
+
+[Koy | Papa | 4 | Papa | blue]
+Derenin Sesi | Köyden yine bir dere geçsin. İki dere parçası yan yana koy; tıklayınca su verir. | Şırıl şırıl! Artık suyumuz var. | kur RiverPiece 2, biriktir Water 4 | mavi 500, xp 50
+Lanetli Topraklar | Gargamel'in büyüsü köyün kenarlarında sürüyor. Şirinlik toplayıp bir araziyi kurtar. | Toprak yeniden nefes alıyor! | arazi 1 | mavi 400, kırmızı 10, xp 60
+Altıncı Seviye | Köy seninle büyüyor. Altıncı seviyeye ulaş, bir sürprizim var. | Sürpriz: herkesin sana bir dilek borcu var! | seviye 6 | mavi 800, elmas 3, xp 60
+Geniş Ufuklar | Üç arazi daha kurtarırsak Gargamel şapkasını yer! | Ta uzaktan homurdandığını duydum! | seviye 8, arazi 2 | mavi 1200, kırmızı 25, xp 110
+Onuncu Seviye | Yolun uzun, adımların sağlam. Onuncu seviyede görüşürüz! | Artık köyün temel direğisin. Seninle gurur duyuyoruz! | seviye 10 | elmas 5, GoldGatheringTrophy 1, xp 120
+
+[Ciftci | Farmer | 4 | Papa | green]
+Toprağın Sesi | Selam! Ellerin toprağa yakışıyor. Havuçla çileği aynı gün ekelim mi? | Şu renklere bak! Tarla gökkuşağına döndü. | hasat Carrot 3, hasat Strawberry 2 | mavi 300, xp 40
+Bir Tarla Daha | Bu kadar tarla yetmez oldu. Mağazadan yenilerini al, yan yana diz. | Ne kadar çok tarla, o kadar dolu sofra! | kur SmallPlot 4 | mavi 250, xp 40
+Salata Bahçesi | Marul ve domates ekelim. Obur salatayı sevmez ama yiyecek! | Çıtır çıtır! Biraz da tavşanlara ayırdım. | hasat Lettuce 3, hasat Tomato 2 | mavi 350, kırmızı 5, xp 50
+Büyük Tarla | Asıl marifet büyük tarlada! Önce evimi, sonra tarlayı kur; gerisi bende. | Kollarımı sıvadım bile! | kur FarmerHouse 1, kur BigPlot 1 | mavi 700, xp 60
+Mısır Zamanı | Büyük tarlaya mısır ekelim. Biraz sabır ister ama değer. | Boyu Güçlü Şirin'i geçti! | hasat Corn 2 | mavi 450, kırmızı 10, xp 70
+Çiftçinin Evi | Evimi genişletirsen büyük tarlalarda yeni ürünler yetiştirebilirim. | Artık balkabağına bile yer var. Sağ ol! | seviye 6, yükselt FarmerHouse 2 | mavi 700, BronzeGatheringTrophy 1, xp 90
+
+[Madenci | Miner | 6 | Papa | purple]
+Yerin Altında | Toprağın altı hazine dolu! Bana bir maden kur, feneri yaktım bile. | İlk kazmayı vurdum, ses güzel! | kur OldSmurfMine 1 | mavi 700, xp 70
+Küreğe Kuvvet | Tahta kürekle başlayalım. Taş çıkar, kum çıkar, belki solucan çıkar. | Cepler doldu! | kaz WoodenShovel 3 | mavi 400, xp 70
+Bakır Kürek | Kil için daha iyi bir kürek gerek. Bakır olanı dene! | Bu killerle ne tuğlalar yapılır! | kaz CopperShovel 3 | mavi 500, kırmızı 8, xp 80
+Yol Taşları | Köy yolu çamur içinde. Sekiz taş verirsen döşeyeyim. | Artık çizmeler temiz kalacak! | teslim Stone 8 | mavi 600, StoneBlock 2, xp 80
+Maden Evi | Hep mağarada uyuyorum. Bir evim olsa, penceresi olan! | Güneş ışığı böyle bir şeymiş demek! | kur MinerHouse 1 | mavi 1000, elmas 2, xp 100
+
+[Obur | Greedy | 8 | Papa | orange]
+Sıcacık Ekmek | Açlıktan taş olmuşum! Bana bir fırın kur da köye yine ekmek kokusu yayılsın. | Mmm! İlk somunu kokladım. Sonra yedim. | kur GreedyBakery 1 | mavi 700, Wheat 8, xp 80
+İlk Çuval | Buğdayı una çevirme zamanı. Fırına tıkla ve bir çuval un hazırlat. | Harika! Un, pek çok tarifin başlangıcıdır. | üret Flour 2 | mavi 400, xp 80
+Şeker Gibi | Karnım gurulduyor... Şeker pancarından şeker yapalım, gerisini bana bırak. | Bir tutam tadına baktım. Belki iki tutam. | üret Sugar 2 | mavi 400, xp 80
+Kurabiye Günü | Un ve şeker tamamsa kurabiye vakti geldi! | Sayarken birkaç tanesi kayboldu, hiç anlamadım! | üret Cookie 2 | mavi 450, xp 90
+Herkese Kurabiye | Şirinler sıraya girdi. Üç kurabiye ver, ben dağıtırım. Söz, yemem! | Hepsini dağıttım! Yani... neredeyse hepsini. | teslim Cookie 2 | mavi 600, kırmızı 8, xp 90
+Hafif Bir Öğün | Şirin Baba sebze ye dedi. Peki, bir de mısır mücveri yanında olsun. | Salata mücverle çok iyi gidiyormuş! | üret Salad 1, üret CornFritter 1 | mavi 900, xp 110
+Daha Büyük Mutfak | Evimi yükseltirsen daha zor tarifleri yapabilirim. Kek mesela! | Yeni rafları şimdiden doldurdum! | kur GreedyHouse 1, seviye 10, yükselt GreedyHouse 2 | mavi 1000, kırmızı 10, elmas 2, xp 130
+
+[Guclu | Hefty | 10 | Papa | orange]
+Taştan Güçlü | Taş olmak kaslarıma iyi geldi! Ama antrenman için bir eve ihtiyacım var. | Kapıyı tek elle taktım! | kur HeftyHouse 1 | mavi 900, xp 110
+Isınma Hareketleri | Önce ısınalım: çalıları sök, sonra ip atlayalım. Bir, iki! Bir, iki! | Nefes nefese kaldın. Ben kalmadım! | temizle 8, kur JumpRopes 1 | mavi 700, kırmızı 8, xp 120
+Demir Bilek | Usta bana iki demir çubuk dövsün. Ben de onları büküp düzelteceğim! | Birini düğüm yaptım, özür dilerim Usta. | üret IronBar 2 | mavi 1000, xp 140
+Ağırlık Kaldırma | Köyün ortasına bir ağırlık seti koyalım. Cesareti olan gelsin! | Bebek Şirin bile denedi. Neredeyse kaldırıyordu! | kur WeightSet 1 | mavi 1200, elmas 2, xp 150
+
+[Vahsi | Wild | 14 | Papa | green]
+Ormanın Eczanesi | Hayvan dostlarım hastalanınca bana gelir. Onlara küçük bir eczane kuralım. | Sincaplar teşekkür ediyor! | kur WildPharmacy 1 | mavi 1300, xp 150
+Salyangoz Maması | Salyangozlar yavaş yer ama çok yer. Marulu hazırla! | Bir hafta sonra bitirirler herhalde. | üret SnailChow 2 | mavi 900, xp 160
+Salyangozun Hediyesi | Doyan salyangoz teşekkür eder! Mamayı bırak, parlak salyasını topla: boyaya, harca lazım. | Yapış yapış ama çok işe yarar! | üret Slime 1 | mavi 900, xp 160
+Kuş Sofrası | Serçelere çiçek tohumlu yem yapalım. Karşılığında tüylerini bırakırlar. | Cik cik! Bu, teşekkür demek. | üret SparrowFeed 1, üret Feather 1 | mavi 1200, elmas 2, xp 180
+
+[Sakaci | Jokey | 15 | Papa | blue]
+Sürpriz! | Hi hi hi! Bana bir şaka dükkânı kur, kimse patlamayacak. Çok patlamayacak. | Açılışta küçük bir BUM oldu, önemli değil! | kur JokeyJokeshop 1 | mavi 1400, xp 160
+Kurdeleli Kutu | Kutuları ben hazırlarım, içini sorma. Sürprizi kaçar! | Hi hi! Kim açacak bakalım? | üret GiftBox 2 | mavi 900, kırmızı 15, xp 170
+Komik Kutu | Kutunun içine biraz un, biraz salyangoz salyası... Sakın sorma, aç gitsin! | Puf! Güçlü Şirin bembeyaz oldu! | üret FunnyGift 1 | mavi 1000, xp 180
+Gerçek Hediye | Bu kez gerçekten hediye! İçinde kristal var, patlama yok. Yemin ederim! | BUM! Hi hi hi! Dayanamadım! | üret RegularGift 1 | mavi 2000, elmas 3, xp 200
+
+[Uykucu | Lazy | 16 | Papa | light_pink]
+Gölet Keyfi | Esss... Şöyle serin bir gölet olsa başında ne güzel uyurdum. | Su sesi ninni gibi... Horrr... | kur LazyPond 1 | mavi 1500, xp 170
+Olta Bende | Oltayı atarım, gerisini su halleder. Arada beni uyandırman yeter. | Uyurken bile iş yapıyorum, gördün mü? | tut SmallJig 3 | mavi 700, Vine 6, xp 170
+Bir Kova Su | Su taşımak çok yorucu... Sen dört kova ayırsan? | Teşekkürler... Esss... Çok yoruldum. | teslim Water 8 | mavi 800, kırmızı 8, xp 180
+Uzun Şekerleme | Büyük olta daha uzun sürer. Yani daha uzun uyku demek! | En güzel rüyaydı bu! | tut MediumJig 3 | mavi 1200, BronzeFishingTrophy 1, xp 200
+
+[Ressam | Painter | 18 | Papa | orange]
+Boş Tuval | Ah, ilham! Ama ilhamın da bir atölyesi olmalı, öyle değil mi? | Işık tam istediğim gibi. Başyapıt! | kur PainterStudio 1 | mavi 1700, xp 200
+Boya Kazanı | Şirine'nin boyasına biraz salyangoz salyası... İşte gerçek boya! Aşkla karıştır! | Bu renge kalbimden bir isim verdim. | üret NormalPaint 1 | mavi 1000, kırmızı 10, xp 210
+İlk Fırça Darbesi | Bir tuval, biraz boya... ve dünya değişir! | İmzamı kocaman attım, görülsün diye. | üret Canvas 1 | mavi 1600, elmas 2, xp 230
+
+[Gozluklu | Brainy | 21 | Papa | purple]
+Bilgi Işığı | Hepinizden çok bildiğim malum. Bana bir büyü dükkânı kurarsanız kanıtlarım. | Şirin Baba'nın dediği gibi... yani benim dediğim gibi! | kur BrainyMagicEmporium 1 | mavi 2000, xp 230
+Mürekkep Lekesi | Yeni kitabım için mürekkep lazım. Ressam hazırlasın, ben denetlerim. | Gözlüğüm lekelendi ama ilim uğruna! | üret Ink 2 | mavi 1100, kırmızı 10, xp 240
+Gözlüklü'den Sözler | Kitabımın ilk baskısı! Eminim herkes sıraya girecek. | Kimse gelmedi mi? Demek hepsi ezbere biliyor! | üret QuotationsfromBrainySmurf 1 | mavi 2000, xp 250
+Bilgenin Evi | Kitaplar açıkta kaldı, yağmur yağarsa bilim ıslanır! Bana bir ev kurun. | Raflarda yalnızca benim kitaplarım var! | kur BrainyHouse 1 | mavi 2000, elmas 3, xp 270
+
+[Sakar | Clumsy | 22 | Papa | yellow]
+Sakar'ın Atölyesi | Hoop! Pardon. Kendi atölyem olursa belki daha az şey kırarım. | Kapıya çarptım ama çok güzel olmuş! | kur ClumsyWorkshop 1 | mavi 2000, xp 240
+Düdük Çalınca | Kaybolursam düdük çalarım. Yani her gün çalacağım. | Füüüt! Beni buldunuz! | üret Whistle 2 | mavi 1200, xp 250
+Bostan Korkuluğu | Kargalar buğdayı yiyor! Bir korkuluk yapayım. Umarım ben de korkmam. | Aaa! ... Ha, korkulukmuş. | üret Scarecrow 1 | mavi 2500, elmas 2, xp 280
+
+[Suslu | Vanity | 25 | Papa | pink]
+Aynadaki Terzi | Bu köyde şıklık eksik. Bana bir terzi dükkânı kur, bakışlar değişsin! | Vitrin şahane. Tabii, içinde ben varım! | kur VanityHabedashery 1 | mavi 2200, xp 270
+Pamuk Gibi | Kumaş için pamuk gerek. Yumuşacık olsun, tenim hassastır. | Bulut toplamış gibisin! | hasat Cotton 5 | mavi 900, xp 270
+Top Top Kumaş | Şimdi pamuğu kumaşa çevirelim. Dikişi bana bırak. | Dökümüne bak, dökümüne! | üret CottonCloth 2 | mavi 1400, kırmızı 12, xp 290, Silk 5
+Kurdele Tutkusu | Her güzel şey bir kurdele ister. Örümceğin ipeğini boyayalım! | Aynaya bağladım. İki kere güzel oldum! | üret Ribbon 1 | mavi 2500, elmas 2, xp 300
+
+[Muzisyen | Harmony | 28 | Papa | light_pink]
+Sahne Işıkları | Herkes kulaklarını tıkıyor ama ben yine de bir müzik dükkânı istiyorum. | Dinleyin! Zart zuuurt! | kur HarmonyMusicshop 1 | mavi 2400, xp 300
+Yeni Beste | Notaları kâğıda dökelim. Bu kez doğru sırayla! | Beste bitti. Uykucu bile uyandı! | üret Music 2 | mavi 1500, kırmızı 15, xp 310
+Büyük Konser | Köy meydanında konser var. İki nota kâğıdı daha ver, herkes eşlik etsin. | Alkış kıyamet! Ya da susmamı istediler, emin değilim. | teslim Music 2 | mavi 3000, elmas 3, xp 350
+
+[Bebek | Papa | 31 | Papa | light_pink]
+Minik Oyuncaklar | Bebek Şirin canlandı ama canı sıkılıyor. Ona bir oyuncak tren kuralım. | Çuf çuf! Bütün gün raylarda emekledi. | kur ToyTrain 1 | mavi 2500, kırmızı 20, xp 330
+Uyku Vakti | Bebek uyumuyor! Müzisyen ona bir müzik kutusu yapsın, belki gözleri kapanır. | Uyudu. Uykucu da onun yanında uyudu. | üret MusicBox 1 | mavi 3500, elmas 4, xp 400
+
+[Izci | Tracker | 51 | Papa | green]
+İz Üstünde | Burnum koku alıyor! Bana bir izci kampı kur, ormanda ne varsa bulayım. | Kuzeyde mantar var, doğuda Gargamel'in çorabı! | kur TrackerWorkshop 1 | mavi 4500, xp 450
+Kara Elmas | Toprağın altında yer mantarı var. Bana kökşirin çayı ver, burnum açılsın. | Üç tane buldum, birini Obur yedi. | üret Truffle 2 | mavi 3000, xp 480
+İzcinin Evi | Ormanda uyumaya alışkınım ama yağmurda bir çatı iyi olurdu. | Pencereden bütün patikaları görüyorum! | kur TrackerHouse 1 | mavi 6000, elmas 5, xp 550
+
+[Kazibilimci | Archeologist | 60 | Papa | purple]
+Kazı Alanı | Bu köyün altında koca bir tarih yatıyor! Bana bir kazı alanı kurun. | İlk kürekte bir çanak parçası! Elim titriyor. | kur ArcheologistSite 1 | mavi 5500, xp 550
+Kırık Vazo | Çanak parçalarını topla. Sakar'a söyleme, o kırdı sanırlar! | Bin yıllık! Belki de geçen haftalık... | üret VaseFragment 2 | mavi 4000, xp 580
+Eski Altınlar | Parçaların altında eski paralar parlıyor. Dikkatle kaz, kumu ele! | Üstünde Şirin Baba'nın dedesi var! | üret GoldCoin 1 | mavi 7000, elmas 6, xp 650
+
+[Odul | Farmer | 5 | Papa | green]
+Ödüllü Buğday | Panayır yaklaşıyor! Hasat ederken gözünü aç: başakların en güzeli kurdele ister. | Şuna bak! Altın gibi parlıyor. Koleksiyonuna koy! | konuş Farmer, bul PrizeWheat 1 | mavi 300, xp 40
+Yarışma Sepeti | Jüri buğdayla yetinmez! Ödüllük bir havuçla bir de çilek bulalım. | Havuç benim kadar uzun! Neredeyse... | bul PrizeCarrot 1, bul PrizeStrawberry 1 | mavi 400, kırmızı 5, xp 50
+Panayır Birincisi | Her üründen ikişer tane olunca koleksiyon tamam. Kitabını aç, ödülünü al! | Birinci olduk! Kupayı ahıra asacağım. | bul PrizeWheat 2, bul PrizeCarrot 2, bul PrizeStrawberry 2 | mavi 800, elmas 1, xp 80
+
+[Onarim | Handy | 6 | Usta | yellow]
+Çatı Katı | Evime bir kat daha çıkmak istiyorum! Gel konuşalım, iki de cilalı tahta hazırlayalım. | Çizimler hazır, tahtalar cilalı! | konuş Handy, üret PolishedWood 2 | mavi 400, xp 60
+Üçüncü Seviye | Haydi, evimi üçüncü seviyeye çıkar. Yeni tarifler için yer açılsın. | Tezgâha üç yeni raf çaktım! | yükselt HandyHouse 3 | mavi 900, kırmızı 10, xp 100
+Dördüncü Seviye | Rüzgâr gülü, makaralar, asansör... Dördüncü seviye tam bana göre! | Asansör bazen yan gidiyor, sorun değil. | yükselt HandyHouse 4 | mavi 1500, elmas 2, xp 160
+
+[Hayvanlar | Hefty | 10 | Papa | orange]
+Çatıda Biri Var | Lanetli bir hayvan evlere dadanmış! Ona tıkla, gerisini bileğimin gücüne bırak. | Bir vuruş, iki vuruş... Kaçacak yeri kalmadı! | konuş Hefty, yen 1 | mavi 700, xp 110
+Köyün Bekçisi | Gürültü bitmiyor! Üç tanesini daha yola getirelim, köy rahat uyusun. | Artık adımı duyunca saklanıyorlar! | yen 3 | mavi 1000, kırmızı 12, xp 140
+
+[Dostlar | Wild | 14 | Papa | green]
+Kötü Değiller, Hasta | Onlar kötü değil, lanetli! Güçlü yorsun, ben ilacı vereyim, eski hâllerine dönsünler. | Bak nasıl gülümsüyor! Artık köyde yaşayacak. | konuş Wild, iyileştir 1 | mavi 1000, xp 170
+Sıcak Bir Ahır | Dostlarımız çoğalıyor. Küçük bir ahır kur, hepsine yer olsun. | Samanlar mis gibi kokuyor! | kur SmallBarn 1 | mavi 1200, xp 180
+İlaç Çantası | Ormanda daha çok hasta hayvan var. Üçünü daha iyileştirelim mi? | Hepsi sana teşekkür ediyor. Kuyruklarıyla! | iyileştir 3 | mavi 1500, elmas 2, xp 220
+Sincap Dostum | Eski dostum sincap da lanetlenmiş! Onu evcilleştir, bana geri getir. | Başıma tırmandı bile. Seni çok özlemişim! | seviye 16, evcilleştir Squirrel 1 | mavi 2000, elmas 2, xp 260
+
+[Balikci | Lazy | 17 | Uykucu | light_pink]
+Rüyamdaki Balık | Rüyamda bir lepistes gördüm... Esss... Oltayı at, belki gerçekten vardır. | Aa, gerçekmiş! Rüyama geri dönüyorum... | konuş Lazy, bul Guppy 1 | mavi 900, xp 190
+Kovadaki Sürü | Üç balık bir arada olunca koleksiyon kitabında çok güzel duruyor. Ben uyurken sen tut! | Saydım: bir, iki... horrr... | bul Minnow 1, bul Dace 1, bul Carp 1 | mavi 1300, kırmızı 10, xp 210
+
+[GeceCicegi | Smurfette | 18 | Sirine | pink]
+Ay Işığında | Bazı çiçekler yalnız gece ekilir. Karanlık basınca sümbül ek; beklemezsen gece iksiri var! | Ay ışığında mosmor parlıyorlar. Büyülendim! | konuş Smurfette, hasat Muscari 2 | mavi 1400, elmas 1, xp 220
+
+[Hazine | Clumsy | 22 | Papa | yellow]
+Hazine Haritası | Eski bir harita buldum! Yani... üstüne düştüm. Bana bir kamp kur, yola çıkayım. | Uçuyorum! Aaa! Nasıl inilir bu? | konuş Clumsy, kur DoveCamp 1 | mavi 2200, xp 240
+İlk Sefer | Kampa tıkla, bir bölge ve bir süre seç. Ben bulur getiririm. Kaybolmazsam! | Cebim dolu, dizim yara. Çok güzeldi! | keşfet 1 | mavi 1600, xp 250
+Usta Kâşif | Artık pusulayı doğru tutuyorum! Dört sefer daha yapalım. | Haritadaki X meğer kahve lekesiymiş! | keşfet 4 | mavi 3000, elmas 3, xp 320
+
+[Komsu | Papa | 5 | Papa | green]
+Huysuz Komşu | Huysuz'un köyü de fırtınadan payını almış. Aşağıdaki resmine tıkla, evlerine, tarlalarına el at. | Huysuz teşekkür etti! Yani... homurdandı. Onda aynı şey. | ziyaret 1 | mavi 400, kırmızı 5, xp 40
+İyi Komşuluk | Komşularımız her sabah yeniden yardım bekler. İki ziyaret daha yapar mısın? | Artık yolda bize el sallıyorlar! | ziyaret 2 | mavi 700, elmas 1, xp 80
+
+[Harikalar | Handy | 20 | Usta | yellow]
+Mücevher Havuzu | Eski planlarda bir harika buldum: Mücevher Havuzu! Temelini kuralım, malzemesini getir. | Temel sağlam! Şimdi ortasına kristalleri dizelim. | kur GemPond 1 | mavi 2000, xp 240
+Bir Dilek Tut | Suya bir avuç şirinlik at ve dileğini tut. Havuz birkaç saatte bir dinler. | Su parladı! Ben de yeni bir çekiç diledim. | dilek 2 | mavi 1800, kırmızı 15, xp 260
+Daha da Görkemli | Dilek penceresindeki sarı düğme havuzu büyütür. İkinci aşamaya getirelim! | Bakmaya doyamıyorum. Kaç aşama mı? Tam beş! | yükselt GemPond 2 | mavi 4000, elmas 3, xp 380

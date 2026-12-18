@@ -1,0 +1,18 @@
+# Harikalar: aşama aşama büyüyen, yanında dilek tutulan büyük yapılar. Her birinden köyde bir tane olur.
+# [Kimlik | seviye | fiyat | kaç kare | kaç dakikada bir dilek | aşama başına dilek hakkı | son aşamada hakkı tazelemenin bedeli]
+# Altında aşamalar:  bu aşama için gerekenler | bir dileğin bedeli | dileğin verdiği (en az-en çok yüzde)
+# İlk aşamanın malzemeleri temel atılınca istenir; oraya para yazmayın.
+
+[GemPond | 20 | blue 5000 | 4 | 360 | 8 | smurfiness 600]
+Stone 20, ClayBricks 6, Water 30 | smurfiness 60 | red 10-14 100, credit 1-1 10
+blue 8000, Emerald 6, Ruby 6 | smurfiness 80 | red 16-22 100, credit 1-1 15
+blue 15000, Crystal 10, Mythril 6 | smurfiness 100 | red 24-32 100, credit 1-1 20
+blue 25000, Diamond 8, Pearl 12 | smurfiness 130 | red 34-44 100, credit 1-1 25
+blue 40000, Platinium 12, RawMarble 25 | smurfiness 160 | red 48-60 100, credit 1-1 35
+
+[PowerTotem | 28 | blue 8000 | 5 | 480 | 8 | smurfiness 800]
+PolishedWood 12, IronBar 8, Crystal 8 | blue 400 | energy 15-20 100, xp 30-40 100
+blue 12000, Feather 15, Silk 8 | blue 600 | energy 20-26 100, xp 45-60 100
+blue 20000, Flame 6, Mythril 10 | blue 800 | energy 26-34 100, xp 60-80 100
+blue 32000, MagicPaint 5, Diamond 10 | blue 1000 | energy 34-42 100, xp 80-110 100
+blue 50000, FizzyPotion 12, Platinium 15 | blue 1300 | energy 42-55 100, xp 110-150 100

@@ -1,0 +1,37 @@
+# Rescates, en el mismo orden que data/kurtarma.txt:  título | lo que dice Papá Pitufo | lo que dice al terminar
+[Kurtar | Handy]
+Ayuda a Manitas | Al hallar el martillo oí crujir su maldición. Pongamos su taller, ¡a ver qué pasa! | ¡Ha funcionado! Manitas ya corre a su banco.
+[Kurtar | Smurfette]
+Salvar a Pitufina | Pitufina quedó tras una ventana de piedra. Que Manitas haga un tirachinas y ¡a romperla! | ¡Crac! Pitufina se arregló el pelo y salió.
+[Kurtar | Farmer]
+Libera al Granjero | Al Pitufo Granjero solo lo despierta el trigo recién cortado. Siega un poco más. | ¡La piedra se rompió! El Granjero corrió al campo.
+[Kurtar | Miner]
+A desenterrar al Minero | El Minero entiende a las piedras. Trae cuatro y lo llamaremos golpeándolas. | ¡Oyó el toc, toc y respondió desde dentro!
+[Kurtar | Greedy]
+¿Y Goloso? | ¡Goloso tiene hambre hasta siendo de piedra! Si huele fresas frescas, no podrá resistirse. | ¡Primero se comió las fresas y luego dio las gracias!
+[Kurtar | Hefty]
+Duro como una roca | A Fortachón le encanta competir. Cosecha cuatro campos de patatas, ¡que te tenga envidia! | ¡Dijo que él era más rápido y rompió la piedra!
+[Kurtar | Wild]
+¿Dónde está Salvaje? | Las ardillas no se separan del Salvaje. Démosles cacahuetes y su alegría romperá la piedra. | ¡Las ardillas le hicieron cosquillas y la piedra cayó!
+[Kurtar | Jokey]
+Bromista, embromado | A Bromista solo lo cura la risa. Limpia la maleza y tropieza un poco, ¡él lo ve todo! | ¡Ji, ji, ji! ¡Salió de la piedra riéndose!
+[Kurtar | Lazy]
+Despertar a Perezoso | ¿Perezoso es de piedra o duerme? Ve de casa en casa y haz ruido, a ver si despierta. | ¡Ha despertado! Bostezó... y se volvió a dormir.
+[Kurtar | Painter]
+El dilema del Pintor | ¡Para el Pintor no hay nada peor que ser gris! Reúne frutas moradas y rojas. | ¡Ah, los colores!, gritó, y volvió a la vida.
+[Kurtar | Brainy]
+Sobornos para Filósofo | ¡Filósofo solo es feliz si alguien lo escucha! Hagámosle una tarima con tablas. | Lleva tres horas hablando. ¿Nos habremos precipitado?
+[Kurtar | Clumsy]
+Rescatar a Torpe | ¡Torpe se volvió de piedra mientras caía! Tensemos una cuerda para que no se golpee. | ¡No acertó en la cuerda y se cayó, pero está vivo!
+[Kurtar | Vanity]
+Vanidad y locura | ¡Vanidoso lloraría si supiera que está lleno de polvo! Limpiémoslo con algodón suave. | Lo primero que dijo fue: ¿Y mi espejo?
+[Kurtar | Harmony]
+El campamento de Armonía | Armonía se volvió de piedra tocando. Haz sonar un silbato y seguirá donde paró. | ¡Tararí! Sí, está vivo, no hay duda.
+[Kurtar | Baby]
+El Bebé y el castor | Un castor vela al Bebé de piedra. Pon una torre de juguete para que los dos rían. | ¡Agú! Toda la aldea se ha emocionado.
+[Kurtar | Tracker]
+Tras un nuevo amigo | Rastreador se volvió de piedra lejos, siguiendo un rastro. El olor de su té lo traerá. | ¡Olfateó, encontró el rastro y volvió a la vida!
+[Kurtar | Archeologist]
+Sabiduría ancestral | ¡El Arqueólogo es una estatua enterrada! Si le enseñamos un hallazgo, no resistirá. | ¿De qué siglo es?, preguntó, ¡y volvió a la vida!
+[Kurtar | Papa]
+A Papá Pitufo lo salvan las Estrellas

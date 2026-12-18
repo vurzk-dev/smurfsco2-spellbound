@@ -1,0 +1,24 @@
+# Koleksiyonlar. Ödüllü ürünler hasatta, kazıda, balıkta ve atölyede ara sıra çıkar; süresi uzun işte şans daha çoktur.
+# [Tema | Kimlik | tür | bronz, gümüş, altın kupanın puanı | kupalar]
+# Altındaki koleksiyonlar:  Kimlik | puan | ödüller | parça adet < nereden (tarif kimlikleri, boşlukla), ...
+#   Nereden olarak "atölye2-3" yazılırsa: 2. ya da 3. ev seviyesinde yapılan bütün atölye tarifleri.
+[Tema | Gathering | Gathering | 80, 180, 420 | BronzeGatheringTrophy, SilverGatheringTrophy, GoldGatheringTrophy]
+FreshStart | 20 | blue 1000, xp 30 | PrizeWheat 2 < Wheat, PrizeCarrot 2 < Carrot, PrizeStrawberry 2 < Strawberry
+PrizeWinners | 40 | blue 3000, xp 60 | PrizeSugarbeet 2 < SugarBeet, PrizeLettuce 2 < Lettuce, PrizeCotton 2 < Cotton, PrizePotato 2 < Potato
+FarmersDelight | 40 | blue 3000, red 15, xp 90 | PrizeRaspberry 2 < Raspberry, PrizeCherry 2 < Cherry, PrizeGrape 2 < Grape, PrizeSmurfroot 2 < Smurfroot
+AdvancedAgriculture | 50 | blue 4000, red 20, xp 120 | PrizeCorn 3 < Corn, PrizeSunflower 3 < Sunflower, PrizeBigMushroom 3 < BigMushroom
+MagnificentHarvest | 90 | blue 8000, red 40, credit 2, xp 250 | PrizeSarsparilla 3 < Sarsaparilla, PrizePookaNut 3 < PookaNut, PrizePumpkin 3 < Pumpkin, PrizeSmurfmelon 3 < Smurfmelon, PrizeGourd 3 < Gourd
+UndergroundJourney | 60 | blue 5000, red 25, xp 150 | StoneArrowhead 2 < WoodenShovel CopperShovel IronShovel, RustyLantern 2 < CopperShovel IronShovel CopperPick, DinosaurFossil 2 < IronShovel IronPick SteelPick
+DeepDelve | 120 | blue 12000, red 60, credit 3, xp 350 | DragonTooth 2 < IronHammer SteelHammer, MysteriousGlobe 2 < IronDrill SteelDrill, GemEncrustedCrown 1 < SteelDrill MythrilDrill, AlienTransmitter 1 < MythrilDrill
+[Tema | Fishing | Fishing | 80, 180, 420 | BronzeFishingTrophy, SilverFishingTrophy, GoldFishingTrophy]
+BeginningCollector | 20 | blue 1500, xp 60 | Guppy 1 < SmallJig, Minnow 2 < SmallJig, Dace 2 < SmallJig, Carp 1 < SmallJig MediumJig
+SmallFish | 40 | blue 2500, red 10, xp 100 | CrucianCarp 2 < MediumJig, Trout 2 < MediumJig, SilverPerch 2 < MediumJig, Tetra 2 < SmallJig MediumJig, Danio 2 < SmallJig MediumJig
+LostAndFound | 40 | blue 2500, red 10, xp 100 | OldBoots 2 < SmallJig MediumJig, Driftwood 2 < MediumJig, Waterweeds 2 < MediumJig LargeJig, MossPatch 2 < LargeJig, OldCartwheel 1 < LargeJig
+RiverGiants | 80 | blue 6000, red 30, credit 2, xp 220 | Pike 2 < LargeJig, GiantCatfish 2 < LargeJig, Sturgeon 2 < LargeJig, SnakeheadTrout 2 < LargeJig, Arapaima 1 < LargeJig
+ReefColors | 60 | blue 5000, red 20, xp 160 | Clownfish 2 < SmallSaltwaterJig, Angelfish 2 < SmallSaltwaterJig, SeaHorse 2 < SmallSaltwaterJig MediumSaltwaterJig, Shrimp 2 < SmallSaltwaterJig MediumSaltwaterJig, ParrotFish 2 < MediumSaltwaterJig
+SunkenTreasure | 80 | blue 8000, red 40, credit 2, xp 240 | ConchShell 2 < MediumSaltwaterJig, MessageBottle 2 < MediumSaltwaterJig LargeSaltwaterJig, DivingHelmet 1 < LargeSaltwaterJig, PirateHat 1 < LargeSaltwaterJig, AncientGoldCoin 2 < LargeSaltwaterJig
+DeepBlue | 100 | blue 10000, red 60, credit 3, xp 320 | BluefinTuna 2 < LargeSaltwaterJig, Mantaray 2 < LargeSaltwaterJig, HammerheadShark 1 < LargeSaltwaterJig, GiantSquid 1 < LargeSaltwaterJig, AnglerFish 1 < LargeSaltwaterJig
+[Tema | Crafting | Crafting | 80, 180, 420 | BronzeHammerTrophy, SilverHammerTrophy, GoldHammerTrophy]
+FirstTries | 80 | blue 3000, xp 80 | BronzeStar 5 < atölye1-1
+SkilledHands | 100 | blue 6000, red 30, xp 180 | SilverStar 5 < atölye2-3
+MasterWork | 240 | blue 12000, red 60, credit 4, xp 400 | GoldStar 5 < atölye4-5

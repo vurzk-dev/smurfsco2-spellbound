@@ -1,0 +1,46 @@
+# Etkinlikler. Tarihler bilgisayarınızın saatine göredir; her şey kendiliğinden başlar ve biter (köy açıkken değiştiyse sayfayı yenileyin).
+#
+# Haftalık kolaylıklar her pazartesi değişir ve sırayla döner.
+# Başlık | hızlanan iş (Farming_Wait, Crafting, Fishing, Mining) | süre çarpanı | simge | tıklayınca açılan mağaza sekmesi
+[Hafta]
+Bereket Haftası: ekinler 2 kat hızlı büyüyor! | Farming_Wait | 0.5 | Resource_Wheat | Crops_All
+Usta Eller Haftası: atölyeler 2 kat hızlı! | Crafting | 0.5 | Decoration_Toolbox | Buildings_Workshop
+Serin Sular Haftası: göletler 2 kat hızlı! | Fishing | 0.5 | FishingBait_MediumJig | Buildings_Workshop
+Kazma Kürek Haftası: madenler 2 kat hızlı! | Mining | 0.5 | MiningTool_IronPick | Buildings_Workshop
+
+# Günlük görevler: her gün her gruptan bir satır seçilir ve gece yarısı biter. [Gun | en düşük seviye]
+# Şirin | başlık | söz | bitiş sözü | yapılacaklar | ödüller        (yazım kuralları gorevler.txt ile aynı)
+[Gun | 2]
+Papa | Günün Hasadı | Bugün hava tam tarla havası! Biraz buğday, biraz havuç, ne dersin? | Ambar doldu, eline sağlık! | hasat Wheat 3, hasat Carrot 3 | mavi 200, kırmızı 3, xp 25
+Handy | Günün Tahtası | Çit sallanıyor, raf eğri... İki tahta kes de köy toparlansın! | Çekiç sesi müziktir! | üret Planks 2 | mavi 250, kırmızı 3, xp 25
+Papa | Günün Turu | Bütün evlere bir selam ver, biriken mantarları da topla. | Herkes seni sordu! | topla 8 | mavi 250, kırmızı 3, xp 25
+Papa | Çilek Günü | Canım çilek istedi. Bir sepet dolusu toplar mısın? | Çok tatlısın! Çilekler de öyle. | hasat Strawberry 5 | mavi 220, kırmızı 3, xp 25
+Smurfette | Günün Örgüsü | Bugün ip örme günü! Sarmaşıkları getir, birlikte örelim. | Ne güzel oldu! Saçıma da bağladım. | üret VineRope 2 | mavi 260, kırmızı 3, xp 30
+[Gun | 8]
+Greedy | Günün Siparişi | Bugün misafir var. Biraz un, biraz da şeker hazırlayalım. | Misafirler gelmeden yarısını yedim! | üret Flour 2, üret Sugar 2 | mavi 600, kırmızı 6, xp 80
+Miner | Günün Kazısı | Damar bugün çok verimli, kürekler konuşsun! | Arabalar doldu taştı! | kaz CopperShovel 3 | mavi 450, kırmızı 6, xp 80
+Farmer | Büyük Hasat | Mısırlar boyumu geçti, yardım et! Bugün büyük tarla günü. | Ambarın kapısı zor kapandı! | hasat Corn 2 | mavi 450, kırmızı 6, xp 80
+Greedy | Kurabiye Acili | Kavanoz boş! Bu bir felaket! Çabuk, kurabiye! | Kriz atlatıldı. Şimdilik. | üret Cookie 2 | mavi 600, kırmızı 6, xp 85
+[Gun | 25]
+Painter | Günün Rengi | Bugün her yer rengârenk olsun! Boyaları karıştırıyorum. | Renk değil, şiir bu! | üret NormalPaint 1, hasat Raspberry 3 | mavi 1200, elmas 1, xp 250
+Brainy | Günün Dersi | Bugünkü dersim çok uzun olacak, mürekkebi bol ver! | Uyuyanları not ettim! | üret Ink 3 | mavi 1200, elmas 1, xp 250
+Wild | Günün Dostu | Ormanda karnı acıkan çok. Biraz yem hazırlayalım. | Bütün orman sana selam yolladı. | üret SquirrelSnack 1, üret SnailChow 1 | mavi 1200, elmas 1, xp 250
+Lazy | Günün Avı | Bugün üç kez olta atılacakmış... Beni kim uyandıracak? | Esss... İyi iş çıkardık. | tut MediumJig 3 | mavi 1200, elmas 1, xp 250
+Vanity | Günün Modası | Bu yıl pamuklu moda! Kumaşı bol olsun. | Podyum hazır, ben hazırım! | hasat Cotton 4, üret CottonCloth 1 | mavi 1200, elmas 1, xp 250
+
+# Mevsim görevleri her yıl bu tarihlerde gelir. 
+# [Mevsim | Kimlik | ilk gün AA-GG | son gün AA-GG | en düşük seviye | simgenin yazısı | simge | açılan mağaza sekmesi]
+# Simge en çok 72 nokta olmalı; büyük resimler küçültülmez.
+[Mevsim | Yilbasi | 12-10 | 01-06 | 1 | Yılbaşı süsleri mağazada! | Resource_ChristmasGift | GoodDecoration_Christmas]
+Papa | Yılbaşı Hazırlığı | Yeni yıl geliyor! Önce köyü süpürelim, sonra süsleriz. | Tertemiz! Artık kar yağsa da olur. | temizle 3, topla 3 | mavi 300, ChristmasGiftbox 2, xp 25
+Papa | Yılbaşı Sofrası | Yılbaşı sofrası için buğday ve havuç toplayalım. Kardan Şirin'e burun da lazım! | Burnu biraz yamuk oldu ama çok şık! | hasat Wheat 4, hasat Carrot 2 | mavi 400, kırmızı 10, xp 35
+Papa | Hediye Paketi | Köyde beş hediye paketi görmek istiyorum. Şakacı hazırlamadı, patlamazlar! | Mutlu yıllar, küçük Şirinlerim! | kur ChristmasGiftbox 5 | elmas 3, ChristmasTree_Lv2 1, xp 50
+[Mevsim | Sevgi | 02-07 | 02-16 | 1 | Sevgi haftası süsleri mağazada! | Resource_RoseBouquet | GoodDecoration_Romance]
+Papa | Sevgi Dolu Köy | Sevgi haftası! Sepetler dolusu çilek toplayıp herkese dağıtalım. | Herkesin yüzü güldü! | hasat Strawberry 4 | mavi 300, HeartFlowerBouquet 2, xp 30
+Papa | Tatlı Pancarlar | Şimdi de şeker pancarı! Sevgi biraz da şekerden yapılır. | Herkese yetecek kadar tatlı! | hasat SugarBeet 3 | mavi 500, elmas 3, xp 50
+[Mevsim | Bahar | 04-01 | 04-25 | 2 | Bahar süsleri mağazada! | Resource_EaterEggBasket | GoodDecoration_Seasonal]
+Papa | Renkli Yumurtalar | Çalıların arasında renkli yumurtalar var! Etrafı temizleyip bulalım. | Bir tane buldum! Yok, o Sakar'mış. | temizle 4 | mavi 300, BronzeEasterEgg 1, xp 30
+Papa | Bahar Çiçekleri | Köye üç çiçek tarhı dizelim, bahar burada kalsın. | Arılar dans ediyor! | kur YellowFlowerPatch 3 | mavi 400, SilverEasterEgg 1, elmas 2, xp 50
+[Mevsim | Cadilar | 10-20 | 11-03 | 1 | Cadılar Bayramı süsleri mağazada! | Resource_HalloweenCandy | GoodDecoration_Halloween]
+Papa | Korku Gecesi | Huuu! Korktun mu? Köye üç gülen balkabağı koy da görelim! | Huysuz bile bağırdı! Hi hi! | kur SmilingPumpkin 3 | mavi 400, WitchPumpkin 2, xp 35
+Papa | Şeker mi, Şaka mı? | Ben şekeri seçiyorum! Şeker pancarı toplayalım, sepetler dolsun. | Şakaya vakit kalmadı, hepsi yendi. | hasat SugarBeet 4 | mavi 500, HalloweenLantern 1, elmas 3, xp 50

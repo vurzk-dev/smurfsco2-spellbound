@@ -1,0 +1,12 @@
+# Ubisoft's game files and what was taken apart from them stay off the repository
+extracted/
+disasm/
+# villages of the player and their copies
+save/
+# the other project, a clone of its own
+smurfsco2-spellbound/
+# local
+.claude/
+__pycache__/
+*.log
+*.tmp

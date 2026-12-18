@@ -1,0 +1,44 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#1d2350}
+#game,ruffle-player{width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+#menu,#pause,#stage{font:16px/1.4 "Trebuchet MS",Verdana,sans-serif;color:#4a2c10}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;
+  background:linear-gradient(#141a4466,#141a4499),url(/static/image/loading/normal/2.jpg) center/cover}
+h1{margin:0;text-align:center;color:#fff;font-size:clamp(30px,7vw,54px);line-height:1;letter-spacing:.5px;-webkit-text-stroke:8px #5d3512;paint-order:stroke fill;text-shadow:0 6px 0 #3a1f08}
+h1 small{display:block;margin-top:8px;font-size:.42em;color:#ffd84a;-webkit-text-stroke:6px #5d3512}
+.board{width:min(440px,100%);max-height:100%;min-height:0;box-sizing:border-box;padding:18px;display:flex;flex-direction:column;gap:10px;border:4px solid #5d3512;border-radius:16px;
+  background:repeating-linear-gradient(#a8702f 0 46px,#935f25 46px 49px);box-shadow:0 8px 0 #3a1f08,0 16px 30px #0007}
+.board h2{margin:0 0 2px;text-align:center;color:#fff;font-size:22px;text-shadow:0 2px 0 #5d3512}
+.btn{border:3px solid #5d3512;border-radius:11px;padding:10px 16px;font-weight:bold;cursor:pointer;background:#f4e3b5;box-shadow:0 3px 0 #5d3512;text-align:center}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(3px);box-shadow:none}
+.btn:disabled{filter:grayscale(1);opacity:.6;cursor:default}
+.btn.main{background:#1583bd;color:#fff;font-size:19px}
+.btn.main span{display:block;font-size:13px;font-weight:normal}
+.btn.red{background:#b93220;color:#fff}
+.btn.small{padding:5px 10px;font-size:14px;border-width:2px;box-shadow:0 2px 0 #5d3512}
+.row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
+#saves{list-style:none;margin:0;padding:2px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+#saves li{flex:none;padding:10px 12px;border:3px solid #5d3512;border-radius:11px;background:#fbf0cf}
+#saves b{display:block;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#saves small,.note{font-size:13px}
+#saves .row{margin-top:8px;flex-wrap:wrap}
+#saves .empty{opacity:.65;border-style:dashed}
+.paper{margin:0;padding:10px 12px;border:3px solid #5d3512;border-radius:11px;background:#fbf0cf}
+label.paper{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:bold}
+label.paper select,input[type=text]{padding:7px 9px;border:2px solid #5d3512;border-radius:8px;background:#fff}
+input[type=text]{width:100%;box-sizing:border-box}
+input[type=range]{width:170px;accent-color:#1583bd}
+.error{background:#b93220;color:#fff;font-weight:bold}
+
+#bar{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9;padding:3px 12px;border:2px solid #5d3512;border-radius:9px;background:#f4e3b5;color:#4a2c10;font:bold 12px Verdana,sans-serif;cursor:pointer}
+#pause,#stage{border:0;padding:8px;background:none;width:min(360px,94vw)}
+#pause .board,#stage .board{width:100%}
+#pause::backdrop,#stage::backdrop{background:#0b1038a8}
+#stage p{margin:0}
+#needs{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#needs li{display:flex;align-items:center;gap:10px}#needs .grow{flex:1}
+#needs img{width:34px;height:34px;object-fit:contain}
+#needs .lack b{color:#b93220}

@@ -1,0 +1,34 @@
+# Madenler ve göletler. Alet | dakika | ev seviyesi | fiyat | ürün en az-en çok yüzde, ...
+# [tür | Kimlik | Şirin | onun evi | açılma seviyesi | fiyat]
+[Pond | LazyPond | Lazy | LazyHouse | 16 | 1400]
+SmallJig | 3 | 1 | 10 | Water 4-6 100, Sticks 3-4 100
+MediumJig | 15 | 1 | 25 | Water 8-10 100, Vine 5-7 100, Sticks 4-6 60
+LargeJig | 60 | 2 | 60 | Water 14-18 100, Vine 9-12 100, Sticks 9-12 100
+[Pond | SaltwaterGrotto | Lazy | LazyHouse | 17 | 1800]
+SmallSaltwaterJig | 10 | 1 | 30 | SaltWater 2-3 100, Sand 4-6 100
+MediumSaltwaterJig | 45 | 1 | 70 | Sand 8-10 100, Salt 2-3 100, Shell 1-2 50
+LargeSaltwaterJig | 120 | 3 | 140 | Salt 5-7 100, Shell 2-3 100, Pearl 1-2 40
+[Mine | OldSmurfMine | Miner | MinerHouse | 6 | 500]
+WoodenShovel | 5 | 1 | 15 | Pebbles 6-9 100, Stone 2-3 100, Sand 2-3 70
+CopperShovel | 20 | 1 | 35 | Stone 3-4 100, Clay 4-6 100
+IronShovel | 60 | 2 | 70 | Clay 8-11 100, Coal 3-4 100, Sand 8-10 100
+[Mine | MinerCavern | Miner | MinerHouse | 8 | 1000]
+CopperPick | 20 | 1 | 50 | CopperOre 3-4 100, Coal 1-2 100
+IronPick | 60 | 1 | 100 | IronOre 4-6 100, Coal 2-3 100
+SteelPick | 150 | 3 | 200 | IronOre 7-9 100, CopperOre 7-9 100
+[Mine | MarbleQuarry | Miner | MinerHouse | 11 | 2500]
+IronHammer | 60 | 1 | 150 | RawMarble 1-2 100, Stone 5-6 100
+SteelHammer | 180 | 3 | 300 | RawMarble 3-5 100, Granite 3-4 100
+[Mine | MysticGrotto | Miner | MinerHouse | 15 | 5000]
+IronDrill | 120 | 2 | 400 | Crystal 2-3 100, Coal 4-5 100
+SteelDrill | 240 | 2 | 700 | Crystal 3-4 100, Emerald 1-2 60, Ruby 1-2 60
+MythrilDrill | 480 | 3 | 1200 | Mythril 3-4 100, Diamond 1-1 60, Platinium 1-2 60
+# Tıklayınca ürün veren süsler: Süs | dakika | en düşük seviye | fiyat | ürünler      (kum, çiçek ve su oyunda da böyleydi; fidan ve çalı bizden)
+[Deco]
+SandPlot | 5 | 1 | 50 | Sand 3-4 100
+YellowFlowerPatch | 10 | 2 | 220 | FlowerPetals 1-2 100, FlowerSeeds 1-2 100
+BlueFlowerPatch | 10 | 3 | 260 | FlowerPetals 2-3 100, FlowerSeeds 1-2 60
+PinkFlowerPatch | 10 | 5 | 300 | FlowerPetals 1-2 60, FlowerSeeds 2-3 100
+RiverPiece | 10 | 3 | 190 | Water 2-3 100
+OakSapling | 10 | 2 | 150 | Sticks 3-5 100
+Shrubbery | 10 | 2 | 180 | Vine 3-5 100
