@@ -1,4 +1,4 @@
-"""Plays quest chains of data/gorevler.txt the way a player would, against the real server code:  python tools/play_quests.py [chain ...]
+"""Plays quest chains of data/quests.txt the way a player would, against the real server code:  python tools/play_quests.py [chain ...]
 Everything a task needs is grown, dug, made or bought at the chain's own level; only waiting is skipped (and added up).  Nothing is given except money.
 Shows for every quest what it takes: started jobs, energy, hours of work, blue spent and earned."""
 import collections, os, random, sys, tempfile
@@ -296,7 +296,7 @@ def run(chain, seed=0):
 
 if __name__ == '__main__':
     import statistics
-    heads = [h for h, _ in world.table('gorevler.txt')]
+    heads = [h for h, _ in world.table('quests.txt')]
     chosen, failed = [a for a in sys.argv[1:] if a[0] != '-'] or [h[0] for h in heads], 0
     print(f"{'quest':16}{'jobs':>6}{'energy':>8}{'hours':>8}{'blue':>8}   middle of 15 games")
     for chain in chosen:

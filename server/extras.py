@@ -34,7 +34,7 @@ def fill(m):
 
 
 def creatures(m):
-    wild, shop, barns = (rows for _, rows in table('yaratiklar.txt'))
+    wild, shop, barns = (rows for _, rows in table('creatures.txt'))
     body = lambda alias, id, art, **kw: tile('Creature.' + alias, id, art, 1, collisionCode=0, speed=3, gridEntity=grid(art, 1), **kw)
 
     def pet(id, lv, price, gives, minutes, room, tame):
@@ -69,7 +69,7 @@ STABLE = 'Creatures_All'                 # the client knows the shelf of the ani
 def collections(m):
     """Every harvest, dig, catch or craft named as a source now and then yields a prize. Runs after settle(): prizes are not materials."""
     wanted, recipes = {}, [m[k + 'Recipes'] for k in ('farming', 'mining', 'fishing', 'crafting')]
-    for rank, ((_, theme, kind, points, trophies), rows) in enumerate(table('koleksiyon.txt')):
+    for rank, ((_, theme, kind, points, trophies), rows) in enumerate(table('collections.txt')):
         total = 0
         for i, (id, score, reward, pieces) in enumerate(rows):
             total += int(score)
@@ -78,7 +78,7 @@ def collections(m):
                 what, _, sources = piece.partition('<')
                 (what, n), = parts(what).items()
                 if 'Collectable_' + what not in world.ART:
-                    raise ValueError(f'koleksiyon.txt: {what} diye bir çizim yok')
+                    raise ValueError(f'collections.txt: {what} diye bir çizim yok')
                 items[what] = T('Smurf.Vo.Meta.Util.Collection.Item', _id=what, amount=n, rank=j)
                 m['collectables'][what] = T('Smurf.Vo.Meta.Collection.Collectable', _id=what, icon='Collectable_' + what, isActive=True, effectClassName=None, price={}, canSell=False, sellPrice={})
                 stars = re.fullmatch(r'\s*atölye(\d)-(\d)\s*', sources)
@@ -87,13 +87,13 @@ def collections(m):
             m['collections'][id] = T('Smurf.Vo.Meta.Collection.Collection', _id=id, isActive=True, points=int(score), reward=prize(reward), items=items)
         steps = [int(p) for p in points.split(',')]
         if total < steps[-1]:
-            raise ValueError(f'koleksiyon.txt: {theme} en çok {total} puan verir, altın kupa {steps[-1]} istiyor')
+            raise ValueError(f'collections.txt: {theme} en çok {total} puan verir, altın kupa {steps[-1]} istiyor')
         levels = {str(i): T('Smurf.Vo.Meta.Util.Collection.Level', _id=str(i), points=p, rewards=prize(t + ' 1')) for i, (p, t) in enumerate(zip(steps, trophies.split(',')), 1)}
         m['collectionThemes'][theme] = T('Smurf.Vo.Meta.Collection.Theme', _id=theme, isActive=True, rank=rank, type=kind, seasonLimit='', collections={r[0]: i for i, r in enumerate(rows)}, level=levels)
     for id, prizes in wanted.items():
         r = next((box[id] for box in recipes if id in box), None)
         if r is None:
-            raise ValueError(f'koleksiyon.txt: {id} diye bir tarif yok')
+            raise ValueError(f'collections.txt: {id} diye bir tarif yok')
         mins = (r['workDuration'] + r['waitDuration']) / 60
         chance = min(40, 8 + 2 * mins ** .5)
         for what in prizes:                # added last: the first product is the one a recipe window shows
@@ -101,17 +101,17 @@ def collections(m):
 
 
 def wheel(m):
-    for i, ((_, gems), rows) in enumerate(table('cark.txt')):
+    for i, ((_, gems), rows) in enumerate(table('wheel.txt')):
         package = {}
         for n, (what, amount, odds) in enumerate(rows):          # a roller stops at the picture with exactly the amount won, so there is no from-to here
             package[f'{n}'] = T('Smurf.Vo.Meta.Item.Drop', _id=f'{n}', targetType=world.kind_of(what), targetId=what, min=int(amount), max=int(amount), odds=int(odds))
         if sum(d['odds'] for d in package.values()) != 100:
-            raise ValueError(f'cark.txt: {i + 1}. halkanın ağırlıkları 100 etmiyor')
+            raise ValueError(f'wheel.txt: {i + 1}. halkanın ağırlıkları 100 etmiyor')
         m['lotteries'][str(i)] = T('Smurf.Vo.Meta.Lottery', _id=str(i), ubiCredit=int(gems), drop={'0': package})
 
 
 def expeditions(m):
-    for (_, camp, npc, lv, price, n, shift), rows in table('kesif.txt'):
+    for (_, camp, npc, lv, price, n, shift), rows in table('explore.txt'):
         art, n = 'TreasureHunt_' + camp, int(n)
         look = grid(art, n)
         for k, d in zip(('registrationX', 'registrationY'), shift.split()):
@@ -129,11 +129,11 @@ def expeditions(m):
 
 
 def potions(m):
-    (_, rows), = table('iksirler.txt')
+    (_, rows), = table('potions.txt')
     for rank, (id, lv, price, kind, value, times) in enumerate(rows):
         abroad = kind == 'increaseMaxNeighborEnergy'           # drunk while visiting, from the bar there
         if kind == 'spawnCreatures' and value not in m['monsters']:
-            raise ValueError(f'iksirler.txt: {value} diye bir yaratık yok')
+            raise ValueError(f'potions.txt: {value} diye bir yaratık yok')
         m['potions'][id] = T('Smurf.Vo.Meta.Potion', _id=id, isActive=True, icon='Potion_' + id, stashTabId='StashConsumables_Potions', rank=rank, inNeighbor=abroad, lineUp=abroad, unlockType='level',
                              unlockLevel=int(lv), ubiCredit=0, isPremium=False, stashFrame=None, canSell=True, sellPrice=cost(blue=20), price=cost(**parts(price)),
                              buff=T('Smurf.Vo.Meta.Util.Potion.Buff', _id=id, type=kind, arg0=value, arg1='', times=int(times), cursor=None, icon='Potion_' + id))

@@ -1,4 +1,4 @@
-"""Quests and events, built from data/gorevler.txt and data/etkinlikler.txt.
+"""Quests and events, built from data/quests.txt and data/events.txt.
 Daily quests, seasonal quests and weekly events carry their date in the id, so each day has its own tables."""
 import datetime as dt, math, time
 import stars, texts, world
@@ -6,7 +6,7 @@ from amf import Obj as T
 from world import by_id, cost, drop
 
 DAILY, WEEK = 'Gunluk_', 'Hafta_'
-NAMES = {lg: {(p, k): v for p, k, v in texts.sections('isimler.txt', lg)} for lg in texts.LANGS}
+NAMES = {lg: {(p, k): v for p, k, v in texts.sections('names.txt', lg)} for lg in texts.LANGS}
 MOOD = {'Farmer': ('Regular_01', 'Happy'), 'Papa': ('Think', 'Happy'), 'Tracker': ('Happy', 'Happy'), 'Archeologist': ('Happy', 'Happy')}
 RESCUE = 'Kurtar_'                     # the quest that turns a Smurf from stone back to life, followed by his id
 BEGIN = ('Baslangic_', 'Evsiz_')       # the chains of the very beginning
@@ -67,10 +67,10 @@ class Book:
         self.m, self.quests, self.chains, self.events = m, {}, {}, {}
         self.texts = {lg: {} for lg in texts.LANGS}
         self.talks = {}                  # what is said in the village itself, when a quest sends the player to somebody
-        self.lines = {lg: {head[0]: rows for head, rows in world.table(f'{lg}/konusmalar.txt')} for lg in texts.LANGS}
+        self.lines = {lg: {head[0]: rows for head, rows in world.table(f'{lg}/dialogues.txt')} for lg in texts.LANGS}
         self.told = {}                   # ('es', 'Gun', '2') -> rows of texts; ('es', 'Mevsim', 'Bahar', 'simge') -> the text of the event's icon
         for lg in texts.LANGS[1:]:
-            for head, rows in world.table(f'{lg}/gorevler.txt') + world.table(f'{lg}/etkinlikler.txt') + world.table(f'{lg}/kurtarma.txt'):
+            for head, rows in world.table(f'{lg}/quests.txt') + world.table(f'{lg}/events.txt') + world.table(f'{lg}/rescue.txt'):
                 self.told[(lg, *head[:2])] = rows
                 self.told[(lg, *head[:2], 'simge')] = [head[2:]]
         self.day = day = day or dt.date.today()
@@ -79,9 +79,9 @@ class Book:
             n, kind = pack[what]['min'], pack[what]['targetType']
             if id != what or kind != 'Resource' or n > 1:
                 self.put((f'Asset_Craft_{id}_Title', f'Asset_Craft_{id}_Description'), {lg: NAMES[lg][kind, what] + (f' x{n}' if n > 1 else '') for lg in texts.LANGS})
-        rescues = world.table('kurtarma.txt')
+        rescues = world.table('rescue.txt')
         last = {}
-        for head, rows in world.table('gorevler.txt'):
+        for head, rows in world.table('quests.txt'):
             id, npc, level, after, color = head
             ids = self.chain(id, (id,), [[npc, *r] for r in rows], int(level), None if after == '-' else last[after], color, 1 if id == 'Papa' or id + '_' in BEGIN else 2)
             last[id] = ids[-1]
@@ -99,9 +99,9 @@ class Book:
             self.put((f'Script_QuestChain_{RESCUE + npc}_Title', f'Script_QuestChain_{RESCUE + npc}_Description'), titles)
             self.put((f'Script_NPC_{npc}_Cursed_Description',), {lg: SAY[lg]['taş'].format(what=t) for lg, t in titles.items()})
         for id in {q for head, _ in rescues for q in [head[3]] if q not in ('-', 'yıldız')} - set(self.quests):
-            raise ValueError(f'kurtarma.txt: {id} diye bir görev yok')
+            raise ValueError(f'rescue.txt: {id} diye bir görev yok')
         weeks, daily = [], []
-        for head, rows in world.table('etkinlikler.txt'):
+        for head, rows in world.table('events.txt'):
             if head[0] == 'Hafta':
                 weeks = rows
             elif head[0] == 'Gun':
@@ -130,7 +130,7 @@ class Book:
         return out
 
     def say(self, verb, n, *name):
-        """{language: sentence}; name is a section and an id of isimler.txt"""
+        """{language: sentence}; name is a section and an id of names.txt"""
         out = {}
         for lg in texts.LANGS:
             what = NAMES[lg].get(name) or NAMES[texts.LANGS[0]][name] if name else ''
@@ -197,7 +197,7 @@ class Book:
         """One conversation: the Smurf gets a question mark, and says his lines one after another when the player clicks on him."""
         own = self.lines[texts.LANGS[0]].get(id)
         if not own:
-            raise ValueError(f'konusmalar.txt: [{id}] yok')
+            raise ValueError(f'dialogues.txt: [{id}] yok')
         steps = {str(i): T('Smurf.Vo.Meta.Util.Tutorial.Step', _id=str(i), type='showDialogue', args=f'{npc},speak', soundClassName=None) for i in range(len(own))}
         self.talks[id] = T('Smurf.Vo.Meta.Tutorial', _id=id, steps=steps, preEffects={}, postEffects={})
         for lg in texts.LANGS:
@@ -295,7 +295,7 @@ def scales(event):
         days = (dt.date.today() - dt.datetime.strptime(event[len(WEEK):], '%Y%m%d').date()).days
     except (TypeError, ValueError):
         return {}
-    weeks = next(rows for head, rows in world.table('etkinlikler.txt') if head[0] == 'Hafta')
+    weeks = next(rows for head, rows in world.table('events.txt') if head[0] == 'Hafta')
     title, work, scale, *_ = weeks[(dt.date.today().toordinal() - days) // 7 % len(weeks)]
     return {work: float(scale)} if 0 <= days < 8 else {}       # a village left open over Monday keeps last week's event until it is reloaded
 

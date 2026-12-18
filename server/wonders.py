@@ -1,4 +1,4 @@
-"""Wonders: big buildings that grow in stages and grant a wish every few hours (data/harikalar.txt).
+"""Wonders: big buildings that grow in stages and grant a wish every few hours (data/wonders.txt).
 The client sold the stages for real money through the page around it. Here that page asks us, and things from the chest pay (see menu.js)."""
 import time
 import extras, texts, world
@@ -11,7 +11,7 @@ EARLY = 5                               # seconds of clock difference forgiven
 
 
 def fill(m):
-    for (id, lv, price, n, minutes, wishes, again), rows in table('harikalar.txt'):
+    for (id, lv, price, n, minutes, wishes, again), rows in table('wonders.txt'):
         n, levels, art = int(n), {}, 'Wonder_' + id
         for i, (need, fee, gives) in enumerate(rows, 1):
             levels[str(i)] = T('Smurf.Vo.Meta.Util.Wonder.Level', _id=str(i), gridEntity=grid(f'{art}_Lv{i}', n), speedUpUbiCredit=1, prayMax=int(wishes), prayInterval=60 * int(minutes),

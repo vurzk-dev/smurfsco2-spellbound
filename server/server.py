@@ -1,6 +1,6 @@
 """Smurfs & Co: Spellbound - local revival server.  python server.py [port] [save folder]"""
 import http.server, json, os, re, sys, threading, time, traceback, urllib.parse
-import amf, art_mix, game, label_fix, portrait_fix, potion_fix, quests, saves, texts, sound_fix, turkish_font, world, zoom_fix
+import amf, art_mix, game, icon_fix, label_fix, portrait_fix, potion_fix, quests, saves, texts, sound_fix, turkish_font, world, zoom_fix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.realpath(os.path.join(HERE, '..', 'extracted'))
@@ -119,7 +119,8 @@ def client_file(path, f):
             data, grown = potion_fix.patch(data)
             data, steps = zoom_fix.patch(data)
             data, quiet = sound_fix.patch(data)
-            n += grown + steps + quiet
+            data, cards = icon_fix.patch(data)
+            n += grown + steps + quiet + cards
         PATCHED[path] = data
         log(f'label fix: {n} place(s) in {name}')
     return data

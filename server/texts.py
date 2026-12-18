@@ -33,11 +33,11 @@ def catalogue(extra, lang=LANGS[0]):
     """extra: {language: {key: text}}, the texts of today's quests"""
     t = {}
     for lg in dict.fromkeys((LANGS[0], lang)):
-        for p, k, v in sections('isimler.txt', lg):
+        for p, k, v in sections('names.txt', lg):
             for head in HEADS[p]:
                 for tail in LENGTHS if p == 'Zone' else ('',):
                     t[head + k + tail + '_Title'] = t[head + k + tail + '_Description'] = v
-        t.update((p + k, v) for p, k, v in sections('arayuz.txt', lg))      # a longer description may stand here
+        t.update((p + k, v) for p, k, v in sections('interface.txt', lg))      # a longer description may stand here
         t.update(extra[lg])
     return t
 

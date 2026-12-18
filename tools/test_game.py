@@ -2,11 +2,11 @@
 import datetime, json, os, re, struct, sys, tempfile, time
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '..', 'server'))
-import amf, art_mix, company, game, label_fix, neighbors, potion_fix, quests, saves, texts, sound_fix, turkish_font, world, zoom_fix
+import amf, art_mix, company, game, icon_fix, label_fix, neighbors, potion_fix, quests, saves, texts, sound_fix, turkish_font, world, zoom_fix
 
 m = game.META
 m_all = {**m, 'neighbors': neighbors.FOLK}
-names = {(p, k) for p, k, v in texts.sections('isimler.txt')}
+names = {(p, k) for p, k, v in texts.sections('names.txt')}
 for kind, box in (('Decoration', 'decorations'), ('House', 'houses'), ('Avatar', 'avatars'), ('NPC', 'npcs'),
                   ('Resource', 'resources'), ('Farmland', 'farmingWorkshops'), ('Workshop', 'craftingWorkshops'), ('Mine', 'miningWorkshops'),
                   ('Pond', 'fishingWorkshops'), ('Tool', 'miningRecipes'), ('Bait', 'fishingRecipes'),
@@ -20,7 +20,7 @@ assert all(t in m['shopTabs'] for g in m['shopGoods'].values() for t in g['tabs'
 assert all(d['stashTabId'] in m['stashTabs'] for b in ('decorations', 'houses') for d in m[b].values())
 
 # every language says everything, with the same blanks to fill in, in letters the game's font has
-for f in ('arayuz.txt', 'isimler.txt'):
+for f in ('interface.txt', 'names.txt'):
     own = {(p, k): v for p, k, v in texts.sections(f)}
     for lg in texts.LANGS[1:]:
         other = {(p, k): v for p, k, v in texts.sections(f, lg)}
@@ -516,6 +516,8 @@ wide, n = zoom_fix.patch(plain)
 assert n == 1 and len(wide) == len(plain) and sum(a != b for a, b in zip(wide, plain)) == 1
 quiet, n = sound_fix.patch(plain)            # the sound button sends nothing: the profile it sent crashed Ruffle
 assert n == 1 and len(quiet) == len(plain) and 4 <= sum(a != b for a, b in zip(quiet, plain)) <= 12
+cards, n = icon_fix.patch(plain)            # a shop card keeps the picture it asked for last, not the one that arrives last
+assert n == 1 and len(cards) == len(plain) and sum(a != b for a, b in zip(cards, plain)) <= 9
 # Ruffle walks over every object on the map in every frame: the cursed land shows its litter only next to free land (5x faster)
 start = world.proto_map({f'{x}_{y}' for x, y in world.START})
 assert len(start['debrises']) + len(start['grounds']) + len(start['decorations']) < 300

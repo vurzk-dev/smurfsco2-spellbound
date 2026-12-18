@@ -102,7 +102,7 @@ def home_level(h):
 
 
 def wake_level():
-    return {head[1]: int(head[2]) for head, _ in table('kurtarma.txt')}
+    return {head[1]: int(head[2]) for head, _ in table('rescue.txt')}
 
 
 def parts(text):
@@ -182,7 +182,7 @@ def settle(m):
         for n, up in h['levels'].items():
             up['unlockLevel'] = built[k][int(n)]
             if up['unlockLevel'] >= far:
-                raise ValueError(f'evler.txt: {k} {n}: bir malzeme hiçbir yerden gelmiyor')
+                raise ValueError(f'houses.txt: {k} {n}: bir malzeme hiçbir yerden gelmiyor')
     for box in places:
         for r in m[box + 'Recipes'].values():
             if EARLIEST[r['_id']] >= far:
@@ -290,7 +290,7 @@ def industry(m):
                   size='2x2', dynamicUbiCredits={}, unlockHouseId=None),
         workplace('Farming', 'BigPlot', 'Farming_FarmPlot_4X4', 'Farmer', 4, wake_level()['Farmer'], cost(blue=500), 'StashBuildings_FarmPlots',
                   size='4x4', dynamicUbiCredits={}, unlockHouseId='FarmerHouse'))
-    for (tab,), rows in table('ekinler.txt'):
+    for (tab,), rows in table('crops.txt'):
         big = tab == 'Big'
         for id, art, lv, mins, n in rows:
             lv, mins, n = int(lv), int(mins), int(n)
@@ -304,7 +304,7 @@ def industry(m):
                 icon=CROP_ICON.get(art, f'Farming_{art}_Icon'), gridEntity=grid('Farming_' + art, 4 if big else 2))
             if big:                # the farmer tends a big field for a fifth of the time, then it grows by itself
                 m['farmingRecipes'][id].update(workDuration=mins * 12, waitDuration=mins * 48)
-    for head, rows in table('toplama.txt'):
+    for head, rows in table('gathering.txt'):
         if head == ['Deco']:
             for id, mins, lv, blue, loot in rows:
                 got = {k: (*map(int, q.split('-')), int(p)) for k, q, p in (x.split() for x in loot.split(','))}
@@ -335,7 +335,7 @@ def industry(m):
     minutes = lambda text: float(text[:-1]) * {'s': 1 / 60, 'm': 1, 'h': 60}[text[-1]]
     coin = {'blue': 1, 'red': 8, 'sm': .2}                 # what is paid in, as blue mushrooms
     todo = []
-    for (id, npc, house, lv, price), rows in table('tarifler.txt'):
+    for (id, npc, house, lv, price), rows in table('recipes.txt'):
         m['craftingWorkshops'][id] = workplace('Crafting', id, 'Workshop_' + id, npc, 4, int(lv), cost(blue=int(price)))
         todo += [(id, house, *r) for r in rows]
     for d in (d for k, d in m['decorations'].items() if kind_of(k) == 'Decoration'):      # bought ones are worth their price
@@ -344,7 +344,7 @@ def industry(m):
         left = {r[2].split('*')[0] for r in todo}
         ready = [r for r in todo if all(k in worth and (k not in left or kind_of(k) == 'Decoration') for k in parts(r[6]))]
         if not ready:
-            raise ValueError('tarifler.txt: no source for the ingredients of ' + ', '.join(r[2] for r in todo))
+            raise ValueError('recipes.txt: no source for the ingredients of ' + ', '.join(r[2] for r in todo))
         for place, house, what, time_, hlv, fee, need in ready:
             what, _, n = what.partition('*')
             mins, need, n = minutes(time_), parts(need), int(n or 1)
@@ -483,7 +483,7 @@ def metadata():
                                 price=cost(blue=10) if a in ('Smurf_Original', 'Sassette_Original') else cost(red=50 + 10 * i))
                            for i, a in enumerate(skins)))
     m['npcs'] = by_id(*(tile('Tile.Npc', n, 'NPC_' + n, 1, speed=3, orderRatio=0, gridEntity=grid(LIVING.get(n, 'NPC_' + n), 1, 80, False)) for n in NPCS))
-    m['houses'] = by_id(*(house(h, stuff) for h, *stuff in table('evler.txt')[0][1]))
+    m['houses'] = by_id(*(house(h, stuff) for h, *stuff in table('houses.txt')[0][1]))
     m['decorations'] = by_id(*(decoration(k) for k in BOUNDS if k.startswith(('Decoration_', 'Dacoration_')) and not re.search(r'(?i)icon$|_Cursed$|[.]', k)))
     m['houseCollects'] = {str(lv): T('Smurf.Vo.Meta.Util.House.Collect', _id=str(lv), collectInterval=300, collectCost=cost(energy=1), collectBonus={},
                                      collectDrop=drop(smurfiness=(10 + 5 * lv, 10 + 5 * lv, 100), blue=(25 + 10 * lv, 35 + 20 * lv, 100), xp=(5 + lv, 5 + lv, 100), red=(1, 2 * lv, 30)))
@@ -634,7 +634,7 @@ def papa(npc, stone):
 
 
 def villagers():
-    """Everyone who has a job. They are stone until the quest in data/kurtarma.txt that saves them is done."""
+    """Everyone who has a job. They are stone until the quest in data/rescue.txt that saves them is done."""
     return by_id(*(T('Smurf.Vo.User.Tile.Npc', _id=f'n{i}', metaId=k, type='NPC', x=STOOD[k][0], y=STOOD[k][1], isFlipped=False,
                      isCursed=True, orderLevel=0) for i, k in enumerate(NPCS)))
 
