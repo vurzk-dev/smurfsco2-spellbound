@@ -1,0 +1,14 @@
+# Hazine avı. Şirin kampından yola çıkar, seçilen bölgeden hazineyle döner.
+# [Kamp | Kimlik | Şirin | seviye | fiyat | kaç kare | çizimin kayması]      (güvercinle kelebeğin uçacağı boş yer de çizime dahil, o yüzden kaydırılır)
+# bölge | seviye | haritadaki yeri (763x522) | 5 dk | 30 dk | 2 sa | 4 sa | 8 sa | 22 sa       (her biri:  ürünler; yol parası süreden hesaplanır)
+[Kamp | Dove | Clumsy | 22 | 2500 | 4 | -83 77]
+Forest | 22 | 120 150 | Sticks 6-9 100, Vine 3-5 60 | Sticks 12-18 100, Leaves 6-9 100 | PolishedWood 1-2 100, Almonds 3-5 60 | Feather 6-9 100, PolishedWood 2-3 100 | Truffle 1-2 100, Almonds 8-12 100 | Truffle 4-6 100, Emerald 1-2 50
+Plain | 22 | 340 300 | FlowerSeeds 2-4 100, Leaves 3-5 60 | FlowerSeeds 5-8 100, FlowerPetals 4-6 100 | FlowerPetals 10-14 100, Wax 2-3 60 | Wax 6-9 100, FlowerSeeds 12-16 100 | GoldCoin 1-1 60, Wax 10-14 100 | GoldCoin 3-4 100, Ruby 1-2 50
+Marsh | 24 | 160 350 | Water 5-8 100, Clay 2-3 60 | Clay 5-8 100, Water 10-14 100 | Slime 6-9 100, Clay 8-12 100 | Slime 12-16 100, Silk 3-5 60 | Silk 10-14 100, Coal 5-8 100 | Silk 22-28 100, Emerald 1-3 50
+Mountain | 27 | 530 130 | Pebbles 8-12 100, Stone 2-3 100 | Stone 6-9 100, CopperOre 1-2 60 | IronOre 5-8 100, CopperOre 3-5 100 | RawMarble 3-5 100, Granite 2-3 60 | Crystal 4-6 100, Ruby 1-1 60 | Mythril 4-6 100, Diamond 1-2 50
+Toundra | 32 | 340 165 | Stone 3-4 100, Salt 1-1 60 | Salt 2-4 100, Coal 2-3 100 | Crystal 1-2 100, Coal 5-8 100 | Crystal 3-5 100, Granite 3-5 100 | Emerald 2-3 100, Crystal 5-7 100 | Diamond 2-3 100, Platinium 2-3 60
+[Kamp | Submarine | Lazy | 26 | 4000 | 5 | 0 0]
+Ocean | 26 | 420 340 | SaltWater 3-5 100, Sand 5-8 60 | Salt 2-4 100, Sand 12-16 100 | Shell 2-4 100, Salt 5-7 100 | Shell 5-7 100, Starfish 1-2 60 | Pearl 1-2 100, Shell 8-12 100 | Pearl 4-6 100, GoldCoin 2-3 50
+[Kamp | Butterfly | Tracker | 52 | 9000 | 4 | -61 101]
+MythValley | 52 | 560 240 | Crystal 1-1 100, Flame 1-1 40 | Crystal 2-3 100, Flame 1-2 60 | Flame 4-6 100, Mythril 1-1 60 | Mythril 3-4 100, Flame 5-7 100 | Platinium 2-3 100, Mythril 4-6 100 | Platinium 5-7 100, Diamond 3-4 100
+MagicGarden | 54 | 250 240 | FlowerSeeds 6-9 100, Wax 1-2 60 | FlowerPetals 10-14 100, Wax 4-6 100 | Ruby 1-1 60, FlowerSeeds 16-22 100 | Ruby 1-2 100, Emerald 1-1 60 | Ruby 3-4 100, Emerald 2-3 100 | Ruby 6-8 100, Diamond 2-3 100

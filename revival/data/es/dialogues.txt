@@ -1,0 +1,28 @@
+# Konuşmaların İspanyolcası; balon sayısı data/tr/konusmalar.txt ile aynı olmalı.
+[Papa_1_2]
+¿Un campo? ¡Qué gran idea! Remueve la tierra y siembra trigo.
+Luego pásate por mi taller. ¡Harán falta muchas tablas para ayudar a nuestros amigos!
+[Sirine_1_1]
+¡Ah, por fin viene alguien! Qué aburrida estaba detrás de esa ventana de piedra.
+Pon mi tienda y te haré cuerda y tinte. ¡Que la aldea vuelva a florecer!
+[Odul_1_0]
+¡Hola, amigo! En cada cosecha hay una pieza más hermosa que las demás: la de premio.
+Con los cultivos lentos tienes más suerte. ¡Llena tu libro y gana la copa!
+[Onarim_1_0]
+¡Mira mi casa! Con un piso más cabrían bancos de trabajo nuevos.
+¿Y mi lápiz? Ah, en la oreja. ¡Empecemos con madera pulida!
+[Hayvanlar_1_0]
+¡Chis! ¿Lo has oído? Algo se mueve en el tejado. ¡Y tiene los ojos morados!
+Un animal maldito espanta lo que da la casa. ¡Haz clic en él y voy corriendo!
+[Dostlar_1_0]
+¡Pío, pío, grrr! O sea... ¡hola! Los animales me lo cuentan todo.
+Cuando Fortachón lo canse, dale la medicina de mi farmacia. ¡Date prisa, no espera mucho!
+[Balikci_1_0]
+Zzz... ¿Eh? ¿Yo? No dormía, descansaba los ojos.
+Lanza el anzuelo pequeño. A veces sale algo más que agua: peces, botas... zzz...
+[GeceCicegi_1_0]
+Las flores de la noche son tímidas: ¡de día no se abren!
+Si no quieres esperar, en la tienda hay una poción de noche. ¡Un sorbo y sale la luna!
+[Hazine_1_0]
+¡Mira, un mapa! Me caí encima y le cayó café, ¡pero la X todavía se ve!
+Si montas mi campamento, iré en una paloma gigante. Espero que sepa el camino...

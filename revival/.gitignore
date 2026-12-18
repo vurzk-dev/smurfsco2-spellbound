@@ -1,0 +1,8 @@
+# the repository's own .gitignore leaves out every data/ folder; this one holds the quests, prices and texts of the game
+!data/
+extracted/
+disasm/
+save/
+__pycache__/
+*.log
+*.tmp

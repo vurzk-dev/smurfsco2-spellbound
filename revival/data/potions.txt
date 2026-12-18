@@ -1,0 +1,20 @@
+# İksirler. Kimlik | seviye | fiyat | etki | değeri | kaç kez | nerede işe yarar yazısı isimler.txt'de
+#   gece: geceyi ya da gündüzü getirir · yaratik: o lanetli hayvanı bir eve çağırır · guc: o kadar vuruş enerji istemez
+#   instantMature: ekilenler hemen olgunlaşır (2x2 küçük tarlalar, 4x4 hepsi) · increaseMaxNeighborEnergy: komşuya o kadar yardım, komşu enerjisini azaltmaz
+[Iksir]
+DayPotion | 10 | red 5 | switchDayNight | day | 0
+NightPotion | 10 | red 5 | switchDayNight | night | 0
+MightPotion | 14 | red 15 | freeFight | | 10
+GiantSnailBait | 10 | blue 400 | spawnCreatures | Snail | 0
+SparrowBait | 12 | blue 500 | spawnCreatures | Sparrow | 0
+SquirrelBait | 16 | blue 700 | spawnCreatures | Squirrel | 0
+HedgehogBait | 18 | blue 800 | spawnCreatures | Hedgehog | 0
+GiantBeeBait | 20 | blue 900 | spawnCreatures | Bee | 0
+BeaverBait | 22 | blue 1100 | spawnCreatures | Beaver | 0
+SpiderBait | 26 | blue 1300 | spawnCreatures | Spider | 0
+AlbinoSquirrelBait | 32 | red 25 | spawnCreatures | AlbinoSquirrel | 0
+BabyDragonBait | 38 | red 40 | spawnCreatures | BabyDragon | 0
+MiniTurkeyBait | 13 | red 15 | spawnCreatures | MiniTurkey | 0
+SmallGrowthPotion | 7 | red 8 | instantMature | 2x2 | 0
+BigGrowthPotion | 15 | red 18 | instantMature | 4x4 | 0
+HelpfulPotion | 10 | red 8 | increaseMaxNeighborEnergy | | 5

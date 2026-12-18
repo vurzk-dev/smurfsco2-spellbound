@@ -1,0 +1,43 @@
+# Şirin Çarkı. İlk çevirme her gün bedava; sonra her çevirmede bir halka daha açılır ve 5 mücevher ister. Her halkadan bir ödül gelir.
+# [Halka | mücevher]
+# ödül | adet | ağırlık (aynı ödül iki ayrı adetle yazılabilir; hepsinin toplamı 100; en düşüğü büyük ödül olarak parlar)
+[Halka | 0]
+blue | 100 | 22
+blue | 250 | 12
+Sand | 4 | 20
+Sticks | 7 | 20
+smurfiness | 30 | 15
+xp | 15 | 8
+credit | 1 | 3
+[Halka | 5]
+blue | 300 | 20
+blue | 600 | 12
+Planks | 3 | 20
+Sugar | 3 | 18
+red | 8 | 16
+Dye | 2 | 10
+credit | 2 | 4
+[Halka | 5]
+blue | 500 | 20
+blue | 1000 | 12
+PolishedWood | 2 | 20
+Wax | 3 | 18
+red | 14 | 16
+CakeBatter | 2 | 10
+credit | 3 | 4
+[Halka | 5]
+blue | 1000 | 20
+blue | 2000 | 12
+Crystal | 2 | 20
+IronBar | 2 | 18
+red | 24 | 16
+Clockwork | 1 | 10
+credit | 5 | 4
+[Halka | 5]
+blue | 1500 | 20
+blue | 3500 | 12
+Mythril | 1 | 20
+Emerald | 2 | 18
+red | 40 | 16
+Diamond | 1 | 10
+credit | 10 | 4
