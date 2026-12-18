@@ -1,0 +1,31 @@
+# Lanetli hayvanlar ve evcilleri. Çalı temizlerken, evden gelir toplarken ya da bir iş bitince bir eve saldırabilirler.
+# Güçlü Şirin döver, Vahşi Şirin ilacıyla iyileştirir; iyileşen hayvan köyde kalır ve ara sıra hediye verir.
+#
+# [Yaratik]
+# Kimlik | seviye | kaç vuruş | ilaç (Vahşi'nin eczanesinden) | iyileşince verdiği | evcilken verdiği | kaç dakikada bir | ahırda kapladığı yer | (varsa) yalnız geldiği mevsimler: Winter Spring Summer Fall
+[Yaratik]
+Snail | 10 | 2 | SnailChow 1 | Slime 2-3 100 | Slime 2-3 100 | 120 | 1
+Sparrow | 12 | 2 | SparrowFeed 1 | Feather 2-3 100 | Feather 2-3 100 | 120 | 1
+Squirrel | 16 | 3 | SquirrelSnack 1 | Almonds 3-4 100 | Almonds 3-4 100 | 120 | 1
+Hedgehog | 18 | 3 | NeedlePolish 1 | Needle 2-4 100 | Needle 2-3 100 | 240 | 1
+Bee | 20 | 3 | BeeJuice 1 | Wax 2-4 100 | Wax 2-3 100 | 240 | 1
+Beaver | 22 | 4 | BeaverCure 1 | Planks 2-3 100 | Sticks 8-12 100, Planks 1-1 50 | 240 | 2
+Spider | 26 | 4 | SpiderSalve 1 | Silk 3-5 100 | Silk 3-4 100 | 360 | 1
+Fox | 28 | 5 | FoxCure 1 | Raspberry 4-6 100 | Raspberry 3-5 100, red 1-2 50 | 360 | 2
+AlbinoSquirrel | 32 | 5 | SquirrelSnack 2 | Almonds 6-8 100 | Almonds 6-8 100, Crystal 1-1 25 | 480 | 1
+BabyDragon | 38 | 7 | DragonDust 1 | Flame 3-4 100 | Flame 2-3 100 | 720 | 3
+MiniTurkey | 13 | 3 | SparrowFeed 1 | Feather 3-5 100 | Feather 3-5 100, red 1-1 40 | 240 | 1 | Fall
+KingTrashI | 15 | 5 | Oil 4 | Clockwork 1-1 100, IronBar 2-3 100 | CopperOre 4-6 100, IronOre 4-6 100, Coal 1-2 50 | 480 | 2 | Winter
+
+# Mağazadan alınan hayvanlar: Kimlik | seviye | fiyat | verdiği | kaç dakikada bir | ahırda kapladığı yer
+[Evcil]
+Bunny | 8 | blue 1500 | Carrot 3-5 100 | 120 | 1
+SeaGull | 17 | red 90 | Shell 1-2 100, Sticks 2-4 50 | 240 | 1
+Puppy | 13 | red 120 | blue 60-100 100, xp 3-5 100 | 240 | 1
+
+# Ahırlar: Kimlik | seviye | fiyat | kaç hayvanlık yer açar | en çok kaç tane | kaç kare
+[Ahir]
+SmallBarn | 12 | blue 1500 | 5 | 3 | 4
+MediumBarn | 20 | blue 4000 | 10 | 2 | 5
+LargeBarn | 30 | blue 9000 | 15 | 2 | 5
+FancyBarn | 24 | red 300 | 20 | 1 | 6

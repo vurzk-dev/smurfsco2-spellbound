@@ -1,0 +1,2180 @@
+{
+ "com.ubisoft.panda.game.common.model.clientvo.EntityVO": {
+  "ext": "flash.events.EventDispatcher",
+  "fields": {}
+ },
+ "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.EntityVO",
+  "fields": {
+   "unique": "String",
+   "unlockManager": "com.ubisoft.panda.game.common.helper.UnlockItemManager"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.CustomOfferVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "packageId": "String",
+   "normalPrice": "Number",
+   "rank": "int"
+  }
+ },
+ "com.ubisoft.panda.game.common.model.clientvo.ILockItem": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.panda.game.common.model.clientvo:ILockItem.unlockLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.PackageVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "storeType": "String",
+   "baseGems": "int",
+   "discountGems": "int",
+   "extraGems": "int",
+   "recommended": "Boolean",
+   "price": "int",
+   "currencies": "Object",
+   "usdPrice": "Number",
+   "image": "String",
+   "rank": "int"
+  }
+ },
+ "com.ubisoft.smurf2.social.vo.NeighborVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "energy": "int",
+   "type": "String",
+   "firstName": "String",
+   "name": "String",
+   "iconUrl": "String",
+   "level": "int",
+   "socialLevel": "int",
+   "lastActionDate": "String",
+   "currentLeagueId": "String",
+   "treasureHunts": "Object",
+   "vipLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.RedeemItemVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "drop": "Object",
+   "price": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserMapVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "metaVO": "com.ubisoft.smurf2.conf.vo.MapVO",
+   "metaId": "String",
+   "areas": "Object",
+   "decorations": "Object",
+   "houses": "Object",
+   "npcs": "Object",
+   "neighborGifts": "Object",
+   "debrises": "Object",
+   "farmlands": "Object",
+   "workshops": "Object",
+   "grounds": "Object",
+   "mines": "Object",
+   "ponds": "Object",
+   "protoId": "String",
+   "name": "String",
+   "weather": "com.ubisoft.smurf2.game.vo.UserWeatherVO",
+   "barns": "Object",
+   "pets": "Object",
+   "monsters": "Object",
+   "leagueBuildings": "Object",
+   "wonders": "Object",
+   "engagedSupply": "int",
+   "supplyLimit": "int",
+   "daytimeStartDate": "String",
+   "camps": "Object",
+   "dealers": "Object",
+   "stalls": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.ItemTabVO": {
+  "ext": "Object",
+  "fields": {
+   "tab": "String",
+   "isVisible": "Boolean",
+   "icon": "String",
+   "rank": "int",
+   "subtabs": "mx.collections.ArrayCollection",
+   "children": "mx.collections.ArrayCollection",
+   "type": "String",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserTileVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "y": "Number",
+   "x": "Number",
+   "type": "String",
+   "isCursed": "Boolean",
+   "metaId": "String",
+   "isFlipped": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.character.UserCharacterVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserTileVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.character.UserAvatarVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.character.UserCharacterVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.UserLeagueVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_members": "Object",
+   "_id": "String",
+   "xp": "int",
+   "level": "int",
+   "leagueMapId": "String",
+   "name": "String",
+   "foundationDate": "String",
+   "groupId": "String",
+   "logs": "Object",
+   "isPublic": "Boolean",
+   "rank": "int",
+   "_948881689members": "Object",
+   "members": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.IStashItemVO": {
+  "ext": "*",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.IShopItemVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.conf.vo:IShopItemVO.price": "Object",
+   "com.ubisoft.smurf2.conf.vo:IShopItemVO.finalPrice": "Object",
+   "com.ubisoft.smurf2.conf.vo:IShopItemVO.goodsId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ISellableItemVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.conf.vo:ISellableItemVO.canSell": "Boolean",
+   "com.ubisoft.smurf2.conf.vo:ISellableItemVO.sellPrice": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TabObjectVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "stashTabId": "String",
+   "isActive": "Boolean",
+   "icon": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TileVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TabObjectVO",
+  "fields": {
+   "_sellPrice": "Object",
+   "_canSell": "Boolean",
+   "canMove": "Boolean",
+   "gridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "collisionCode": "int",
+   "canSell": "Boolean",
+   "sellPrice": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.BuildingVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TileVO",
+  "fields": {
+   "continuousBuild": "Boolean",
+   "smurfiness": "int",
+   "ubiCredit": "Number",
+   "isPremium": "Boolean",
+   "unlockType": "String",
+   "_price": "Object",
+   "_unlockLevel": "int",
+   "responder": "com.ubisoft.panda.game.common.resources.IResponder",
+   "_1875216013finalPrice": "Object",
+   "_207037201goodsId": "String",
+   "_106934601price": "Object",
+   "_879511904unlockLevel": "int",
+   "finalPrice": "Object",
+   "goodsId": "String",
+   "price": "Object",
+   "unlockLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.WorkshopVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "npcId": "String",
+   "neighborInspectDrop": "Object",
+   "neighborGreetDrop": "Object",
+   "neighborReplayDrop": "Object",
+   "npcStandRows": "int",
+   "npcStandCols": "int",
+   "collectRows": "int",
+   "collectCols": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.workshop.CraftHouseVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorkshopVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.industry.UserWorktoolVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserTileVO",
+  "fields": {
+   "finishDate": "String",
+   "workshopId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.MetaDataVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "config": "com.ubisoft.smurf2.conf.vo.ConfigVO",
+   "artClass": "com.ubisoft.smurf2.conf.vo.ArtClassVO",
+   "soundClass": "com.ubisoft.smurf2.conf.vo.SoundClassVO",
+   "avatars": "Object",
+   "npcs": "Object",
+   "decorations": "Object",
+   "houses": "Object",
+   "wonders": "Object",
+   "maps": "Object",
+   "seasons": "Object",
+   "weathers": "Object",
+   "debrises": "Object",
+   "farmingWorkshops": "Object",
+   "farmingRecipes": "Object",
+   "craftingWorkshops": "Object",
+   "miningWorkshops": "Object",
+   "miningRecipes": "Object",
+   "fishingWorkshops": "Object",
+   "fishingRecipes": "Object",
+   "craftingRecipes": "Object",
+   "zones": "Object",
+   "camps": "Object",
+   "craftingRecipeLevels": "Object",
+   "farmingWorkshopLevels": "Object",
+   "speedUps": "Object",
+   "cropSpeedUps": "Object",
+   "resources": "Object",
+   "shopTabs": "Object",
+   "stashTabs": "Object",
+   "shopGoods": "Object",
+   "specialGoods": "Object",
+   "featuredGoods": "Object",
+   "gifts": "Object",
+   "news": "Object",
+   "grounds": "Object",
+   "wallPosts": "Object",
+   "products": "Object",
+   "barns": "Object",
+   "pets": "Object",
+   "monsters": "Object",
+   "neighborGifts": "Object",
+   "fakeNeighbors": "Object",
+   "packages": "Object",
+   "customOffers": "Object",
+   "neighborRewards": "Object",
+   "fogs": "Object",
+   "currencies": "Object",
+   "levelUps": "Object",
+   "socialLevelUps": "Object",
+   "categories": "Object",
+   "houseCollects": "Object",
+   "quests": "Object",
+   "questChains": "Object",
+   "shopKits": "Object",
+   "tutorials": "Object",
+   "potions": "Object",
+   "collectables": "Object",
+   "collectionThemes": "Object",
+   "collections": "Object",
+   "leagueBuildings": "Object",
+   "leagueLevelUps": "Object",
+   "leagueHonorLevelUps": "Object",
+   "events": "Object",
+   "lotteries": "Object",
+   "treasureMaps": "Object",
+   "vips": "Object",
+   "vipGoods": "Object",
+   "redeemItems": "Object",
+   "stars": "Object",
+   "shards": "Object",
+   "randomOrders": "Object",
+   "dealers": "Object",
+   "stalls": "Object",
+   "npcOrders": "Object",
+   "tempArr": "Array",
+   "serializedLevels": "Array",
+   "serializedSocialLevels": "Array",
+   "configMapIds": "Array"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.GameProfileVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "avatar": "com.ubisoft.smurf2.game.vo.character.UserAvatarVO",
+   "currentMapId": "String",
+   "isDisplayNews": "Boolean",
+   "isPlayingSound": "Boolean",
+   "zoomRate": "Number",
+   "currencies": "com.ubisoft.smurf2.game.vo.CurrenciesVO",
+   "avatarClothes": "Object",
+   "treasureMaps": "Object",
+   "neighbors": "Object",
+   "ubiCredit": "Number",
+   "_socialLevel": "int",
+   "counter": "com.ubisoft.smurf2.game.vo.UserCounterVO",
+   "neighborActions": "Object",
+   "serverDate": "String",
+   "lastRechargeDate": "String",
+   "saleMasks": "Object",
+   "stash": "Object",
+   "unlock": "Object",
+   "currentTutorialId": "String",
+   "mistiming": "int",
+   "scrap": "com.ubisoft.smurf2.game.vo.ScrapVO",
+   "currentLeagueMapId": "String",
+   "vipLevel": "int",
+   "vipEndDate": "String",
+   "vipAutoRenew": "Boolean",
+   "vipRenewFailed": "Boolean",
+   "isVipDailyBonusAvailable": "Boolean",
+   "isVipSpecialGoodsAvailable": "Boolean",
+   "vipSpecialGoodsId": "String",
+   "lastDealDate": "String",
+   "lastFreeStallPromoteDate": "String",
+   "_level": "int",
+   "_currentLeagueId": "String",
+   "collections": "Object",
+   "collectables": "Object",
+   "collectionProgress": "int",
+   "badges": "Object",
+   "currentLeague": "com.ubisoft.smurf2.game.vo.UserLeagueVO",
+   "departureLeagueDate": "String",
+   "shards": "Object",
+   "name": "String",
+   "isPapaUnlocked": "Boolean",
+   "lastPromoDate": "String",
+   "customOfferId": "String",
+   "lastCustomOfferDate": "String",
+   "invitedFriends": "Object",
+   "socialLevel": "int",
+   "level": "int",
+   "currentLeagueId": "String"
+  }
+ },
+ "com.ubisoft.panda.game.command.vo.AccessorVO": {
+  "ext": "Object",
+  "fields": {
+   "name": "String",
+   "type": "String",
+   "declaredBy": "String",
+   "access": "String",
+   "metadata": "__AS3__.vec.Vector<com.ubisoft.panda.game.command.vo.AccessorMetadataVO>",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.panda.game.command.vo.AccessorMetadataVO": {
+  "ext": "Object",
+  "fields": {
+   "name": "String",
+   "key": "String",
+   "value": "String",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.GridEntityVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "rows": "int",
+   "cols": "int",
+   "height": "Number",
+   "registrationX": "Number",
+   "registrationY": "Number",
+   "artClassName": "String",
+   "_urlvo": "com.ubisoft.panda.game.common.model.clientvo.URLVO"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.IUserBonusEffected": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.game.vo:IUserBonusEffected.bonuses": "Object",
+   "com.ubisoft.smurf2.game.vo:IUserBonusEffected.fakeBonuses": "Object",
+   "com.ubisoft.smurf2.game.vo:IUserBonusEffected.fakeTotalBonus": "int",
+   "com.ubisoft.smurf2.game.vo:IUserBonusEffected.totalBonus": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.IUpgradeableVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.conf.vo:IUpgradeableVO.levels": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.IUserUpgradeableVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.game.vo:IUserUpgradeableVO.level": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.IUserStepItemVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.conf.vo:IUserStepItemVO.currentStep": "int",
+   "com.ubisoft.smurf2.conf.vo:IUserStepItemVO.fakeStep": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.IStepItemVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.conf.vo:IStepItemVO.stepAmount": "int",
+   "com.ubisoft.smurf2.conf.vo:IStepItemVO.stepCost": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.WeatherVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "intensity": "int",
+   "maximum": "int",
+   "particle": "com.ubisoft.smurf2.conf.vo.ParticleVO",
+   "dayColorBias": "com.ubisoft.smurf2.conf.vo.ColorBiasVO",
+   "nightColorBias": "com.ubisoft.smurf2.conf.vo.ColorBiasVO",
+   "forces": "Object",
+   "startPoint": "String",
+   "soundFile": "String"
+  }
+ },
+ "engine.iso.vo.EngineTileVO": {
+  "ext": "Object",
+  "fields": {
+   "code": "uint",
+   "row": "uint",
+   "col": "uint"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserBuildingVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserTileVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.ILevelVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.conf.vo:ILevelVO.upgradeCost": "Object",
+   "com.ubisoft.smurf2.conf.vo:ILevelVO.upgradeDrop": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.HouseLevelVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "gridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "house": "com.ubisoft.smurf2.conf.vo.SmurfHouseVO",
+   "_upgradeCost": "Object",
+   "_rewardDrop": "Object",
+   "_unlockLevel": "int",
+   "unlockType": "String",
+   "upgradeCost": "Object",
+   "upgradeDrop": "Object",
+   "_879511904unlockLevel": "int",
+   "unlockLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.character.UserMonsterVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.character.UserCharacterVO",
+  "fields": {
+   "hp": "int",
+   "occupiedHouseId": "String",
+   "status": "String",
+   "defeatedDate": "String",
+   "_defeatedTime": "Date",
+   "occupyDate": "String",
+   "_occupyTime": "Date",
+   "_fakeStep": "int",
+   "currentStep": "int",
+   "fakeStep": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.IUserHireNeededVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.game.vo:IUserHireNeededVO.hired": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserHouseVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserBuildingVO",
+  "fields": {
+   "buildStatus": "int",
+   "monsterId": "String",
+   "lastCollectDate": "String",
+   "_currentFakeTotalBonus": "int",
+   "_fakeTotalBonus": "int",
+   "_totalBonus": "int",
+   "_currentStep": "int",
+   "_fakeStep": "int",
+   "_level": "int",
+   "_bonuses": "Object",
+   "_hired": "Object",
+   "_fakeBonuses": "Object",
+   "_fakeBonusSmurfiness": "int",
+   "_bonusSmurfiness": "int",
+   "_99287024hired": "Object",
+   "level": "int",
+   "totalBonus": "int",
+   "fakeTotalBonus": "int",
+   "_2145525841currentFakeBonus": "int",
+   "_64069901bonuses": "Object",
+   "_601215973currentStep": "int",
+   "fakeStep": "int",
+   "_1047422968fakeBonuses": "Object",
+   "hired": "Object",
+   "currentFakeBonus": "int",
+   "bonuses": "Object",
+   "currentStep": "int",
+   "fakeBonuses": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.IHireNeededVO": {
+  "ext": "*",
+  "fields": {
+   "com.ubisoft.smurf2.conf.vo:IHireNeededVO.jobTitles": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.SmurfHouseVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "npcId": "String",
+   "_stepCost": "Object",
+   "_jobTitles": "Object",
+   "_levels": "Object",
+   "categories": "Object",
+   "collectCost": "Object",
+   "neighborInspectDrop": "Object",
+   "neighborReplayDrop": "Object",
+   "_step": "int",
+   "_maxLevel": "int",
+   "_1148202808jobTitles": "Object",
+   "levels": "Object",
+   "_1428022457stepCost": "Object",
+   "_2119173564stepAmount": "int",
+   "jobTitles": "Object",
+   "stepCost": "Object",
+   "stepAmount": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.HouseLevelSettingVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "collectInterval": "int",
+   "collectDrop": "Object",
+   "_smurfiness": "int",
+   "_maxRating": "int",
+   "collectBonus": "Object",
+   "collectCost": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserAreaVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "x": "int",
+   "y": "int",
+   "isCursed": "Boolean",
+   "fogs": "Object",
+   "unlockLevel": "int",
+   "unlockType": "String",
+   "unlockCost": "Object",
+   "level": "int",
+   "_smurfiness": "int",
+   "_red": "int",
+   "_blue": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserFogVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "y": "int",
+   "x": "int",
+   "metaId": "String",
+   "isFlipped": "Boolean",
+   "metaVO": "com.ubisoft.smurf2.conf.vo.FogVO",
+   "level": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.DecorationVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "sound": "String",
+   "animateForCollecting": "Boolean",
+   "limit": "int",
+   "collectAnimation": "String",
+   "canAutoConnect": "Boolean",
+   "comboSize": "int",
+   "_bonusRange": "int",
+   "categories": "Object",
+   "collectDrop": "Object",
+   "neighborCollectDrop": "Object",
+   "neighborReplayDrop": "Object",
+   "collectInterval": "int",
+   "cursedGridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "collectCost": "Object",
+   "bonusRange": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserDecorationVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserBuildingVO",
+  "fields": {
+   "lastCollectDate": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.WorktoolVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TileVO",
+  "fields": {
+   "workshopId": "String",
+   "animationType": "int",
+   "harvestCost": "Object",
+   "product": "Object",
+   "price": "Object",
+   "workDuration": "int",
+   "waitDuration": "int",
+   "unlockHouseId": "String",
+   "unlockHouseLevel": "int",
+   "unlockByRecipe": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.UserWorkshopVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserBuildingVO",
+  "fields": {
+   "recipe": "com.ubisoft.smurf2.game.vo.industry.UserWorktoolVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.MapVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "name": "String",
+   "rows": "int",
+   "cols": "int",
+   "cursedGridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "normalGridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "teleportX": "int",
+   "teleportY": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ConfigVO": {
+  "ext": "Object",
+  "fields": {
+   "dayDuration": "int",
+   "nightDuration": "int",
+   "transitionDuration": "Number",
+   "initialEnergyLimit": "int",
+   "smurfinessLimit": "int",
+   "energyRechargeInterval": "int",
+   "seasonId": "String",
+   "pricePerGameLevel": "int",
+   "pricePerSocialLevel": "int",
+   "pricePerHouseLevel": "int",
+   "pricePerNpc": "int",
+   "frictionlessPaymentCreditLimit": "int",
+   "monsterSpawnPercent": "int",
+   "fighterNpcId": "String",
+   "curerNpcId": "String",
+   "supplyLimit": "int",
+   "protoLeagueMapId": "String",
+   "configLeagueMapIds": "Array",
+   "initialLeagueEnergy": "int",
+   "joinLeagueLevel": "int",
+   "createLeagueLevel": "int",
+   "dailySocialXpLimit": "int",
+   "dailyAcceptHelperLimit": "int",
+   "timeAcceleratedByGreet": "int",
+   "neighborActionPerUserLimit": "int",
+   "neighborSpawnPerTime": "int",
+   "neighborActionIdleTime": "int",
+   "mostPopularTabId": "String",
+   "askEnergyTabId": "String",
+   "askEnergyShopKitId": "String",
+   "neighborGiftLimit": "int",
+   "neighborGiftSpawnTime": "int",
+   "uiBuyRedId": "String",
+   "uiBuyBlueId": "String",
+   "uiBuySmurfinessId": "String",
+   "initialTutorialId": "String",
+   "eventAutoPopupInterval": "int",
+   "eventPopupFreezeInterval": "int",
+   "enableLotteryLevel": "int",
+   "savePapaLevel": "int",
+   "shardGoals": "int",
+   "dealPeriod": "int",
+   "stallNpcBuyTime": "int",
+   "stallPromoteDuration": "int",
+   "freeStallPromteTime": "int",
+   "maxNpcOrderLevel": "int",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserWeatherVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "metaId": "String",
+   "endDate": "String",
+   "_metaVO": "com.ubisoft.smurf2.conf.vo.WeatherVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.GroundVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TileVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.UserGroundVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserTileVO",
+  "fields": {
+   "_metaVO": "com.ubisoft.smurf2.conf.vo.GroundVO"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.recipe.UserCraftVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorktoolVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.industry.workshop.UserCraftHouseVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorkshopVO",
+  "fields": {
+   "_94921248craft": "com.ubisoft.smurf2.game.vo.industry.recipe.UserCraftVO",
+   "craft": "com.ubisoft.smurf2.game.vo.industry.recipe.UserCraftVO"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.LeagueMemberVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "firstName": "String",
+   "name": "String",
+   "honorXp": "int",
+   "honorLevel": "int",
+   "headIcon": "String",
+   "position": "String",
+   "leagueLevel": "int",
+   "energy": "int",
+   "joinDate": "String",
+   "avatar": "com.ubisoft.smurf2.game.vo.character.UserAvatarVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.CharacterVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TileVO",
+  "fields": {
+   "speed": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.NeighborGiftVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "hasEffect": "Boolean",
+   "reward": "Object",
+   "effect": "String"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserNeighborGiftVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserTileVO",
+  "fields": {
+   "senderId": "String",
+   "date": "String",
+   "_canSell": "Boolean",
+   "_sellPrice": "Object",
+   "_549739330canSell": "Boolean",
+   "_1533168361sellPrice": "Object",
+   "canSell": "Boolean",
+   "sellPrice": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.LinkedItemVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "targetType": "String",
+   "targetId": "String",
+   "typeVO": "*"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.BaseGoodsVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.LinkedItemVO",
+  "fields": {
+   "ubiCredit": "Number",
+   "_vipLevel": "int",
+   "_isActive": "Boolean",
+   "vipLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.GoodsVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BaseGoodsVO",
+  "fields": {
+   "tabs": "Object",
+   "startDate": "String",
+   "expireDate": "String",
+   "remainingNumber": "int",
+   "virginState": "Boolean",
+   "isSoldOut": "Boolean",
+   "isOffShelf": "Boolean",
+   "saleMask": "com.ubisoft.smurf2.conf.vo.SaleMaskVO",
+   "isStashFull": "Boolean",
+   "remainTimeToEnd": "Number"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.CostVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.LinkedItemVO",
+  "fields": {
+   "amount": "int",
+   "_credit": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserDebrisVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserTileVO",
+  "fields": {
+   "_currentStep": "int",
+   "_fakeStep": "int",
+   "_601215973currentStep": "int",
+   "fakeStep": "int",
+   "currentStep": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.DebrisVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TileVO",
+  "fields": {
+   "isAnimate": "Boolean",
+   "cutAnimation": "String",
+   "sound": "String",
+   "cutCost": "Object",
+   "cutDrop": "Object",
+   "neighborCutDrop": "Object",
+   "neighborReplayDrop": "Object",
+   "name": "String",
+   "_hp": "int",
+   "cutGridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "cursedGridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "stepAmount": "int",
+   "_1428022457stepCost": "Object",
+   "hp": "int",
+   "stepCost": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserWonderVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserBuildingVO",
+  "fields": {
+   "buildStatus": "int",
+   "hired": "Object",
+   "lastPrayDate": "String",
+   "prayCount": "int",
+   "_currentStep": "int",
+   "_fakeStep": "int",
+   "_level": "int",
+   "level": "int",
+   "_601215973currentStep": "int",
+   "fakeStep": "int",
+   "currentStep": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.WonderVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "jobTitles": "Object",
+   "backgroundArtClass": "String",
+   "_stepCost": "Object",
+   "_levels": "Object",
+   "_step": "int",
+   "_maxLevel": "int",
+   "levels": "Object",
+   "_1428022457stepCost": "Object",
+   "_2119173564stepAmount": "int",
+   "stepCost": "Object",
+   "stepAmount": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.WonderLevelVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "gridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "speedUpUbiCredit": "Number",
+   "prayMax": "int",
+   "prayInterval": "int",
+   "prayDrop": "Object",
+   "prayCost": "Object",
+   "upgradeUsdCredit": "Number",
+   "neighborInspectDrop": "Object",
+   "neighborReplayDrop": "Object",
+   "house": "com.ubisoft.smurf2.conf.vo.WonderVO",
+   "_rewardDrop": "Object",
+   "_firstDrop": "com.ubisoft.smurf2.conf.vo.DropVO",
+   "_maxDropAmount": "int",
+   "_minDropAmount": "int",
+   "_upgradeCost": "Object",
+   "upgradeCost": "Object",
+   "upgradeDrop": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.recipe.UserBaitVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorktoolVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.industry.recipe.UserSpadeVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorktoolVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.ArtClassVO": {
+  "ext": "Object",
+  "fields": {
+   "lookup": "Object",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.SoundClassVO": {
+  "ext": "Object",
+  "fields": {
+   "lookup": "Object",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.ScrapVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "messageCount": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.CurrenciesVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "_blue": "int",
+   "_red": "int",
+   "_smurfiness": "int",
+   "_energy": "int",
+   "_xp": "int",
+   "_socialXp": "int",
+   "blue": "int",
+   "red": "int",
+   "smurfiness": "int",
+   "energy": "int",
+   "xp": "int",
+   "socialXp": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserCounterVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "boughtProducts": "Object",
+   "premiumIncreases": "Object",
+   "plotUnlockTimes": "Object",
+   "potions": "Object",
+   "dailyNeighborGifts": "Object",
+   "crafts": "Object",
+   "craftLevel": "Object",
+   "finishedQuests": "Object",
+   "startedQuests": "Object",
+   "dailyGifts": "Object",
+   "hiringRequest": "Object",
+   "dailyReplayedAction": "int",
+   "dailySocialXpGained": "int",
+   "leagueInviteRequest": "Object",
+   "finishedEvents": "Object",
+   "startedEvents": "Object",
+   "lastLotteryId": "int"
+  }
+ },
+ "com.ubisoft.panda.game.common.model.clientvo.URLVO": {
+  "ext": "Object",
+  "fields": {
+   "relativeUrl": "String",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher",
+   "_1283508104absoluteUrl": "String",
+   "absoluteUrl": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ColorBiasVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "red": "Number",
+   "green": "Number",
+   "blue": "Number"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ParticleVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "mass": "Number",
+   "xSpeed": "Number",
+   "ySpeed": "Number",
+   "angle": "Number",
+   "lifecycle": "int",
+   "deadArtClassName": "String",
+   "artClassName": "String",
+   "_libUrlVO": "com.ubisoft.panda.game.common.model.clientvo.URLVO",
+   "_deadLibUrlVO": "com.ubisoft.panda.game.common.model.clientvo.URLVO"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserItemVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.LinkedItemVO",
+  "fields": {
+   "amount": "int",
+   "snapshot": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.workshop.PondVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorkshopVO",
+  "fields": {
+   "effectX": "Number",
+   "effectY": "Number"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.potion.PotionVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TabObjectVO",
+  "fields": {
+   "type": "String",
+   "buff": "com.ubisoft.smurf2.conf.vo.potion.PotionBuffVO",
+   "rank": "Number",
+   "inNeighbor": "Boolean",
+   "lineUp": "Boolean",
+   "unlockType": "String",
+   "ubiCredit": "Number",
+   "isPremium": "Boolean",
+   "stashFrame": "String",
+   "_sellPrice": "Object",
+   "_canSell": "Boolean",
+   "_price": "Object",
+   "_unlockLevel": "int",
+   "unlockLevel": "int",
+   "_549739330canSell": "Boolean",
+   "_1533168361sellPrice": "Object",
+   "_106934601price": "Object",
+   "_1875216013finalPrice": "Object",
+   "_207037201goodsId": "String",
+   "canSell": "Boolean",
+   "sellPrice": "Object",
+   "price": "Object",
+   "finalPrice": "Object",
+   "goodsId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.StallVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "_jobTitles": "Object",
+   "cancelPrice": "int",
+   "baseCapacity": "int",
+   "maxCapacity": "int",
+   "foundation": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "expandPrice": "int",
+   "promotePrice": "int",
+   "promoteTime": "int",
+   "jobTitles": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.workshop.CampVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorkshopVO",
+  "fields": {
+   "foundation": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "explorerIcon": "String",
+   "_jobTitles": "Object",
+   "_1148202808jobTitles": "Object",
+   "jobTitles": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.workshop.UserMineVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorkshopVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.workshop.FarmLandVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorkshopVO",
+  "fields": {
+   "dynamicUbiCredits": "Object",
+   "size": "String",
+   "unlockHouseId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserStallVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserBuildingVO",
+  "fields": {
+   "goods": "Object",
+   "buildStatus": "int",
+   "hired": "Object",
+   "capacity": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserLeagueBuildingVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserBuildingVO",
+  "fields": {
+   "_level": "int",
+   "donate": "Object",
+   "collectedUsers": "Object",
+   "level": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.PetVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.character.CharacterVO",
+  "fields": {
+   "stockLimit": "int",
+   "canTame": "Boolean",
+   "collectCost": "Object",
+   "collectDrop": "Object",
+   "neighborTameDrop": "Object",
+   "neighborReplayDrop": "Object",
+   "collectInterval": "int",
+   "strollInterval": "int",
+   "requiredSupply": "int",
+   "ubiCredit": "Number",
+   "isPremium": "Boolean",
+   "unlockType": "String",
+   "_unlockLevel": "int",
+   "_price": "Object",
+   "_1875216013finalPrice": "Object",
+   "_207037201goodsId": "String",
+   "_106934601price": "Object",
+   "_879511904unlockLevel": "int",
+   "finalPrice": "Object",
+   "goodsId": "String",
+   "price": "Object",
+   "unlockLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserBarnVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserBuildingVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.industry.workshop.UserPondVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorkshopVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.character.UserPetVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.character.UserCharacterVO",
+  "fields": {
+   "lastCollectDate": "String"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.workshop.UserCampVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorkshopVO",
+  "fields": {
+   "buildStatus": "int",
+   "_hired": "Object",
+   "_99287024hired": "Object",
+   "hired": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.character.UserNpcVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.character.UserCharacterVO",
+  "fields": {
+   "_finalCost": "Array",
+   "_finalReward": "Array",
+   "currentTutorialId": "String",
+   "metaOrderId": "String",
+   "orderLevel": "int",
+   "lastOrderDate": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.NPCVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.character.CharacterVO",
+  "fields": {
+   "orderRatio": "Number"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserWonderItemVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserItemVO",
+  "fields": {
+   "level": "int",
+   "buildStatus": "int",
+   "hired": "Object",
+   "lastPrayDate": "String",
+   "prayCount": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.workshop.UserFarmLandVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorkshopVO",
+  "fields": {
+   "_3062416crop": "com.ubisoft.smurf2.game.vo.industry.recipe.UserCropVO",
+   "crop": "com.ubisoft.smurf2.game.vo.industry.recipe.UserCropVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.MonsterVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.character.CharacterVO",
+  "fields": {
+   "hp": "int",
+   "amountLimit": "int",
+   "cureCost": "Object",
+   "cureDrop": "Object",
+   "fightCost": "Object",
+   "fightDrop": "Object",
+   "waitCureDuration": "int",
+   "status": "String",
+   "scareRange": "int",
+   "spawnConditions": "Object",
+   "triggerActions": "Array",
+   "conditions": "Array",
+   "_2119173564stepAmount": "int",
+   "_1428022457stepCost": "Object",
+   "stepAmount": "int",
+   "stepCost": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.character.UserNeighborVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.character.UserAvatarVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.character.AvatarVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.character.CharacterVO",
+  "fields": {
+   "_locked": "Boolean",
+   "_price": "Object",
+   "ubiCredit": "Number",
+   "isPremium": "Boolean",
+   "type": "String",
+   "unlocked": "Boolean",
+   "_1875216013finalPrice": "Object",
+   "_207037201goodsId": "String",
+   "_106934601price": "Object",
+   "finalPrice": "Object",
+   "goodsId": "String",
+   "price": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.NeighborSmurfVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.character.CharacterVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.social.vo.NeighborActionVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "String",
+   "sender": "String",
+   "target": "com.ubisoft.smurf2.game.vo.UserTileVO"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.character.UserDealerVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.character.UserCharacterVO",
+  "fields": {
+   "cost": "Object",
+   "reward": "Object",
+   "_costList": "mx.collections.ArrayList",
+   "_dropList": "mx.collections.ArrayList"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.FogVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "gridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.SpeedUpVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "int",
+   "ubiCredit": "Number",
+   "price": "Object",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.recipe.CropVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorktoolVO",
+  "fields": {
+   "ubiCredit": "Number",
+   "isPremium": "Boolean",
+   "neighborInspectDrop": "Object",
+   "neighborGreetDrop": "Object",
+   "neighborReplayDrop": "Object",
+   "timeLimit": "String",
+   "seasonLimit": "String",
+   "size": "String",
+   "_price": "Object",
+   "_unlockLevel": "int",
+   "_1875216013finalPrice": "Object",
+   "_207037201goodsId": "String",
+   "_106934601price": "Object",
+   "_879511904unlockLevel": "int",
+   "finalPrice": "Object",
+   "goodsId": "String",
+   "price": "Object",
+   "unlockLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.recipe.UserCropVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorktoolVO",
+  "fields": {
+   "goodsId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.workshop.MineVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorkshopVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.AreaVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "unlockCost": "Object",
+   "_smurfiness": "int",
+   "_red": "int",
+   "_blue": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.SaleMaskVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "String",
+   "ubiCredit": "Number",
+   "amount": "int",
+   "isLimitShelf": "Boolean",
+   "belongs": "com.ubisoft.smurf2.conf.vo.EventVO",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ShopKitVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TabObjectVO",
+  "fields": {
+   "instantOpen": "Boolean",
+   "items": "Object",
+   "openCost": "Object",
+   "isCostToOpen": "Boolean",
+   "isStarterKit": "Boolean",
+   "_price": "Object",
+   "_unlockLevel": "int",
+   "stockLimit": "int",
+   "isRandomDrop": "Boolean",
+   "type": "String",
+   "unlockType": "String",
+   "ubiCredit": "Number",
+   "isPremium": "Boolean",
+   "unlockLevel": "int",
+   "price": "Object",
+   "_1875216013finalPrice": "Object",
+   "_207037201goodsId": "String",
+   "finalPrice": "Object",
+   "goodsId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.IPremiumIncreaseVO": {
+  "ext": "*",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.VipGoodsVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BaseGoodsVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.CurrencyVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "artClassNames": "Object",
+   "ubiCredit": "Number",
+   "canAsk": "Boolean",
+   "_sorted": "Array"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.BaseStallGoods": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserItemVO",
+  "fields": {
+   "price": "Number"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.StallPromoGoodsVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.BaseStallGoods",
+  "fields": {
+   "userId": "String",
+   "userName": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.BarnVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "supply": "int",
+   "limit": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.RandomOrderVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "randomCost": "Object",
+   "randomDrop": "Object",
+   "dealerId": "String",
+   "requiredLevel": "int",
+   "requiredQuestId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.recipe.BaitVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorktoolVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.character.DealerVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.character.CharacterVO",
+  "fields": {
+   "avatarIcon": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.QuestChainVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "quests": "Object",
+   "icon": "String",
+   "rewardIcon": "String",
+   "_finalQuest": "com.ubisoft.smurf2.conf.vo.QuestVO",
+   "_sortedQuests": "mx.collections.IList"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.StarVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "icon": "String",
+   "shards": "Object",
+   "rank": "int",
+   "selected": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.recipe.SpadeVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorktoolVO",
+  "fields": {
+   "_certainReward": "com.ubisoft.smurf2.game.vo.UserItemVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TreasureMapVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "artClass": "String",
+   "friendPassBG": "String",
+   "treasureButtonLock": "String",
+   "treasureButtonProcess": "String",
+   "treasureButtonFinish": "String",
+   "levels": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.recipe.RegionVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorktoolVO",
+  "fields": {
+   "x": "int",
+   "y": "int",
+   "startDate": "String",
+   "expireDate": "String",
+   "rank": "int",
+   "unlockLevel": "int",
+   "_productItem": "com.ubisoft.smurf2.game.vo.UserItemVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.LeagueBuildingVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BuildingVO",
+  "fields": {
+   "_levels": "Object",
+   "_maxLevel": "int",
+   "levels": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.collection.CollectibleVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "icon": "String",
+   "isActive": "Boolean",
+   "effectClassName": "String",
+   "_sellPrice": "Object",
+   "_canSell": "Boolean",
+   "price": "Object",
+   "_549739330canSell": "Boolean",
+   "_1533168361sellPrice": "Object",
+   "canSell": "Boolean",
+   "sellPrice": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.collection.ThemeVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "collections": "Object",
+   "isActive": "Boolean",
+   "_collections": "Array",
+   "seasonLimit": "String",
+   "level": "Object",
+   "rank": "int",
+   "type": "String",
+   "selected": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.collection.CollectionVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "reward": "Object",
+   "isActive": "Boolean",
+   "points": "int",
+   "items": "Object",
+   "collectibleArray": "Array",
+   "belongs": "com.ubisoft.smurf2.conf.vo.collection.ThemeVO",
+   "rank": "Number",
+   "_isItemFull": "Boolean",
+   "isItemFull": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TutorialVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "steps": "Object",
+   "postEffects": "Object",
+   "preEffects": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.social.vo.GiftVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.BaseGoodsVO",
+  "fields": {
+   "price": "Object",
+   "dailyLimit": "int",
+   "expireDate": "String",
+   "startDate": "String",
+   "unlockLevel": "int",
+   "unlockType": "String",
+   "rank": "int",
+   "isNew": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ResourceVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TabObjectVO",
+  "fields": {
+   "ubiCredit": "Number",
+   "isPremium": "Boolean",
+   "canAsk": "Boolean",
+   "stashFrame": "String",
+   "_canSell": "Boolean",
+   "_sellPrice": "Object",
+   "stockLimit": "int",
+   "artClassName": "String",
+   "_price": "Object",
+   "_1875216013finalPrice": "Object",
+   "_549739330canSell": "Boolean",
+   "_1533168361sellPrice": "Object",
+   "_207037201goodsId": "String",
+   "_106934601price": "Object",
+   "finalPrice": "Object",
+   "canSell": "Boolean",
+   "sellPrice": "Object",
+   "goodsId": "String",
+   "price": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.recipe.CraftVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.industry.WorktoolVO",
+  "fields": {
+   "ingredients": "Object",
+   "levels": "Object",
+   "_productItem": "com.ubisoft.smurf2.game.vo.UserItemVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.QuestVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "isActive": "Boolean",
+   "preEffects": "Object",
+   "postEffects": "Object",
+   "condition": "com.ubisoft.smurf2.conf.vo.ConditionVO",
+   "tasks": "Object",
+   "icon": "String",
+   "iconCanvas": "String",
+   "iconForeground": "String",
+   "expireDate": "String",
+   "priority": "int",
+   "avatarIcon": "String",
+   "finishIcon": "String",
+   "drop": "Object",
+   "_chain": "com.ubisoft.smurf2.conf.vo.QuestChainVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TabVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "parentId": "String",
+   "rank": "int",
+   "icon": "String",
+   "isVisible": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.StashTabVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TabVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.StallGoodsVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.BaseStallGoods",
+  "fields": {
+   "buyerId": "String",
+   "buyerName": "String",
+   "startDate": "String",
+   "soldDate": "String",
+   "promoDate": "String",
+   "promoId": "String",
+   "index": "int",
+   "stallId": "String",
+   "isNew": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.VipVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "drop": "Object",
+   "currencies": "Object",
+   "icon": "String",
+   "_privileges": "mx.collections.IList"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ShopTabVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.TabVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.TreasureMapLevelVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "icon": "String",
+   "artClass": "String",
+   "donate": "Object",
+   "reward": "Object",
+   "x": "int",
+   "y": "int",
+   "mapId": "String",
+   "friends": "Array"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.CategoryVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "artClassName": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.EventVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "template": "String",
+   "slot": "int",
+   "rank": "int",
+   "startDate": "String",
+   "expireDate": "String",
+   "isActive": "Boolean",
+   "icon": "String",
+   "goodsId": "String",
+   "autoPopup": "Boolean",
+   "type": "String",
+   "visitReward": "Object",
+   "scales": "Object",
+   "preEffects": "Object",
+   "postEffects": "Object",
+   "terms": "Object",
+   "enableOnce": "Boolean",
+   "saleMask": "Object",
+   "countdown": "Boolean",
+   "_templateVO": "com.ubisoft.panda.game.common.model.clientvo.TemplateVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ShardVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "icon": "String",
+   "_rank": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserTaskVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "metaId": "String",
+   "finished": "Boolean",
+   "quest": "com.ubisoft.smurf2.game.vo.UserQuestVO",
+   "skipPrice": "int",
+   "_metaVO": "com.ubisoft.smurf2.conf.vo.TaskVO"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserQuestVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "tasks": "Object",
+   "metaId": "String",
+   "startDate": "String",
+   "endDate": "String",
+   "isFinished": "Boolean",
+   "metaVO": "com.ubisoft.smurf2.conf.vo.QuestVO",
+   "isRead": "Boolean",
+   "skipPrice": "int",
+   "_userTasks": "Object",
+   "_chain": "com.ubisoft.smurf2.conf.vo.QuestChainVO",
+   "_chainIndex": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.DropVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.LinkedItemVO",
+  "fields": {
+   "max": "int",
+   "min": "int",
+   "odds": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.industry.CraftLevelVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "percent": "Number",
+   "rewardDrop": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.RequestVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "sender": "String",
+   "senderName": "String",
+   "senderLevel": "int"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ForceVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "String",
+   "_a": "Number",
+   "_f": "Number",
+   "_s": "Number",
+   "damping": "Number",
+   "looping": "Boolean",
+   "sClone": "Number",
+   "cacheF": "Number",
+   "_radian": "Number",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher",
+   "_97618667force": "Number",
+   "_92960979angle": "Number",
+   "_115s": "Number",
+   "force": "Number",
+   "angle": "Number",
+   "s": "Number"
+  }
+ },
+ "com.ubisoft.panda.game.requestbundle.vo.RequestBundle": {
+  "ext": "Object",
+  "fields": {
+   "callbackFunction": "Function",
+   "groupRequestVO": "com.ubisoft.panda.game.requestbundle.vo.GroupRequestVO",
+   "type": "String",
+   "postType": "String",
+   "uiParams": "Array"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserCollectibleVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.LinkedItemVO",
+  "fields": {
+   "amount": "int",
+   "belongMetaItems": "__AS3__.vec.Vector<com.ubisoft.smurf2.conf.vo.collection.CollectibleItemVO>"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.potion.PotionBuffVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "Number",
+   "type": "String",
+   "arg0": "String",
+   "arg1": "String",
+   "times": "Number",
+   "cursor": "String",
+   "icon": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.SeasonVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "weatherOdds": "Object",
+   "categories": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.WeatherWeightVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "duration": "int",
+   "odds": "int",
+   "weatherVO": "com.ubisoft.smurf2.conf.vo.WeatherVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ClosureVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "args": "String",
+   "type": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.SpawnConditionVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.ClosureVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.SpecialLandLevelVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "int",
+   "houseId": "String",
+   "limit": "int",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.LevelUpVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "energyLimit": "int",
+   "xpLimit": "int",
+   "rewardDrop": "Object",
+   "initialEnergyLimit": "int",
+   "plowlandLimit": "int",
+   "specialOffer": "com.ubisoft.smurf2.conf.vo.BaseGoodsVO",
+   "offerSpecialGoodsId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.LeagueBuildingLevelVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "gridEntity": "com.ubisoft.smurf2.conf.vo.GridEntityVO",
+   "upgradeCost": "Object",
+   "collectDrop": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.character.NpcOrderVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "baseCost": "Object",
+   "baseDrop": "Object",
+   "npcId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.SocialLevelUpVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "xpLimit": "int",
+   "rewardDrop": "Object",
+   "specialOffer": "com.ubisoft.smurf2.conf.vo.BaseGoodsVO",
+   "offerSpecialGoodsId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.WallPostVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "verb": "String",
+   "object": "String",
+   "imageUrl": "String",
+   "reward": "Object",
+   "objectId": "String",
+   "streamPublish": "Boolean",
+   "openGraphFeed": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.social.vo.NeighborRewardVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "int",
+   "visitReward": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TutorialStepVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.ClosureVO",
+  "fields": {
+   "soundClassName": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.EffectVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.ClosureVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.AssertionVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.ClosureVO",
+  "fields": {
+   "targetValue": "String",
+   "operator": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TaskVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.AssertionVO",
+  "fields": {
+   "icon": "String",
+   "skipPrice": "int",
+   "hint": "com.ubisoft.smurf2.conf.vo.HintVO",
+   "l10nKey": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ConditionVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "terms": "Object",
+   "expression": "String"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.industry.recipe.UserRegionVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.industry.UserWorktoolVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.conf.vo.collection.CollectibleItemVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "amount": "int",
+   "rank": "int",
+   "belongs": "com.ubisoft.smurf2.conf.vo.collection.CollectionVO",
+   "typeVO": "com.ubisoft.smurf2.conf.vo.collection.CollectibleVO",
+   "userVO": "com.ubisoft.smurf2.game.vo.UserCollectibleVO"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.CropSpeedUpVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.SpeedUpVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.LikeAppVO": {
+  "ext": "Object",
+  "fields": {
+   "titleKey": "String",
+   "appId": "String",
+   "appUrl": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.collection.ThemeLevelVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "points": "int",
+   "rewards": "Object",
+   "reward": "com.ubisoft.smurf2.conf.vo.DropVO"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserThemeVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "points": "int",
+   "rewards": "Object",
+   "typeVO": "com.ubisoft.smurf2.conf.vo.collection.ThemeVO",
+   "currentReward": "com.ubisoft.smurf2.conf.vo.collection.ThemeLevelVO",
+   "hasMore": "Boolean",
+   "canGet": "Boolean",
+   "picked": "Array",
+   "notPicked": "Array"
+  }
+ },
+ "com.ubisoft.panda.game.common.model.clientvo.TemplateVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "actions": "Object",
+   "url": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.LeagueHonorLevelUpVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "honorLimit": "int",
+   "rewardDrop": "Object"
+  }
+ },
+ "com.ubisoft.panda.game.requestbundle.vo.GroupRequestVO": {
+  "ext": "Object",
+  "fields": {
+   "uniqueId": "Number",
+   "serviceName": "String",
+   "serverFunction": "String",
+   "serverParams": "Array",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.LeagueLevelUpVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "memberLimit": "int",
+   "xpLimit": "int",
+   "rewardDrop": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.MaintainanceVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.ClosureVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.UserUnlockVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.LinkedItemVO",
+  "fields": {
+   "unlockDate": "Number"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.DonateItemVO": {
+  "ext": "com.ubisoft.smurf2.game.vo.UserItemVO",
+  "fields": {
+   "donorId": "String",
+   "donorName": "String",
+   "donorIcon": "String",
+   "donateCount": "int",
+   "total": "int",
+   "fakeDonateAmount": "int",
+   "fakeAmount": "int",
+   "donatingAmount": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.LeagueLogVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "_senderId": "String",
+   "senderName": "String",
+   "_receiverId": "String",
+   "receiverName": "String",
+   "createDate": "String",
+   "type": "String",
+   "params": "String",
+   "senderId": "String",
+   "receiverId": "String"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.LotteryVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "ubiCredit": "int",
+   "drop": "Object",
+   "locked": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TreasureMapHuntVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "metaId": "String",
+   "currentLevel": "int",
+   "currentDonate": "Object",
+   "isFinish": "Boolean"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.TreasureMapDonateVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "mapId": "String",
+   "targetType": "String",
+   "targetId": "String",
+   "amount": "int",
+   "targetAmount": "int"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.RegionGroupVO": {
+  "ext": "Object",
+  "fields": {
+   "explorerIcon": "String",
+   "icon": "String",
+   "regions": "mx.collections.IList",
+   "vectors": "__AS3__.vec.Vector<com.ubisoft.smurf2.conf.vo.industry.recipe.RegionVO>",
+   "unlockPrice": "int",
+   "unlockLevel": "int",
+   "titleKey": "String",
+   "isLocked": "Boolean",
+   "rank": "int",
+   "x": "int",
+   "y": "int",
+   "mustDrop": "mx.collections.ArrayList",
+   "chanceDrop": "mx.collections.ArrayList",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.FeaturedGoodsVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "String",
+   "artClassName": "String",
+   "isActive": "Boolean",
+   "tab": "String",
+   "targetTab": "String",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.ProductVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "usdCredit": "Number",
+   "quota": "int",
+   "saleoffTag": "int",
+   "drop": "Object"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.HintVO": {
+  "ext": "com.ubisoft.smurf2.conf.vo.ClosureVO",
+  "fields": {}
+ },
+ "com.ubisoft.smurf2.game.vo.SlotStates": {
+  "ext": "Object",
+  "fields": {
+   "state": "String",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.NewsVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "startDate": "String",
+   "endDate": "String",
+   "isActive": "Boolean",
+   "rank": "int",
+   "image": "String",
+   "buttonAction": "String",
+   "buttonActionParams": "String"
+  }
+ },
+ "com.ubisoft.smurf2.conf.vo.PackagePriceVO": {
+  "ext": "com.ubisoft.panda.game.common.model.clientvo.ServerEntityVO",
+  "fields": {
+   "_id": "String",
+   "currency": "String",
+   "countries": "String",
+   "symbol": "String",
+   "price": "Number"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.VipPurchaseVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "String",
+   "title": "String",
+   "description": "String",
+   "price": "String",
+   "currency": "String",
+   "share": "com.ubisoft.smurf2.conf.vo.WallPostVO",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ },
+ "com.ubisoft.smurf2.game.vo.UserShardVO": {
+  "ext": "Object",
+  "fields": {
+   "_id": "String",
+   "amount": "int",
+   "_shard": "com.ubisoft.smurf2.conf.vo.ShardVO",
+   "_bindingEventDispatcher": "flash.events.EventDispatcher"
+  }
+ }
+}

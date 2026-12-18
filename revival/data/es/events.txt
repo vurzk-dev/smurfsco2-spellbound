@@ -1,0 +1,42 @@
+# Etkinlik yazılarının İspanyolcası. Tarihler, yapılacaklar ve ödüller data/etkinlikler.txt dosyasındadır.
+# Satırlar oradaki ile AYNI SIRADA olmalı. Burada eksik kalan yazı Türkçe görünür.
+
+[Hafta]
+Semana de la abundancia: ¡los cultivos crecen 2 veces más rápido!
+Semana de las manos hábiles: ¡talleres 2 veces más rápidos!
+Semana de las aguas frescas: ¡estanques 2 veces más rápidos!
+Semana del pico y la pala: ¡minas 2 veces más rápidas!
+
+# [Gun | en düşük seviye]   başlık | söz | bitiş sözü
+[Gun | 2]
+La cosecha del día | ¡Hoy hace un tiempo perfecto para el campo! Un poco de trigo, unas zanahorias, ¿qué me dices? | ¡Granero lleno, buen trabajo!
+La tabla del día | La valla baila, el estante se tuerce... ¡Corta dos tablas y arreglamos la aldea! | ¡El martillo suena a música!
+La ronda del día | Saluda en todas las casas y recoge las setas que haya. | ¡Todos han preguntado por ti!
+Día de fresas | Se me antojan unas fresas. ¿Me traes una cesta llena? | ¡Qué dulce eres! Y las fresas también.
+El trenzado del día | ¡Hoy toca trenzar cuerda! Trae enredaderas y lo hacemos juntas. | ¡Qué bonita! También me he atado el pelo.
+[Gun | 8]
+El pedido del día | Hoy hay invitados. Preparemos un poco de harina y un poco de azúcar. | ¡Me comí la mitad antes de que llegaran!
+La excavación del día | Hoy la veta está generosa, ¡que hablen las palas! | ¡Las vagonetas rebosan!
+La gran cosecha | ¡El maíz es más alto que yo, ayúdame! Hoy es día de campo grande. | ¡Casi no se cierra la puerta del granero!
+Urgencia galletil | ¡El tarro está vacío! ¡Qué desastre! ¡Rápido, galletas! | Crisis superada. Por ahora.
+[Gun | 25]
+El color del día | ¡Que hoy todo sea de colores! Estoy mezclando las pinturas. | ¡No es un color, es poesía!
+La lección del día | La lección de hoy será muy larga, ¡dame mucha tinta! | ¡He apuntado a los que se durmieron!
+El amigo del día | Hay mucha hambre en el bosque. Preparemos algo de comida. | Todo el bosque te manda saludos.
+La pesca del día | Parece que hoy toca pescar tres veces... ¿Quién me despertará? | Aaah... Buen trabajo.
+La moda del día | ¡Este año se lleva el algodón! Que no falte tela. | La pasarela está lista, ¡y yo también!
+
+# [Mevsim | Kimlik | simgenin yazısı]
+[Mevsim | Yilbasi | ¡Adornos de Navidad en la tienda!]
+Preparando la fiesta | ¡Llega el Año Nuevo! Primero barremos la aldea y luego la decoramos. | ¡Reluciente! Ya puede nevar.
+La mesa de Navidad | Juntemos trigo y zanahorias para la mesa. ¡Al Pitufo de nieve le falta la nariz! | La nariz quedó torcida, ¡pero muy elegante!
+Paquetes de regalo | Quiero ver cinco regalos en la aldea. No son de Bromista, ¡no explotan! | ¡Feliz año, mis pequeños Pitufos!
+[Mevsim | Sevgi | ¡Adornos románticos en la tienda!]
+Aldea con amor | ¡Semana del amor! Llenemos cestas de fresas y repartámoslas. | ¡Todos sonríen!
+Remolachas dulces | ¡Y ahora, remolacha azucarera! El amor también lleva azúcar. | ¡Hay dulzura para todos!
+[Mevsim | Bahar | ¡Adornos de primavera en la tienda!]
+Huevos de colores | ¡Hay huevos de colores entre la maleza! Limpiemos para encontrarlos. | ¡He encontrado uno! Ah, no, era Torpe.
+Flores de primavera | Pongamos tres macizos de flores para que la primavera se quede. | ¡Las abejas están bailando!
+[Mevsim | Cadilar | ¡Adornos de Halloween en la tienda!]
+Noche de miedo | ¡Uuuh! ¿Te asusté? ¡Pon tres calabazas sonrientes en la aldea y veremos! | ¡Hasta Gruñón gritó! ¡Ji, ji!
+¿Truco o trato? | ¡Yo elijo los dulces! Reunamos remolacha azucarera y llenemos las cestas. | No hubo tiempo para trucos, voló todo.

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Smurfs &amp; Co</title>
+<link rel="icon" href="/static/image/sco2.ico"><link rel="stylesheet" href="menu.css">
+<script>
+// Functions the original Facebook page offered to the game.
+function getURL(){return window.location.protocol;}
+const noop=()=>{};
+window.myApp=new Proxy({paymentCountry:'US',store:{buy:(...a)=>window.buy(...a)},saveLog:m=>report('saveLog '+m)},{get:(t,k)=>k in t?t[k]:noop});
+window.social=new Proxy({},{get:()=>noop});window.trackLoading=noop;window._utcq=[];
+function report(m){fetch('/log',{method:'POST',body:String(m)}).catch(noop);}
+for(const k of['error','warn','log']){const o=console[k].bind(console);console[k]=(...a)=>{o(...a);const m=a.map(x=>x&&x.stack||String(x)).join(' ');if(!/Missing Key/.test(m)&&!/^%c.*Ruffle/.test(m))report(k+' '+m);};}
+window.RufflePlayer=window.RufflePlayer||{};
+// Smurfs at work are timed in frames, and browsers stop drawing a tab nobody looks at. A worker's timer is not slowed down,
+// so whenever the browser has not drawn for a while it hands out the frames instead and the village keeps working.
+{const real=window.requestAnimationFrame.bind(window),todo=new Map();let id=0,drawn=0,asked=false;
+const run=t=>{const now=[...todo.values()];todo.clear();for(const f of now)f(t);};
+const ask=()=>{if(!asked){asked=true;real(t=>{asked=false;drawn=performance.now();run(t);});}};
+window.requestAnimationFrame=f=>{todo.set(++id,f);ask();return id;};
+window.cancelAnimationFrame=i=>{todo.delete(i);};
+const clock=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),30)'])));
+clock.onmessage=()=>{const t=performance.now();if(t-drawn>300&&todo.size)run(t);};}
+</script>
+<script src="https://unpkg.com/@ruffle-rs/ruffle@0.8.0/ruffle.js"></script></head>
+<body><div id="game"></div>
+<main id="menu"><h1>Smurfs &amp; Co<small>Spellbound</small></h1><div id="board" class="board"></div></main>
+<button id="bar" type="button" hidden></button><dialog id="pause"></dialog><dialog id="stage"></dialog>
+<script src="menu.js"></script></body></html>

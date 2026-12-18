@@ -1,0 +1,19 @@
+# Evlerin malzemeleri: Ev | 1. seviye (temelden eve) | 2 | 3 | 4 | 5 | 6 (yalnızca listede olan evler; resmi kalmadığı için 5. seviye gibi görünür)
+# Sayılar wiki'den; * ile başlayanlar wiki'de yazmıyordu, uyduruldu. Seviye koşulu, malzemelerin bulunabildiği seviyeden hesaplanır.
+[Evler]
+HandyHouse | *blue 50 | *Planks 2, Pebbles 6, Sticks 6 | PolishedWood 2, VineRope 1, Sand 10 | Cement 5, Stone 3, MushroomRoofing 3 | Clockwork 4, MushroomRoofing 6, PolishedWood 6 | RawMarble 25, Platinium 10, Mythril 16
+SmurfetteHouse | *VineRope 2, FlowerSeeds 4 | *Planks 3, FlowerPetals 6, VineRope 2 | ClayBricks 1, BlueFlowerPatch 4, Sticks 20 | Needle 2, BrightPaint 3, ClayBricks 3 | Glass 15, TreeofLove 2, AbstractPainting 2
+FarmerHouse | Planks 3, VineRope 2, Water 10 | VineRope 3, Cement 2, BigMushroom 2 | Stone 4, BlueFlowerPatch 2, ClayBricks 2 | MushroomRoofing 4, Glass 6, Water 25 | CopperBar 5, PolishedWood 6, RareOrchids 1 | RawMarble 20, Platinium 8, Cherry 24
+MinerHouse | Planks 4, Pebbles 20, Clay 2 | VineRope 3, PolishedWood 2, Pebbles 20 | MushroomRoofing 3, PolishedWood 3, Sand 20 | PolishedWood 6, Pebbles 20, MushroomRoofing 5 | IronBar 4, Mythril 5, Gourd 8
+GreedyHouse | VineRope 2, Cement 2, Oil 4 | Flour 2, PolishedWood 2, Stone 2 | RawMarble 3, Glass 3, MushroomRoofing 3 | PotatoPancake 3, CopperBar 4, RawMarble 3 | SmurfSalad 4, Mythril 6, Glass 20 | Platinium 8, RawMarble 20, TrufflePasta 6
+HeftyHouse | Sticks 15, Cement 3, VineRope 2 | VineRope 2, PolishedWood 2, Pebbles 20 | WorkoutBench 1, MushroomRoofing 6, Cement 3 | IronBar 4, PolishedWood 6, MushroomRoofing 3 | Stone 12, Clockwork 5, VineRope 15
+WildTreeHouse | VineRope 3, Sticks 30, Water 15 | Clay 8, Slime 10, FlowerPetals 12 | Planks 8, Glass 6, Hammock 2 | Feather 20, VineRope 10, Wax 10 | Silk 25, WorkoutBench 6, Water 60
+JokeyHouse | Stone 4, Pebbles 20, Planks 2 | BrightDye 4, Sticks 25, Cement 6 | FunnyGift 4, PolishedWood 4, Stone 8 | RawMarble 4, Flour 20, PolishedWood 8 | GreatGift 6, Flame 10, CopperBar 15
+LazyHouse | Slime 10, Stone 6, Cement 5 | Cement 6, Hammock 1, Feather 10 | Planks 6, Glass 6, Hammock 2 | Needle 10, CopperBar 20, Gourd 10 | WorkoutBench 6, Mythril 8, MushroomRoofing 6
+PainterHouse | Glass 5, Stone 4, PolishedWood 4 | ClayBricks 3, BrightPaint 3, BlueFlowerPatch 6 | Easel 2, MagicPaint 1, PinkFlowerPatch 6 | IronBar 6, PolishedWood 12, HeartFlowerBouquet 4 | MultiColorLamp 4, Easel 5, ClayBricks 20
+BrainyHouse | Planks 8, Sand 25, Clay 4 | Cement 8, RawMarble 4, MushroomRoofing 3 | MagicPaint 1, Stone 12, Cement 20 | Mythril 5, Needle 20, Cement 25 | MagicGift 6, PolishedWood 20, Cement 30
+ClumsyHouse | VineRope 4, Glass 8, Slime 12 | MushroomRoofing 5, PolishedWood 5, RawMarble 4 | Feather 12, ClayBricks 6, Cement 26 | VineRope 25, RawMarble 15, Needle 25 | MagicPaint 5, Hammock 7, Mythril 4
+Vanityhouse | Planks 8, BlueFlowerPatch 5, Needle 10 | PolishedWood 8, CottonCloth 5, Emerald 5 | HeartFlowerBouquet 3, Maypole 6, BigMushroom 2 | RainbowRug 3, CopperBar 20, Diamond 2 | BaroqueMirror 3, CottonCloth 20, RawMarble 12
+HarmonyHouse | VineRope 6, Wax 20, PolishedWood 8 | Mythril 4, Music 1, MushroomRoofing 4 | MultiColorLamp 2, LoudMusic 4, PolishedWood 12 | Silk 25, TrumpetStand 2, IronBar 10 | Harp 2, LoudMusic 6, Mythril 20
+TrackerHouse | Clay 8, Sand 25, PolishedWood 8 | Cement 8, RawMarble 4, Mythril 4 | MushroomRoofing 6, Truffle 10, SaltWater 12 | Truffle 15, Mythril 6, RawMarble 10 | Mythril 8, RawMarble 20, TrufflePasta 4
+ArcheologistHouse | VineRope 6, ClayBricks 20, PolishedWood 8 | Mythril 4, ArcheologistBrush 1, MushroomRoofing 4 | ArcheologistBrush 1, Platinium 3, VaseFragment 10 | VaseFragment 20, RawMarble 10, GoldCoin 6 | *VaseFragment 30, RawMarble 20, GoldCoin 12

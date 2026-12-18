@@ -1,0 +1,28 @@
+# "konuş" görevlerinde Şirin'in köyde söyledikleri. [görev kimliği_kaçıncı yapılacak (0'dan)]; her satır ayrı bir balon. En çok 130 harf.
+[Papa_1_2]
+Tarla mı? Harika fikir! Toprağı kürekle kabart, buğdayı ek.
+Sonra gel atölyeme uğra. Taş olmuş dostlarımıza yardım etmek için çok tahta gerekecek!
+[Sirine_1_1]
+Ah, sonunda biri geldi! Pencerem taşken içeride ne çok sıkıldım.
+Dükkânımı kur, sana ip örerim, boya yaparım. Köy yine çiçek açsın!
+[Odul_1_0]
+Selam dostum! Her hasatta bir ürün ötekilerden güzel çıkar. Ona ödüllü ürün derim.
+Uzun süren ekinlerde şansın daha çok. Koleksiyon kitabını doldur, kupayı kap!
+[Onarim_1_0]
+Evime bir bak! Bir kat daha çıksam yeni tezgâhlar sığar.
+Kalemim nerede? Ah, kulağımdaymış. Cilalı tahtayla başlıyoruz!
+[Hayvanlar_1_0]
+Şşt! Duydun mu? Çatıda bir şey tıkırdıyor. Gözleri mosmor!
+Lanetli hayvan, oturduğu evin gelirini kaçırır. Üstüne tıkla, ben koşup gelirim!
+[Dostlar_1_0]
+Cik cik, gır gır! Yani... merhaba! Hayvanlar bana her şeyi anlatır.
+Güçlü onu yorunca eczanemde yaptığın ilacı ver. Acele et, uzun süre beklemez!
+[Balikci_1_0]
+Horrr... Hı? Ben mi? Uyumuyordum, gözlerimi dinlendiriyordum.
+Küçük yemle çek oltayı. Bazen sudan başka şeyler de çıkar: balık, çizme... horrr...
+[GeceCicegi_1_0]
+Gece çiçekleri utangaçtır, gündüz ekersen açmazlar!
+Beklemek istemezsen mağazada bir gece iksiri var. Bir yudum, hop, ay doğar!
+[Hazine_1_0]
+Bak, bir harita! Üstüne düştüm, kahve de dökülmüş. Ama X işareti hâlâ görünüyor!
+Kampımı kurarsan dev bir güvercine binip giderim. Umarım güvercin yolu biliyordur...

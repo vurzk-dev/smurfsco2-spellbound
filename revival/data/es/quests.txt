@@ -1,0 +1,174 @@
+# Görev sözlerinin İspanyolcası. Yapılacaklar ve ödüller data/gorevler.txt dosyasındadır; burada yalnızca yazılar var.
+# [Kimlik] altında, oradaki ile AYNI SIRADA:  başlık | Şirin'in sözü | bitince söylediği
+# Burada eksik kalan görev Türkçe görünür. Sözler en çok 115, başlıklar en çok 24 harf olsun.
+
+[Baslangic]
+Tras la tormenta | ¡Ay, mi pitufo! ¿Qué le ha pasado a la aldea? ¡Pero queda un Pitufo libre! Limpia la maleza. | ¡Ya está mejor! Pero necesitaré tu ayuda. ¡Cuento contigo!
+Hace falta arena | Para reconstruir hace falta arena. Compra un arenero en la tienda y haz clic en él. | ¡Ya hay arena! A Manitas le encantaría verla.
+Ayuda para Manitas | ¡Manitas está ahí mismo! Limpia la maleza a su alrededor, quizá podamos ayudarlo. | ¡El martillo de Manitas estaba entre la maleza!
+
+[Evsiz]
+Manitas sin casa | ¡Mi casa está en ruinas! Compra una en la tienda y pon los cimientos: será la primera. | ¡Los cimientos ya están! Ahora toca el martillo.
+Lo que da una casa | ¡Haz clic en los cimientos y termina la casa! Luego recoge las setas y la pitufeza. | La pitufeza es buena contra la maldición, ¡guárdala bien!
+Las primeras tablas | Tengo casa, ¡pero la aldea sigue en ruinas! Reúne ramas y cortemos tablas en mi taller. | ¡Qué bien huele el serrín! Ahora, a por los amigos.
+
+[Papa]
+Los primeros campos | Hay que comer. Compra dos campos, ponlos delante de la plaza y siembra trigo. | ¡Huele a trigo! Si lo oliera la estatua del Granjero...
+Llenar el almacén | Juntemos material para reparar: arena del arenero y guijarros de las rocas. | ¡El cofre está lleno! Con esto haremos de todo.
+Limpieza a fondo | Desde la tormenta todo está lleno de maleza. ¿Limpiamos un poco? | ¡Ya tenemos sitio para jugar a la pelota!
+Hora del cemento | ¿Qué sale de arena y guijarros? ¡Cemento! Que Manitas lo mezcle en su taller. | Ahora los muros aguantarán cualquier tormenta.
+La aldea crece | Cada tarea te da experiencia. Llega al nivel 2 y otros Pitufos te pedirán ayuda. | ¡Qué orgullo! Te llaman desde toda la aldea.
+
+[Sirine]
+Aldea con estilo | ¡Mirad cómo está la aldea! Ponedme una floristería y yo la dejaré preciosa. | Ya he colocado los jarrones. ¡Qué elegante!
+Macizo de flores | Compra un macizo de flores amarillas en Adornos, pestaña Vallas y caminos. ¡Clic cada 10 min: da semillas! | Hasta las abejas han vuelto.
+Cuerda de enredadera | Hagamos cuerda de enredadera. Haz clic en la floristería: ¡tengo los dedos muy rápidos! | ¡Esta cuerda aguanta hasta a Fortachón!
+La casa de Pitufina | ¡Yo también quiero una casa! Bastan dos cuerdas y cuatro semillas; el gusto lo pongo yo. | Ya he colgado las cortinas. ¿A que es elegante?
+Útiles del jardín | ¡Las herramientas están por el suelo! Pon un soporte para palas y habrá orden. | ¡Eso es orden! Ya nadie tropezará con la pala.
+Hora del color | Hagamos tinte con pétalos. ¡El mundo es más bonito con colores! | ¡Me encanta este color! ¿Y si tiño mi vestido?
+
+[Usta]
+En busca de material | ¡Martillo listo y lápiz en la oreja! Me faltan ramas, y entre la maleza hay muchas. | El banco está lleno. ¡Eso es maña!
+Tabla sobre tabla | Todo empieza con una buena tabla. Trae ramas y las cortamos. | ¡Qué bien huele el serrín!
+Caja de herramientas | ¿Dónde están mis herramientas? Pon una caja junto a mi casa y no se perderán. | Todo en su sitio. Menos el lápiz...
+Martillo nuevo | Torpe me pidió prestado el martillo viejo... Habrá que hacer otro. | ¡Este no se lo presto a nadie!
+Casa más sólida | Subamos mi casa al nivel 2. Con tablas, guijarros y ramas bastará; tendré más recetas. | ¡Banco nuevo, recetas nuevas!
+Como un espejo | Si lijas la madera con arena, brilla como un espejo. Hagamos una pulida. | ¡Me veo reflejado! Que no se entere Vanidoso.
+Hacia arriba | Para subir a los tejados hace falta una escalera. Tarda un poco, pero vale la pena. | ¡Qué vistas hay desde aquí!
+
+[Koy]
+El murmullo del río | Que vuelva a pasar un río. Pon dos tramos juntos; al hacer clic dan agua. | ¡Qué murmullo! Ya tenemos agua.
+Tierras malditas | El hechizo de Gargamel sigue junto a la aldea. Reúne pitufosidad y libera un terreno. | ¡La tierra respira otra vez!
+Nivel seis | La aldea crece contigo. Llega al nivel 6, te guardo una sorpresa. | Sorpresa: ¡todos te deben un deseo!
+Nuevos horizontes | Si liberamos tres terrenos más, ¡Gargamel se comerá el sombrero! | ¡Lo he oído refunfuñar desde lejos!
+Nivel diez | Camino largo y paso firme. ¡Nos vemos en el nivel 10! | Ya eres el pilar de la aldea. ¡Estamos orgullosos!
+
+[Ciftci]
+La voz de la tierra | ¡Hola! Se te da bien la tierra. ¿Plantamos zanahorias y fresas el mismo día? | ¡Mira qué colores! El campo parece un arcoíris.
+Un campo más | Estos campos ya no bastan. Compra más en la tienda y ponlos en fila. | ¡Cuantos más campos, más llena la mesa!
+Huerto de ensalada | Plantemos lechuga y tomate. A Goloso no le gusta la ensalada, ¡pero se la comerá! | ¡Qué crujiente! He guardado un poco para los conejos.
+Campo grande | ¡Lo difícil es el campo grande! Pon antes mi casa y luego el campo; yo haré el resto. | ¡Ya me he remangado!
+Hora del maíz | Plantemos maíz en el campo grande. Pide paciencia, pero merece la pena. | ¡Es más alto que Fortachón!
+Casa de granjero | Si amplías mi casa, podré cultivar cosas nuevas en los campos grandes. | Ahora cabe hasta una calabaza. ¡Gracias!
+
+[Madenci]
+Bajo tierra | ¡El subsuelo está lleno de tesoros! Hazme una mina, ya he encendido el farol. | He dado el primer golpe, ¡suena bien!
+Dale a la pala | Empecemos con la pala de madera. Saldrá piedra, arena y quizá una lombriz. | ¡Bolsillos llenos!
+Pala de cobre | Para la arcilla hace falta una pala mejor. ¡Prueba la de cobre! | ¡Menudos ladrillos saldrán de esta arcilla!
+Piedras del camino | El camino de la aldea es puro barro. Dame ocho piedras y lo empiedro. | ¡Ahora las botas seguirán limpias!
+Casa de Minero | Siempre duermo en la cueva. ¡Ojalá tuviera una casa con ventana! | ¡Así que esto es la luz del sol!
+
+[Obur]
+Pan calentito | ¡Tengo un hambre de piedra! Ponme una panadería y la aldea volverá a oler a pan. | ¡Mmm! Olí la primera hogaza. Y me la comí.
+El primer saco | Toca convertir el trigo en harina. Haz clic en la panadería y prepara un saco. | ¡Estupendo! La harina es el principio de muchas recetas.
+Dulce como el azúcar | Me rugen las tripas... Hagamos azúcar de remolacha, y déjame a mí el resto. | Solo probé una pizca. O quizá dos.
+Día de galletas | Si hay harina y azúcar, ¡es hora de hacer galletas! | Al contarlas faltaban algunas, ¡no me lo explico!
+Galletas para todos | Los Pitufos hacen cola. Dame tres galletas y las reparto. ¡Prometo no comérmelas! | ¡Las he repartido todas! Bueno... casi todas.
+Una comida ligera | Papá Pitufo dice que coma verdura. Vale, pero con un buñuelo de maíz al lado. | ¡La ensalada va muy bien con el buñuelo!
+Una cocina mayor | Si mejoras mi casa podré hacer recetas más difíciles. ¡Pasteles, por ejemplo! | ¡Ya he llenado los estantes nuevos!
+
+[Guclu]
+Más fuerte que piedra | ¡Ser de piedra me sentó bien! Pero necesito una casa para entrenar. | ¡Puse la puerta con una sola mano!
+Calentamiento | Primero a calentar: arranca maleza y luego, a la comba. ¡Un, dos! ¡Un, dos! | Estás sin aliento. ¡Yo no!
+Muñeca de hierro | Que Manitas forje dos barras de hierro. ¡Yo las doblaré y las enderezaré! | A una le hice un nudo. Perdona, Manitas.
+Levantar pesas | Pongamos unas pesas en medio de la aldea. ¡Que venga quien se atreva! | ¡Se las llevé a todos y nadie pudo levantarlas!
+
+[Vahsi]
+Farmacia del bosque | Mis amigos animales vienen a mí cuando enferman. Hagámosles una farmacia. | ¡Las ardillas te dan las gracias!
+Cena de caracoles | Los caracoles comen despacio, pero mucho. ¡Prepara la lechuga! | Terminarán dentro de una semana, creo.
+Regalo de caracol | ¡El caracol lleno da las gracias! Dale la comida y recoge su baba: sirve para la pintura. | ¡Pegajoso, pero muy útil!
+Mesa para pájaros | Hagamos comida con semillas para los gorriones. A cambio dejan plumas. | ¡Pío, pío! Eso quiere decir gracias.
+
+[Sakaci]
+¡Sorpresa! | ¡Ji, ji, ji! Hazme una tienda de bromas, nadie explotará. No mucho. | Hubo un pequeño ¡BUM! en la inauguración, ¡nada grave!
+Caja con lazo | Yo preparo las cajas, no preguntes qué hay dentro. ¡Es sorpresa! | ¡Ji, ji! ¿Quién la abrirá?
+Caja graciosa | Un poco de harina, un poco de baba de caracol... No preguntes, ¡ábrela! | ¡Puf! ¡Fortachón quedó todo blanco!
+Un regalo de verdad | ¡Esta vez es un regalo de verdad! Lleva un cristal y no explota. ¡Lo juro! | ¡BUM! ¡Ji, ji, ji! ¡No pude resistirme!
+
+[Uykucu]
+Paz en el estanque | Aaah... Si hubiera un estanque fresquito, qué bien dormiría a su lado. | El agua suena como una nana... Zzz...
+La caña es mía | Yo lanzo la caña y el agua hace el resto. Tú solo despiértame a veces. | Trabajo hasta durmiendo, ¿lo ves?
+Un cubo de agua | Llevar agua cansa tanto... ¿Me apartas cuatro cubos? | Gracias... Aaah... Estoy agotado.
+Una siesta larga | El cebo mediano tarda más. ¡O sea, más rato para dormir! | ¡Ha sido el mejor sueño!
+
+[Ressam]
+Lienzo en blanco | ¡Ah, la inspiración! Pero también ella necesita un estudio, ¿no crees? | La luz es justo como la quería. ¡Obra maestra!
+Olla de pintura | Al tinte de Pitufina, un poco de baba de caracol... ¡y pintura! ¡Mézclala con pasión! | Le he puesto un nombre salido del corazón.
+Primera pincelada | Un lienzo, un poco de pintura... ¡y el mundo cambia! | He firmado bien grande, para que se vea.
+
+[Gozluklu]
+La luz del saber | Todos sabéis que sé más que nadie. Hacedme una tienda mágica y lo probaré. | Como dice Papá Pitufo... ¡es decir, como digo yo!
+Mancha de tinta | Necesito tinta para mi nuevo libro. Que la prepare el Pintor; yo superviso. | Me he manchado las gafas, ¡pero por la ciencia!
+Citas de Filósofo | ¡La primera edición de mi libro! Seguro que todos harán cola. | ¿No ha venido nadie? ¡Será que se lo saben de memoria!
+Casa del sabio | Los libros están al raso; ¡si llueve, se moja la ciencia! Hacedme una casa. | ¡En los estantes solo hay libros míos!
+
+[Sakar]
+El taller de Torpe | ¡Uy! Perdón. Si tengo mi propio taller, quizá rompa menos cosas. | Me di con la puerta, ¡pero ha quedado precioso!
+Al son del silbato | Si me pierdo, tocaré el silbato. O sea, todos los días. | ¡Piiii! ¡Me habéis encontrado!
+El espantapájaros | ¡Los cuervos se comen el trigo! Haré un espantapájaros. Espero no asustarme yo. | ¡Aaah! ... Ah, es el espantapájaros.
+
+[Suslu]
+El sastre del espejo | A esta aldea le falta estilo. ¡Hazme una sastrería y todos mirarán! | El escaparate es divino. ¡Claro, salgo yo!
+Como el algodón | Para hacer tela hace falta algodón. Que sea suave, tengo la piel delicada. | ¡Parece que has cosechado nubes!
+Metros de tela | Ahora convirtamos el algodón en tela. De coser me encargo yo. | ¡Mira qué caída, qué caída!
+Pasión por los lazos | Todo lo bonito merece un lazo. ¡Tiñamos la seda de araña! | Lo puse en el espejo. ¡Ahora soy doblemente guapo!
+
+[Muzisyen]
+Luces del escenario | Todos se tapan los oídos, pero yo quiero mi tienda de música igual. | ¡Escuchad! ¡Tuuu-tururú!
+Nueva melodía | Pasemos las notas a papel. ¡Esta vez en el orden correcto! | Ya está terminada. ¡Hasta Perezoso se ha despertado!
+El gran concierto | Hay concierto en la plaza. Dame dos partituras más y que canten todos. | ¡Qué aplausos! O me pedían que parase, no lo sé.
+
+[Bebek]
+Juguetes pequeños | El Bebé está vivo, ¡pero se aburre! Pongámosle un tren de juguete. | ¡Chu, chu! Ha gateado todo el día por las vías.
+Hora de dormir | ¡El Bebé no se duerme! Que Armonía le haga una caja de música. | Se durmió. Y Perezoso, a su lado.
+
+[Izci]
+Tras la pista | ¡Mi nariz huele algo! Ponme un puesto de rastreo y encontraré lo que haya. | Al norte hay setas, ¡y al este, un calcetín de Gargamel!
+Diamante negro | Bajo la tierra hay trufas. Dame infusión de zarzaparrilla y se me abrirá la nariz. | Encontré tres; una se la comió Goloso.
+Casa de Rastreador | Suelo dormir en el bosque, pero cuando llueve vendría bien un techo. | ¡Desde la ventana veo todos los senderos!
+
+[Kazibilimci]
+La excavación | ¡Bajo esta aldea duerme la historia! Ponedme un yacimiento. | ¡Un trozo de vasija a la primera! Me tiemblan las manos.
+La vasija rota | Reúne los trozos de vasija. No se lo digas a Torpe, ¡creerán que fue él! | ¡Tiene mil años! O quizá una semana...
+Monedas antiguas | Bajo los trozos brillan monedas antiguas. Cava con cuidado y criba la arena. | ¡Sale el abuelo de Papá Pitufo!
+
+[Odul]
+Trigo de concurso | ¡Se acerca la feria! Al cosechar, abre bien los ojos: la mejor espiga merece un lazo. | ¡Mira eso! Brilla como el oro. ¡A la colección!
+La cesta del jurado | ¡Al jurado no le basta con trigo! Busquemos una zanahoria y una fresa de premio. | ¡La zanahoria es tan alta como yo! Casi...
+Campeones de la feria | Con dos de cada, la colección está completa. ¡Abre tu libro y recoge el premio! | ¡Somos los primeros! Colgaré la copa en el granero.
+
+[Onarim]
+Un piso más | ¡Quiero otro piso en mi casa! Ven a hablar y preparemos dos maderas pulidas. | ¡Los planos están listos y la madera brilla!
+Tercer nivel | Vamos, sube mi casa al nivel 3. Habrá sitio para recetas nuevas. | ¡He clavado tres estantes nuevos!
+Cuarto nivel | Veleta, poleas, ascensor... ¡El cuarto nivel está hecho para mí! | El ascensor a veces va de lado, no pasa nada.
+
+[Hayvanlar]
+Hay alguien arriba | ¡Un animal maldito ronda las casas! Haz clic en él y deja el resto a mis músculos. | Un golpe, dos golpes... ¡Ya no tiene escapatoria!
+El guardián | ¡El ruido no para! Calmemos a tres más y la aldea dormirá tranquila. | ¡Ahora se esconden al oír mi nombre!
+
+[Dostlar]
+No son malos | ¡No son malos, están malditos! Que Fortachón los canse y yo les daré la medicina. | ¡Mira cómo sonríe! Ahora vivirá en la aldea.
+Un establo caliente | Cada vez tenemos más amigos. Pon un establo pequeño y habrá sitio para todos. | ¡Qué bien huele la paja!
+El botiquín | En el bosque hay más animales enfermos. ¿Curamos a tres más? | Todos te dan las gracias. ¡Con la cola!
+Mi amiga la ardilla | ¡Mi vieja amiga la ardilla también está maldita! Domestícala y tráemela. | Ya se me ha subido a la cabeza. ¡Cuánto te eché de menos!
+
+[Balikci]
+El pez de mi sueño | He soñado con un gupi... Aaah... Lanza el anzuelo, quizá exista de verdad. | ¡Anda, existe! Me vuelvo a mi sueño...
+Un cubo de peces | Tres peces juntos quedan preciosos en el libro de colecciones. ¡Pesca mientras duermo! | Los he contado: uno, dos... zzz...
+
+[GeceCicegi]
+A la luz de la luna | Hay flores que solo se siembran de noche. Al oscurecer, siembra nazarenos. ¡O usa una poción! | Brillan de color violeta bajo la luna. ¡Qué maravilla!
+
+[Hazine]
+El mapa del tesoro | ¡He encontrado un mapa! Bueno... me caí encima. Ponme un campamento y saldré de viaje. | ¡Estoy volando! ¡Ay! ¿Cómo se baja?
+Primera expedición | Haz clic en el campamento, elige región y tiempo. Yo traeré algo. ¡Si no me pierdo! | Bolsillos llenos y rodilla pelada. ¡Ha sido genial!
+Gran explorador | ¡Ya sé sujetar la brújula! Hagamos cuatro expediciones más. | ¡La X del mapa era una mancha de café!
+
+[Komsu]
+Vecino gruñón | La tormenta también pasó por la aldea de Gruñón. Pulsa su retrato de abajo y échale una mano. | ¡Gruñón dio las gracias! Bueno... refunfuñó. Es lo mismo.
+Buenos vecinos | Nuestros vecinos necesitan ayuda cada mañana. ¿Les haces dos visitas más? | ¡Ahora nos saludan al pasar!
+
+[Harikalar]
+Estanque de gemas | En unos planos viejos hay una maravilla: ¡el Estanque de gemas! Pon la base y trae el material. | ¡La base es firme! Ahora, los cristales en el centro.
+Pide un deseo | Echa un puñado de pitufosidad al agua y pide algo. El estanque escucha cada pocas horas. | ¡El agua brilla! Yo he pedido un martillo nuevo.
+Aún más grandiosa | El botón amarillo de la ventana de deseos hace crecer el estanque. ¡Llévalo a la segunda fase! | No me canso de mirarlo. ¿Cuántas fases? ¡Cinco!
